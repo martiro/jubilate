@@ -52,7 +52,8 @@ dove si possono anche rileggere presentazione e avvertenze.
 - **Volume**: in fondo alla schermata Celebrazione, accanto a STOP, c'è un grande cursore del volume dei canti (il 100% corrisponde al volume impostato sul telefono). Si può nascondere da **Impostazioni**.
 - **Lingua**: in Impostazioni scegli tra italiano, inglese, spagnolo, tedesco e francese. Al primo avvio l'app usa la lingua del telefono. Cambiando lingua si traducono anche i nomi dei momenti della messa, tranne quelli che hai rinominato tu.
 - **Schermo sempre acceso**: nella schermata Celebrazione il telefono non va in standby (in Impostazioni puoi estenderlo a tutta l'app o disattivarlo).
-- **Modalità chiesa** nasconde i menu. Per uscire tieni premuto «Tieni premuto per uscire» per un secondo.
+- **Modalità chiesa**: il pulsante con le quattro frecce ⛶, accanto alla scelta della celebrazione, nasconde intestazione e menu e lascia solo celebrazione, tasti, volume e STOP. Per uscire tocca lo stesso pulsante (ora con le frecce verso l'interno) oppure il tasto Indietro del telefono.
+  Non usa lo schermo intero del browser, quindi Chrome non mostra il suo avviso; nell'app installata la barra del browser non c'è comunque.
 
 ## Archivio principale sul NAS
 

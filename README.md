@@ -52,7 +52,8 @@ where you can also reread the introduction and the notice.
 - **Volume**: at the bottom of the Celebration screen, next to STOP, there is a big volume slider for the songs (100% matches the volume set on the phone). It can be hidden in **Settings**.
 - **Language**: in Settings choose Italian, English, Spanish, German or French. On first launch the app uses the phone's language. Switching language also translates the names of the moments of the Mass, except those you renamed yourself.
 - **Screen always on**: on the Celebration screen the phone doesn't go to sleep (in Settings you can extend this to the whole app or turn it off).
-- **Church mode** hides the menus. To exit, press and hold "Press and hold to exit" for one second.
+- **Church mode**: the four-arrow button ⛶ next to the celebration picker hides the header and menus, leaving only the celebration, the buttons, volume and STOP. To exit, tap the same button (now with arrows pointing inwards) or the phone's Back button.
+  It doesn't use the browser's full screen, so Chrome shows no notice; in the installed app there is no browser bar anyway.
 
 ## Main library on the NAS
 
