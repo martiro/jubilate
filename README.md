@@ -41,7 +41,9 @@ where you can also reread the introduction and the notice.
 ## 4. Using it
 
 - **Songs**: add audio files (MP3/M4A) by hand or sync them from the NAS (see below). Until you have songs of your own you can create 3 test songs; the button disappears once you add your first real song. For each one, enter the **hymn number from the church hymnal**, which appears on the button and in the song picker, and note the source and licence.
-- **Prepare**: choose or create the celebration and assign a song to each moment you want to accompany with music.
+- **Prepare**: choose or create the celebration and assign a song to each moment you want to accompany with music. Each celebration has a free **name or description** (add the date there if needed, e.g. "Sunday 21 December, 4th of Advent").
+  Use the **star ☆** next to the list to mark the celebrations you reuse often as **favourites**: they appear at the top, with ★, both in Prepare and in Celebration.
+  **Duplicate** creates a copy to edit; **Delete** (tap twice to confirm) removes the celebration and its running order. If it was the only one, a new empty one is created.
 - **Celebration**: one button per song. One tap starts it, another tap stops it with a fade-out.
   If you tap another button while a song is playing, the current one fades out and the new one starts. STOP stops everything.
   Songs already played turn dark, with a dashed border and a green "✓ Played" label; the next song to play has a gold border and a "Next" label.
