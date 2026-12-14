@@ -38,7 +38,8 @@ header h1 svg{flex:none}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button{background:transparent;border-color:transparent;color:#f3d9de;font-weight:700;padding:8px 12px}
 nav button[aria-current=true]{background:#fff;color:var(--wine)}
-.help{background:var(--gold);border-color:var(--gold);color:#2a1208;font-weight:800;padding:8px 14px;border-radius:999px}
+.help{order:3;background:var(--gold);border-color:var(--gold);color:#2a1208;font-weight:800;font-size:14px;padding:4px 12px;min-height:36px;border-radius:999px}
+@media(max-width:759px){header .help{order:2}header nav{order:3;flex-basis:100%}}
 </style>
 <header>
   <div class="wrap">
@@ -61,7 +62,8 @@ nav button[aria-current=true]{background:#fff;color:var(--wine)}
 </header>
 
 <style>
-#celebra{background:var(--stage);color:#f4ecee;min-height:calc(100vh - 64px);padding-bottom:110px}
+#celebra{background:var(--stage);color:#f4ecee;min-height:calc(100vh - 64px);padding-bottom:96px}
+body.netlify #celebra{padding-bottom:160px}
 body.chiesa #celebra{min-height:100vh}
 .ctop{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding-block:16px}
 .ctop label{flex:1 1 240px;font-size:13px;color:#bfaeb4}
@@ -93,13 +95,15 @@ body.chiesa #celebra{min-height:100vh}
 .vuoto{padding:40px 0;color:#d9c8ce;font-size:18px}
 .vuoto button{margin-top:12px}
 #stopbar{position:fixed;left:0;right:0;bottom:0;background:#0d090bcc;backdrop-filter:blur(6px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;z-index:5}
-#volBox{flex:1 1 60%;display:flex;align-items:center;gap:10px;background:#241a1f;border:1px solid #46363d;border-radius:16px;padding:0 14px;min-height:64px;max-width:640px}
-#volBox b{min-width:3.2em;text-align:right;color:#fff;font-size:18px;font-variant-numeric:tabular-nums}
+/* sui siti *.netlify.app il chip «Powered by Netlify» occupa l'angolo in basso: il footer lascia spazio sotto */
+body.netlify #stopbar{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#volBox{flex:1 1 60%;display:flex;align-items:center;gap:10px;background:#241a1f;border:1px solid #46363d;border-radius:12px;padding:0 14px;min-height:44px;max-width:640px}
+#volBox b{min-width:3.2em;text-align:right;color:#fff;font-size:16px;font-variant-numeric:tabular-nums}
 #vol{flex:1;appearance:none;-webkit-appearance:none;height:12px;border-radius:999px;background:linear-gradient(90deg,var(--gold) var(--p,100%),#4a3a41 var(--p,100%));min-height:0}
-#vol::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:4px solid var(--gold);cursor:pointer}
-#vol::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--gold)}
-@media(max-width:520px){#volBox svg{display:none}#volBox{padding:0 12px}#volBox b{min-width:2.8em;font-size:16px}#stopAll{flex:0 0 34%}}
-#stopAll{flex:0 1 40%;min-width:120px;min-height:64px;font-size:22px;font-weight:800;background:#b3261e;border-color:#b3261e;color:#fff;border-radius:16px}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--gold);cursor:pointer}
+#vol::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--gold)}
+@media(max-width:520px){#volBox svg{display:none}#volBox{padding:0 12px}#volBox b{min-width:2.8em;font-size:15px}#stopAll{flex:0 0 34%}}
+#stopAll{flex:0 1 40%;min-width:120px;min-height:44px;padding:0 16px;line-height:1;font-size:18px;font-weight:800;letter-spacing:.02em;background:#b3261e;border-color:#b3261e;color:#fff;border-radius:12px}
 #stopAll:disabled{background:#3a2a30;border-color:#3a2a30;color:#9c8a90}
 #int{background:#ffb37a;color:#2a1208;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #int b{flex:1 1 220px}
@@ -247,6 +251,7 @@ body.chiesa #celebra{min-height:100vh}
 
 <style>
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9;max-width:90vw;text-align:center}
+body.netlify #toast{bottom:170px}
 </style>
 <div id="toast" hidden></div>
 
@@ -800,6 +805,7 @@ function applyLang(){document.documentElement.lang=lang;document.title=t('app');
   document.querySelectorAll('[data-tt]').forEach(e=>e.title=t(e.dataset.tt));}
 function setLang(c,save){lang=L[c]?c:'it';if(save){S.set.lang=lang;saveSet()}applyLang();renderLangs();$('#mTitle').textContent=t('w.title',{app:t('app')});$('#mCont').textContent=$('#mCont').dataset.ro?t('w.close'):t('w.cont');renderSel();renderP();renderB();if(view==='celebra')renderC();if(view==='impost')renderI();wlShow();nasInfo()}
 
+if(/\.netlify\.app$/.test(location.hostname))document.body.classList.add('netlify');
 async function init(){try{db=await idb()}catch(e){db=null}
   S.songs=await all('songs');S.lists=await all('lists');S.set={...DEF,...(await get('kv','set')||{})};
   lang=S.set.lang||(navigator.languages||[navigator.language||'it']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>L[x])||'it';applyLang();
