@@ -57,6 +57,16 @@ where you can also reread the introduction and the notice.
 - **Church mode**: the four-arrow button ⛶ next to ↺ hides the header and menus, leaving only the celebration, the buttons, volume and STOP. To exit, tap the same button (now with arrows pointing inwards) or the phone's Back button.
   It doesn't use the browser's full screen, so Chrome shows no notice; in the installed app there is no browser bar anyway.
 
+## Adding songs with "Share"
+
+With the app **installed** on the home screen, Jubilate appears in Android's **Share** menu.
+- From WhatsApp (an audio sent by the choir director), Downloads, Drive or the file manager: **Share → Jubilate**.
+  The song goes straight into **Songs**; if the file is named e.g. `128 - Holy God We Praise Thy Name.mp3`, number and title are read from the name.
+- If you share a **link** (for example from YouTube), Jubilate does not download the audio: YouTube's terms don't allow it.
+  Instead it offers to save it as the **reference link** of one of your songs.
+- Each song has a **Reference link** field where you can paste a video or the publisher's page; the ↗ button opens it with one tap (handy for the choir to learn the song).
+- It only works with the app installed, on Android with Chrome. If you installed it before this feature and Jubilate doesn't appear in the Share menu, uninstall and reinstall it.
+
 ## Main library on the NAS
 
 You can keep the songs in a NAS folder and use it as the main library.
@@ -98,7 +108,7 @@ If you'd rather not touch the CORS configuration, install a copy of the app on t
 
 If the celebrant prepares and someone else plays: in **Prepare** → "Export with songs"
 a single file with the running order and songs is created. Send it via WhatsApp or email; the recipient opens it with "Import".
-The file keeps everything: name or description, favourite star, moments and, for each song, hymn number, source/licence, volume and NAS link.
+The file keeps everything: name or description, favourite star, moments and, for each song, hymn number, source/licence, reference link, volume and NAS link.
 The imported celebration appears under **Recent**. Files created with earlier versions (with a date) can still be imported: the date is added to the name.
 "Import" also accepts the full backup file.
 
@@ -143,7 +153,7 @@ On `localhost` the app works fully, including installing it as an app. To use it
 ### Updating your own copy
 
 Replace the files on the website. The next time the app is opened with a connection, it updates itself.
-To force the update, increase the version number in `sw.js` (e.g. change `jubilate-v4` to `jubilate-v5`).
+To force the update, increase the version number in `sw.js` (e.g. change `jubilate-v5` to `jubilate-v6`).
 
 ## Copyright
 

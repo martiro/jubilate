@@ -57,6 +57,16 @@ dove si possono anche rileggere presentazione e avvertenze.
 - **Modalità chiesa**: il pulsante con le quattro frecce ⛶, accanto a ↺, nasconde intestazione e menu e lascia solo celebrazione, tasti, volume e STOP. Per uscire tocca lo stesso pulsante (ora con le frecce verso l'interno) oppure il tasto Indietro del telefono.
   Non usa lo schermo intero del browser, quindi Chrome non mostra il suo avviso; nell'app installata la barra del browser non c'è comunque.
 
+## Aggiungere brani con «Condividi»
+
+Con l'app **installata** sulla schermata Home, Jubilate compare nel menu **Condividi** di Android.
+- Da WhatsApp (un audio inviato dal maestro del coro), dai Download, da Drive o dal file manager: **Condividi → Jubilate**.
+  Il brano entra subito in **Brani**; se il file si chiama per esempio `128 - Te lodiamo Trinità.mp3`, numero e titolo vengono letti dal nome.
+- Se condividi un **link** (per esempio da YouTube), Jubilate non scarica l'audio: le condizioni di YouTube non lo consentono.
+  Ti propone invece di salvarlo come **link di riferimento** in uno dei tuoi brani.
+- Ogni brano ha il campo **Link di riferimento**, dove incollare un video o la pagina dell'editore; il pulsante ↗ lo apre con un tocco (utile al coro per imparare il canto).
+- Funziona solo con l'app installata e su Android con Chrome. Se l'avevi installata prima di questa funzione e Jubilate non compare tra le app di Condividi, disinstallala e reinstallala.
+
 ## Archivio principale sul NAS
 
 Puoi tenere i canti in una cartella del NAS e usarla come archivio principale.
@@ -98,7 +108,7 @@ Se non vuoi toccare la configurazione CORS, installa una copia dell'app sullo st
 
 Se a preparare è il celebrante e a suonare è un'altra persona: in **Prepara** → «Esporta con i brani»
 si genera un unico file con scaletta e canti. Lo si invia via WhatsApp o e-mail e chi lo riceve lo apre con «Importa».
-Il file conserva tutto: nome o descrizione, stellina delle preferite, momenti e, per ogni brano, numero del libretto, fonte/licenza, volume e collegamento al NAS.
+Il file conserva tutto: nome o descrizione, stellina delle preferite, momenti e, per ogni brano, numero del libretto, fonte/licenza, link di riferimento, volume e collegamento al NAS.
 La celebrazione importata compare tra le **Recenti**. I file creati con le versioni precedenti (con la data) si importano ancora: la data viene aggiunta al nome.
 «Importa» accetta anche il file di backup completo.
 
@@ -143,7 +153,7 @@ Su `localhost` l'app funziona completamente, compresa l'installazione come app. 
 ### Aggiornare la propria copia
 
 Sostituisci i file sul sito. Alla successiva apertura con connessione l'app si aggiorna da sola.
-Per forzare l'aggiornamento, aumenta il numero di versione dentro `sw.js` (per esempio da `jubilate-v4` a `jubilate-v5`).
+Per forzare l'aggiornamento, aumenta il numero di versione dentro `sw.js` (per esempio da `jubilate-v5` a `jubilate-v6`).
 
 ## Diritti d'autore
 
