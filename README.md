@@ -48,11 +48,11 @@ where you can also reread the introduction and the notice.
 - **Celebration**: one button per song. One tap starts it, another tap stops it with a fade-out.
   If you tap another button while a song is playing, the current one fades out and the new one starts. STOP stops everything.
   Songs already played turn dark, with a dashed border; the next song to play has a gold border.
-  "Start over" marks them all as not yet played.
+  The ↺ button ("Start over"), right after the celebration picker, marks them all as not yet played.
 - **Volume**: at the bottom of the Celebration screen, next to STOP, there is a big volume slider for the songs (100% matches the volume set on the phone). It can be hidden in **Settings**.
 - **Language**: in Settings choose Italian, English, Spanish, German or French. On first launch the app uses the phone's language. Switching language also translates the names of the moments of the Mass, except those you renamed yourself.
 - **Screen always on**: on the Celebration screen the phone doesn't go to sleep (in Settings you can extend this to the whole app or turn it off).
-- **Church mode**: the four-arrow button ⛶ next to the celebration picker hides the header and menus, leaving only the celebration, the buttons, volume and STOP. To exit, tap the same button (now with arrows pointing inwards) or the phone's Back button.
+- **Church mode**: the four-arrow button ⛶ next to ↺ hides the header and menus, leaving only the celebration, the buttons, volume and STOP. To exit, tap the same button (now with arrows pointing inwards) or the phone's Back button.
   It doesn't use the browser's full screen, so Chrome shows no notice; in the installed app there is no browser bar anyway.
 
 ## Main library on the NAS
