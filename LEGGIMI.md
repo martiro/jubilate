@@ -47,7 +47,7 @@ dove si possono anche rileggere presentazione e avvertenze.
   **Duplica** crea una copia da modificare; **Elimina** (da toccare due volte per conferma) cancella la celebrazione e la sua scaletta. Se era l'unica, ne viene creata una nuova vuota.
 - **Celebrazione**: un tasto per ogni canto. Un tocco lo avvia, un altro tocco lo ferma con dissolvenza.
   Se tocchi un altro tasto mentre un brano suona, quello in corso sfuma e parte il nuovo. STOP ferma tutto.
-  I canti già suonati diventano scuri, con bordo tratteggiato e l'etichetta verde «✓ Suonato»; il prossimo da suonare ha il bordo dorato e l'etichetta «Prossimo».
+  I canti già suonati diventano scuri, con bordo tratteggiato; il prossimo da suonare ha il bordo dorato.
   «Ricomincia» li riporta tutti da suonare.
 - **Volume**: in fondo alla schermata Celebrazione, accanto a STOP, c'è un grande cursore del volume dei canti (il 100% corrisponde al volume impostato sul telefono). Si può nascondere da **Impostazioni**.
 - **Lingua**: in Impostazioni scegli tra italiano, inglese, spagnolo, tedesco e francese. Al primo avvio l'app usa la lingua del telefono. Cambiando lingua si traducono anche i nomi dei momenti della messa, tranne quelli che hai rinominato tu.

@@ -47,7 +47,7 @@ where you can also reread the introduction and the notice.
   **Duplicate** creates a copy to edit; **Delete** (tap twice to confirm) removes the celebration and its running order. If it was the only one, a new empty one is created.
 - **Celebration**: one button per song. One tap starts it, another tap stops it with a fade-out.
   If you tap another button while a song is playing, the current one fades out and the new one starts. STOP stops everything.
-  Songs already played turn dark, with a dashed border and a green "✓ Played" label; the next song to play has a gold border and a "Next" label.
+  Songs already played turn dark, with a dashed border; the next song to play has a gold border.
   "Start over" marks them all as not yet played.
 - **Volume**: at the bottom of the Celebration screen, next to STOP, there is a big volume slider for the songs (100% matches the volume set on the phone). It can be hidden in **Settings**.
 - **Language**: in Settings choose Italian, English, Spanish, German or French. On first launch the app uses the phone's language. Switching language also translates the names of the moments of the Mass, except those you renamed yourself.
