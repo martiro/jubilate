@@ -1,4 +1,8 @@
-# Canti della Messa
+<img src="logo.svg" alt="" width="96" align="right">
+
+# Jubilate
+
+*I canti della messa con un tocco.*
 
 App per riprodurre i canti durante la messa da telefono o tablet: si prepara la celebrazione scegliendo un canto
 per ogni momento, e in chiesa si usa una griglia di grandi tasti. Un tocco avvia il brano, un altro lo ferma con dissolvenza.
@@ -36,10 +40,13 @@ dove si possono anche rileggere presentazione e avvertenze.
 
 ## 4. Uso
 
-- **Brani**: aggiungi i file audio (MP3/M4A) a mano oppure sincronizzali dal NAS (vedi sotto). Per ognuno indica il **numero del canto sul libretto** della chiesa, che compare sul tasto e nella scelta dei canti, e annota fonte e licenza.
+- **Brani**: aggiungi i file audio (MP3/M4A) a mano oppure sincronizzali dal NAS (vedi sotto). Finché non ci sono brani tuoi puoi creare 3 brani di prova; il pulsante sparisce quando aggiungi il primo brano vero. Per ognuno indica il **numero del canto sul libretto** della chiesa, che compare sul tasto e nella scelta dei canti, e annota fonte e licenza.
 - **Prepara**: scegli o crea la celebrazione e assegna un canto ai momenti che volete animare.
 - **Celebrazione**: un tasto per ogni canto. Un tocco lo avvia, un altro tocco lo ferma con dissolvenza.
   Se tocchi un altro tasto mentre un brano suona, quello in corso sfuma e parte il nuovo. STOP ferma tutto.
+  I canti già suonati diventano scuri, con bordo tratteggiato e l'etichetta verde «✓ Suonato»; il prossimo da suonare ha il bordo dorato e l'etichetta «Prossimo».
+  «Ricomincia» li riporta tutti da suonare.
+- **Volume**: in fondo alla schermata Celebrazione, accanto a STOP, c'è un grande cursore del volume dei canti (il 100% corrisponde al volume impostato sul telefono). Si può nascondere da **Impostazioni**.
 - **Lingua**: in Impostazioni scegli tra italiano, inglese, spagnolo, tedesco e francese. Al primo avvio l'app usa la lingua del telefono. Cambiando lingua si traducono anche i nomi dei momenti della messa, tranne quelli che hai rinominato tu.
 - **Schermo sempre acceso**: nella schermata Celebrazione il telefono non va in standby (in Impostazioni puoi estenderlo a tutta l'app o disattivarlo).
 - **Modalità chiesa** nasconde i menu. Per uscire tieni premuto «Tieni premuto per uscire» per un secondo.
@@ -65,7 +72,7 @@ L'app trova i brani in due modi:
 - **elenco della cartella** generato dal server (directory listing / autoindex). Su Apache serve `Options +Indexes`,
   su nginx `autoindex on;`;
 - **file `canti.json`** nella cartella, se il server non mostra l'elenco. Lo crei con lo script incluso:
-  `python3 crea-canti-json.py /volume1/web/canti-messa/canti`. Va rilanciato quando aggiungi brani.
+  `python3 crea-canti-json.py /volume1/web/jubilate/canti`. Va rilanciato quando aggiungi brani.
   Nel file puoi anche scrivere a mano la licenza di ogni canto.
 
 ### Usare l'app pubblicata con i canti sul NAS
@@ -96,7 +103,7 @@ per questo c'è il backup completo.
 ## Backup completo
 
 In **Impostazioni → Backup completo**:
-- **Esporta tutto** salva in Download un unico file `canti-messa-backup-AAAA-MM-GG.cantibackup`
+- **Esporta tutto** salva in Download un unico file `jubilate-backup-AAAA-MM-GG.cantibackup`
   con tutti i brani, le celebrazioni e le impostazioni. **Invia a…** lo manda direttamente a Drive, e-mail o altre app.
 - **Importa backup** lo ricarica. Di norma aggiunge i brani che mancano e aggiorna le celebrazioni già presenti.
   Con la casella «Sostituisci tutto» cancella prima il contenuto attuale e ripristina il backup così com'è.
@@ -115,8 +122,8 @@ Scarica i file dal repository GitHub (pulsante «Code → Download ZIP») e sceg
 **Sul NAS della parrocchia** (consigliato se tenete lì anche i canti)
 1. Attiva sul NAS il server web in **https**. Su Synology: Web Station, poi DDNS e certificato Let's Encrypt dal Pannello di controllo.
    Su QNAP: Web Server, poi myQNAPcloud e certificato.
-2. Copia i file dell'app in una cartella del sito, per esempio `canti-messa/`, e i brani in una sottocartella `canti-messa/canti/`.
-3. Dal telefono apri `https://tuo-nas.indirizzo/canti-messa/`, installa l'app e in **Brani** scrivi semplicemente `canti/`.
+2. Copia i file dell'app in una cartella del sito, per esempio `jubilate/`, e i brani in una sottocartella `jubilate/canti/`.
+3. Dal telefono apri `https://tuo-nas.indirizzo/jubilate/`, installa l'app e in **Brani** scrivi semplicemente `canti/`.
 
 Con app e canti sullo stesso indirizzo non servono altre configurazioni. Se il sito del NAS è protetto da password,
 Chrome la chiede all'apertura dell'app.
@@ -128,7 +135,7 @@ Su `localhost` l'app funziona completamente, compresa l'installazione come app. 
 ### Aggiornare la propria copia
 
 Sostituisci i file sul sito. Alla successiva apertura con connessione l'app si aggiorna da sola.
-Per forzare l'aggiornamento, aumenta il numero di versione dentro `sw.js` (per esempio da `canti-messa-v3` a `canti-messa-v4`).
+Per forzare l'aggiornamento, aumenta il numero di versione dentro `sw.js` (per esempio da `jubilate-v4` a `jubilate-v5`).
 
 ## Diritti d'autore
 
