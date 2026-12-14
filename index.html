@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canti della Messa</title>
+<meta name="claude:search" content="Applicazione multilingue (italiano, inglese, spagnolo, tedesco, francese) per riprodurre i canti durante la messa da telefono o tablet. Si prepara una scaletta scegliendo un brano per ogni momento della celebrazione, con il numero del canto sul libretto da annunciare ai fedeli, con backup completo, sincronizzazione dei brani da un archivio su NAS, poi in chiesa si usa una griglia di grandi tasti: un tocco avvia il brano, un altro lo ferma con dissolvenza. Funziona offline, salva i brani sul dispositivo; è un lettore di cue come quelli teatrali, pensato per la liturgia.">
+<meta name="theme-color" content="#6e1626">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141013);--card:light-dark(#f6f1f2,#201a1d);--ink:light-dark(#1d1619,#f3edef);--mute:light-dark(#6d6066,#b6a9ae);--line:light-dark(#e4d9dc,#3b3036);--wine:#6e1626;--wine2:light-dark(#6e1626,#d4566b);--gold:#e3b23c;--stage:#171115;--key:#2a1e24;--warn:light-dark(#9a3b00,#ffb37a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 14px;min-height:44px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input[type=text],input[type=date]{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:16px;width:100%}
+.btn{background:var(--wine);color:#fff;border-color:var(--wine);font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h2{font-size:clamp(26px,5vw,36px);line-height:1.05;margin:24px 0 6px;font-weight:800}
+.note{color:var(--mute);font-size:14px;margin:4px 0 14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--wine);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
+header h1{font-size:22px;margin:0;font-weight:800;flex:1 1 auto;display:flex;align-items:center;gap:10px}
+header h1 svg{flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border-color:transparent;color:#f3d9de;font-weight:700;padding:8px 12px}
+nav button[aria-current=true]{background:#fff;color:var(--wine)}
+</style>
+<header>
+  <div class="wrap">
+    <h1><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e3b23c" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h6V3z"/></svg><span data-t="app">Canti della Messa</span></h1>
+    <nav>
+      <button data-v="celebra" aria-current="true" data-t="nav.celebra">Celebrazione</button>
+      <button data-v="prepara" data-t="nav.prepara">Prepara</button>
+      <button data-v="brani" data-t="nav.brani">Brani</button>
+      <button data-v="impost" data-t="nav.impost">Impostazioni</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+#celebra{background:var(--stage);color:#f4ecee;min-height:calc(100vh - 64px);padding-bottom:110px}
+body.chiesa #celebra{min-height:100vh}
+.ctop{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding-block:16px}
+.ctop label{flex:1 1 240px;font-size:13px;color:#bfaeb4}
+.ctop select{background:#241a1f;border-color:#46363d;color:#fff;margin-top:4px}
+.ctop button{background:#241a1f;border-color:#46363d;color:#fff}
+#wlInd{flex:1 1 100%;font-size:13px;color:#9fd6ad;margin:-4px 0 0}#wlInd.off{color:#ffb37a}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+@media(min-width:700px){#grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}}
+.tasto{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;min-height:150px;padding:16px;border-radius:18px;background:var(--key);border:2px solid #44333b;color:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tasto:active{transform:scale(.98)}
+.tasto .n{font-size:13px;color:#c9a9b2;font-weight:700}
+.tasto .mo{font-size:clamp(20px,4.6vw,26px);font-weight:800;line-height:1.1}
+.tasto .ti{font-size:16px;color:#e6d6db}
+.tasto .lib{font-size:20px;font-weight:800;color:var(--gold)}
+.tasto.play .lib{color:#6e1626}
+.tasto .st{margin-top:auto;font-size:13px;color:#bfaeb4}
+.tasto .tm{position:absolute;top:14px;right:16px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.tasto .bar{position:absolute;left:0;bottom:0;height:8px;width:0;background:var(--wine)}
+.tasto.play{background:var(--gold);border-color:var(--gold);color:#201015}
+.tasto.play .n,.tasto.play .ti,.tasto.play .st{color:#3a2128}
+.tasto.done{opacity:.5}
+.tasto.err{border-color:#ff8a6b}
+.vuoto{padding:40px 0;color:#d9c8ce;font-size:18px}
+.vuoto button{margin-top:12px}
+#stopbar{position:fixed;left:0;right:0;bottom:0;background:#0d090bcc;backdrop-filter:blur(6px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;z-index:5}
+#stopAll{flex:0 1 520px;min-height:64px;font-size:22px;font-weight:800;background:#b3261e;border-color:#b3261e;color:#fff;border-radius:16px}
+#stopAll:disabled{background:#3a2a30;border-color:#3a2a30;color:#9c8a90}
+#int{background:#ffb37a;color:#2a1208;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#int b{flex:1 1 220px}
+#int button{background:#2a1208;color:#fff;border-color:#2a1208}
+#esci{position:fixed;top:10px;right:10px;z-index:6;background:#241a1fdd;border-color:#46363d;color:#d9c8ce;font-size:13px}
+</style>
+<main>
+<section id="celebra" data-view>
+  <div class="wrap">
+    <div class="ctop">
+      <label><span data-t="nav.celebra">Celebrazione</span><select id="selC"></select></label>
+      <button id="reset" data-t="c.reset" data-tt="c.resetT">Ricomincia</button>
+      <button id="chiesaBtn" data-t="c.church">Modalità chiesa</button>
+      <p id="wlInd" hidden></p>
+    </div>
+    <div id="int" hidden><b data-t="c.int">Riproduzione interrotta</b><button id="intGo" data-t="c.resume">Riprendi</button><button id="intStop" data-t="c.stop1">Ferma</button></div>
+    <div id="grid"></div>
+  </div>
+  <button id="esci" hidden data-t="c.exit">Tieni premuto per uscire</button>
+  <div id="stopbar"><button id="stopAll" disabled>STOP</button></div>
+</section>
+
+<style>
+.ptop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;align-items:end;margin-bottom:10px}
+.ptop label{font-size:13px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
+.row.on{border-color:var(--wine2);box-shadow:inset 5px 0 0 var(--wine2)}
+.row .mo{font-weight:700}
+.ra{display:flex;gap:4px}
+.ic{min-width:44px;padding:6px;background:transparent}
+@media(max-width:620px){.row{grid-template-columns:minmax(0,1fr) auto}.row .so{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="prepara" data-view hidden>
+  <div class="wrap">
+    <h2 data-t="p.h">Prepara la celebrazione</h2>
+    <p class="note" data-t="p.note"></p>
+    <div class="ptop">
+      <label><span data-t="nav.celebra">Celebrazione</span><select id="selP"></select></label>
+      <label><span data-t="p.name">Nome</span><input type="text" id="lName"></label>
+      <label><span data-t="p.date">Data</span><input type="date" id="lDate"></label>
+    </div>
+    <div class="acts">
+      <button id="lNew" class="btn" data-t="p.new">Nuova celebrazione</button>
+      <button id="lDup" data-t="p.dup">Duplica</button>
+      <button id="lDel" data-t="p.del">Elimina</button>
+      <button id="lExp" data-t="p.exp">Esporta con i brani</button>
+      <label class="btn" style="display:inline-flex;align-items:center;padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px"><span data-t="p.imp">Importa</span><input type="file" id="lImp" hidden></label>
+    </div>
+    <div id="rows"></div>
+    <div class="acts"><button id="addM" data-t="p.add">+ Aggiungi momento</button></div>
+    <p class="note" data-t="p.foot"></p>
+  </div>
+</section>
+
+<style>
+.drop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 18px}
+.song{display:grid;grid-template-columns:90px minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
+.song .meta{font-size:13px;color:var(--mute);grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.song .meta input{width:120px;accent-color:var(--wine2)}
+.song .meta .nolic{color:var(--warn)}
+.nas{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:18px;display:grid;gap:8px}
+.nasrow{display:flex;gap:8px;flex-wrap:wrap}.nasrow input{flex:1 1 260px}
+#nasSt{margin:0}#nasSt.warn{color:var(--warn)}
+.nas details{font-size:14px;color:var(--mute)}.nas summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:32px}
+.nas code{background:var(--card);padding:1px 5px;border-radius:5px}
+.song .num{text-align:center;font-weight:800}
+@media(max-width:620px){.song{grid-template-columns:72px minmax(0,1fr) auto}.song .lic{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="brani" data-view hidden>
+  <div class="wrap">
+    <h2 data-t="nav.brani">Brani</h2>
+    <p class="note" data-t="b.note"></p>
+    <div class="drop">
+      <label class="btn" style="display:inline-flex;align-items:center;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px"><span data-t="b.add">Aggiungi brani</span><input type="file" id="files" accept="audio/*" multiple hidden></label>
+      <button id="demo" data-t="b.demo">Crea 3 brani di prova</button>
+      <span id="tot" class="note" style="margin:0"></span>
+    </div>
+    <div class="nas">
+      <b data-t="n.h">Archivio principale sul NAS</b>
+      <div class="nasrow"><input type="text" id="nasUrl" inputmode="url" placeholder="https://nas.parrocchia.it/canti/" data-ta="n.urlA"><button id="nasSync" class="btn" data-t="n.sync">Sincronizza</button></div>
+      <p id="nasSt" class="note"></p>
+      <button id="nasClean" hidden data-t="n.clean">Rimuovi i brani non più presenti sul NAS</button>
+      <details><summary data-t="n.how">Come funziona</summary>
+        <ul style="padding-left:18px;margin:6px 0">
+          <li data-th="n.li1"></li><li data-th="n.li2"></li><li data-th="n.li3"></li><li data-th="n.li4"></li><li data-th="n.li5"></li><li data-th="n.li6"></li>
+        </ul></details>
+    </div>
+    <div id="songs"></div>
+  </div>
+</section>
+
+<style>
+.set{display:grid;gap:14px;max-width:720px}
+.set .it{border:1px solid var(--line);border-radius:12px;padding:14px}
+.set .it b{display:block}
+.set input[type=range]{width:100%;accent-color:var(--wine2);min-height:32px}
+.set .val{font-weight:800;color:var(--wine2)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700}
+.chk input{width:24px;height:24px;accent-color:var(--wine2)}
+.chk.danger{color:#c0392b}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.langs button{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.langs .fl{font-size:22px;line-height:1}
+.langs button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+</style>
+<section id="impost" data-view hidden>
+  <div class="wrap">
+    <h2 data-t="nav.impost">Impostazioni</h2>
+    <div class="set">
+      <div class="it"><b data-t="s.lang">Lingua</b><div class="langs" id="langs" role="group"></div></div>
+      <div class="it"><b><span data-t="s.fade"></span> <span class="val" id="vFade"></span></b>
+        <input type="range" id="sFade" min="0" max="5" step="0.5">
+        <span class="note" data-t="s.fadeN"></span></div>
+      <div class="it"><b><span data-t="s.pre"></span> <span class="val" id="vPre"></span></b>
+        <input type="range" id="sPre" min="0" max="1500" step="100">
+        <span class="note" data-t="s.preN"></span></div>
+      <div class="it"><b data-t="s.scr"></b>
+        <select id="sScreen" style="margin-top:6px"><option value="celebra" data-t="s.scr1"></option><option value="sempre" data-t="s.scr2"></option><option value="no" data-t="s.scr3"></option></select>
+        <span class="note" data-t="s.scrN"></span></div>
+      <div class="it"><label class="chk"><input type="checkbox" id="sKeep"><span data-t="s.keep"></span></label>
+        <span class="note" data-t="s.keepN"></span></div>
+      <div class="it"><b data-t="s.mem"></b><span id="mem" class="note"></span>
+        <button id="persist" data-t="s.persist"></button></div>
+      <div class="it"><b data-t="s.bk"></b><span id="bkInfo" class="note"></span>
+        <div class="acts" style="margin:10px 0"><button id="bkExp" class="btn" data-t="s.bkExp"></button><button id="bkShare" data-t="s.bkShare"></button>
+        <label class="btn" style="display:inline-flex;align-items:center;padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px"><span data-t="s.bkImp"></span><input type="file" id="bkImp" hidden></label></div>
+        <label class="chk" id="bkReplL"><input type="checkbox" id="bkRepl"><span data-t="s.bkRepl"></span></label>
+        <span class="note" data-t="s.bkN"></span></div>
+      <div class="it"><b data-t="s.before"></b>
+        <ul class="note" style="padding-left:18px;margin:6px 0 0">
+          <li data-t="s.b1"></li><li data-t="s.b2"></li><li data-t="s.b3"></li><li data-t="s.b4"></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9;max-width:90vw;text-align:center}
+</style>
+<div id="toast" hidden></div>
+<audio id="prev" preload="none"></audio>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* ---------- lingue ---------- */
+const L={
+it:{app:'Canti della Messa','nav.celebra':'Celebrazione','nav.prepara':'Prepara','nav.brani':'Brani','nav.impost':'Impostazioni',
+'c.reset':'Ricomincia','c.resetT':'Segna tutti i brani come non ancora suonati','c.church':'Modalità chiesa','c.int':'Riproduzione interrotta: la cassa Bluetooth si è scollegata?','c.resume':'Riprendi','c.stop1':'Ferma','c.exit':'Tieni premuto per uscire','c.hold':'Continua a premere…',
+'k.err':'File non leggibile','k.play':'In riproduzione · tocca per fermare','k.done':'Già suonato · tocca per ripetere','k.ready':'Tocca per avviare','k.num':'Canto n. {n}','numS':'n. {n}',
+'c.empty':'Nessun canto assegnato a questa celebrazione.','c.goP':'Vai a «Prepara»','c.playFail':'Il telefono non ha avviato l’audio: tocca di nuovo il tasto.','c.reconnect':'Ricollega la cassa e riprova',
+'wl.on':'Schermo sempre acceso: il telefono non andrà in standby.','wl.no':'Questo browser non può tenere acceso lo schermo: allunga lo spegnimento automatico nelle impostazioni del telefono.','wl.off':'Lo schermo potrebbe spegnersi: tocca un tasto qualsiasi per tenerlo acceso.',
+'p.h':'Prepara la celebrazione','p.note':'Per ogni momento scegli il canto. I momenti senza canto non compariranno tra i tasti.','p.name':'Nome','p.date':'Data','p.new':'Nuova celebrazione','p.dup':'Duplica','p.del':'Elimina','p.delC':'Tocca ancora per eliminare','p.exp':'Esporta con i brani','p.imp':'Importa','p.add':'+ Aggiungi momento',
+'p.foot':'«Esporta con i brani» crea un unico file con scaletta e canti, da passare a chi suonerà (WhatsApp, e-mail, chiavetta): lui lo apre con «Importa». «Importa» accetta anche un backup completo (vedi Impostazioni). Nell’anteprima su claude.ai l’esportazione è bloccata; funziona nell’app installata.',
+'p.none':'— nessun canto —','p.moment':'Momento','p.songFor':'Canto per {m}','p.up':'Sposta su','p.dn':'Sposta giù','p.rm':'Togli momento','p.newM':'Nuovo momento','p.dupDone':'Celebrazione duplicata','p.copy':'(copia)','p.keepOne':'Deve restare almeno una celebrazione','defList':'Domenica',
+'x.prep':'Preparo il file…','x.saved':'File salvato in Download: {f}','x.na':'Esportazione non disponibile qui','x.bad':'File non valido','x.impSongs':'Importo i brani: {k} di {n}…','x.restored':'Backup ripristinato: {s} brani, {l} celebrazioni','x.merged':'Backup importato: {s} brani nuovi, {l} celebrazioni aggiornate o aggiunte','x.one':'Importata «{n}» ({s} brani nuovi)',
+'b.note':'I file restano salvati su questo dispositivo e funzionano anche senza connessione, anche quando arrivano dal NAS. Vanno bene MP3 o M4A, anche a qualità normale. Nella prima casella («N.°») scrivi il numero del canto sul libretto della chiesa: comparirà sul tasto, così il celebrante può annunciarlo.',
+'b.add':'Aggiungi brani','b.demo':'Crea 3 brani di prova','b.tot':'{n} brani · {s}','b.numPh':'N.°','b.numA':'Numero del canto sul libretto','b.title':'Titolo','b.licPh':'Fonte / licenza (es. registrato dal nostro coro)','b.licA':'Fonte e licenza','b.listen':'Ascolta','b.del':'Elimina brano','b.vol':'Volume','b.used':'in uso','b.nas':'dal NAS','b.gone':'non più sul NAS','b.nolic':'licenza da indicare',
+'b.empty':'Nessun brano ancora. Aggiungi i tuoi file audio, oppure crea i brani di prova per provare subito l’app con la cassa.','b.sure':'Sicuro?','b.saving':'Salvo i brani…','b.added1':'1 brano aggiunto','b.addedN':'{n} brani aggiunti',
+'d.mk':'Creo i brani di prova…','d.a':'Prova A – canto d’ingresso','d.b':'Prova B – canto di comunione','d.c':'Prova C – canto finale','d.lic':'Brano sintetico generato dall’app','d.done':'Brani di prova creati e assegnati a {a}, {b} e {c}',
+'n.h':'Archivio principale sul NAS','n.urlA':'Indirizzo della cartella dei canti sul NAS','n.sync':'Sincronizza','n.idle':'Non ancora collegato. I brani si possono comunque aggiungere a mano qui sopra.','n.clean':'Rimuovi i brani non più presenti sul NAS','n.cleanC':'Tocca ancora per rimuoverli','n.removed':'{n} brani rimossi','n.how':'Come funziona e come preparare la cartella',
+'n.li1':'Sul NAS tieni l’archivio principale. «Sincronizza» copia su questo telefono i brani nuovi o modificati. In chiesa l’app suona sempre la copia sul telefono, quindi non serve la rete.',
+'n.li2':'Chiama i file con numero e titolo, per esempio <code>128 - Te lodiamo Trinità.mp3</code>: numero del libretto e titolo vengono letti in automatico.',
+'n.li3':'In alternativa metti nella cartella un file <code>canti.json</code> con numero, titolo e licenza di ogni brano.',
+'n.li4':'Se modifichi titolo o numero sul telefono, la modifica resta finché non li cambi anche sul NAS.',
+'n.li5':'I brani tolti dal NAS non spariscono da soli: vengono segnalati e puoi rimuoverli con un tasto.',
+'n.li6':'La soluzione più semplice è mettere sul NAS anche l’app; in quel caso basta scrivere <code>canti/</code>. Le istruzioni sono nel file LEGGIMI.',
+'n.noUrl':'Scrivi prima l’indirizzo della cartella dei canti sul NAS.','n.http':'L’indirizzo è in http: Chrome lo blocca. Serve un indirizzo https.','n.reading':'Leggo l’elenco dei brani…','n.check':'Controllo {k} di {n}: {t}','n.dl':'Scarico {k} di {n}: {t}',
+'n.sum':'{n} brani sul NAS · {nu} nuovi · {up} aggiornati','n.errN':' · {n} non scaricati','n.goneN':' · {n} non più presenti sul NAS','n.now':'Sincronizzato adesso.','n.done':'Sincronizzazione completata',
+'n.empty':'Nessun brano trovato a questo indirizzo: servono file audio (.mp3, .m4a…) nell’elenco della cartella oppure un file canti.json.','n.unreach':'Archivio non raggiungibile: controlla indirizzo, connessione, password e permessi CORS del NAS.','n.last':'Ultima sincronizzazione {d} alle {h}.',
+'s.lang':'Lingua','s.fade':'Dissolvenza quando si ferma un brano:','s.fadeN':'Passando a un altro brano la dissolvenza dura al massimo 1,5 s.','s.pre':'Attesa prima della partenza:','s.preN':'Dà tempo alla cassa Bluetooth di «svegliarsi», così non si perde l’inizio del brano.',
+'s.scr':'Schermo sempre acceso','s.scr1':'Solo nella schermata Celebrazione','s.scr2':'In tutta l’app','s.scr3':'No, lascia decidere al telefono','s.scrN':'Con l’app aperta il telefono non va in standby. Lo schermo resta acceso anche fra un canto e l’altro, quindi tieni il telefono in carica o con la batteria piena.',
+'s.keep':'Tieni sveglia la cassa Bluetooth','s.keepN':'Durante la celebrazione invia un segnale non udibile, perché molte casse si spengono da sole dopo alcuni minuti di silenzio. Verifica con la vostra cassa che funzioni.',
+'s.mem':'Memoria','s.persist':'Chiedi memoria permanente','s.bk':'Backup completo','s.bkExp':'Esporta tutto','s.bkShare':'Invia a…','s.bkImp':'Importa backup','s.bkRepl':'Sostituisci tutto (cancella brani e celebrazioni attuali)',
+'s.bkN':'Un unico file con tutti i brani, le celebrazioni e le impostazioni: conservalo sul PC o su Google Drive, oppure usalo per preparare un altro telefono. Senza la casella, l’importazione aggiunge i brani che mancano e aggiorna le celebrazioni già presenti.',
+'s.before':'Prima della messa','s.b1':'Installa l’app sulla schermata Home (menu di Chrome → «Installa app»).','s.b2':'Attiva «Non disturbare», così le notifiche non finiscono nella cassa.','s.b3':'Impostazioni Android → App → Chrome → Batteria: «Senza restrizioni».','s.b4':'Prova un tasto con la cassa accesa prima che entri la gente.',
+'bk.info':'{s} brani ({mb}) e {l} celebrazioni. Ultimo backup: {d}.','bk.never':'mai','bk.saved':'Backup salvato in Download ({mb})','bk.shareNA':'Invio non disponibile: usa «Esporta tutto»','bk.shareFail':'Invio non riuscito: file troppo grande? Usa «Esporta tutto»',
+'mem.use':'Usati {u} su {q} disponibili.','mem.p':'Memoria permanente attiva: i brani non verranno cancellati dal browser.','mem.np':'Memoria non ancora permanente: installa l’app e premi il pulsante qui sotto.','mem.na':'Informazioni sulla memoria non disponibili in questo browser.','mem.nodb':'Attenzione: questo browser non permette di salvare i brani; verranno persi alla chiusura.','mem.ok':'Memoria permanente attivata','mem.denied':'Il browser non l’ha concessa: installa prima l’app sulla Home','mem.naHere':'Non disponibile qui',
+'save.fail':'Salvataggio non riuscito: memoria piena?','start':'Per iniziare: «Brani» → aggiungi i canti, poi «Prepara»',
+'m.ingresso':'Ingresso','m.penit':'Atto penitenziale','m.gloria':'Gloria','m.salmo':'Salmo responsoriale','m.accl':'Acclamazione al Vangelo','m.offert':'Offertorio','m.santo':'Santo','m.mistero':'Mistero della fede','m.padre':'Padre nostro','m.agnello':'Agnello di Dio','m.comun':'Comunione','m.ringr':'Ringraziamento','m.finale':'Canto finale'},
+
+en:{app:'Songs for Mass','nav.celebra':'Celebration','nav.prepara':'Prepare','nav.brani':'Songs','nav.impost':'Settings',
+'c.reset':'Start over','c.resetT':'Mark all songs as not yet played','c.church':'Church mode','c.int':'Playback stopped: did the Bluetooth speaker disconnect?','c.resume':'Resume','c.stop1':'Stop','c.exit':'Press and hold to exit','c.hold':'Keep holding…',
+'k.err':'File can’t be read','k.play':'Playing · tap to stop','k.done':'Already played · tap to replay','k.ready':'Tap to start','k.num':'Hymn no. {n}','numS':'no. {n}',
+'c.empty':'No songs assigned to this celebration.','c.goP':'Go to “Prepare”','c.playFail':'The phone didn’t start the audio: tap the button again.','c.reconnect':'Reconnect the speaker and try again',
+'wl.on':'Screen always on: the phone won’t go to sleep.','wl.no':'This browser can’t keep the screen on: lengthen the screen timeout in the phone’s settings.','wl.off':'The screen may turn off: tap any button to keep it on.',
+'p.h':'Prepare the celebration','p.note':'Choose a song for each moment. Moments without a song won’t appear as buttons.','p.name':'Name','p.date':'Date','p.new':'New celebration','p.dup':'Duplicate','p.del':'Delete','p.delC':'Tap again to delete','p.exp':'Export with songs','p.imp':'Import','p.add':'+ Add moment',
+'p.foot':'“Export with songs” creates a single file with the running order and the songs, to give to whoever will play them (WhatsApp, email, USB stick): they open it with “Import”. “Import” also accepts a full backup (see Settings). In the claude.ai preview export is blocked; it works in the installed app.',
+'p.none':'— no song —','p.moment':'Moment','p.songFor':'Song for {m}','p.up':'Move up','p.dn':'Move down','p.rm':'Remove moment','p.newM':'New moment','p.dupDone':'Celebration duplicated','p.copy':'(copy)','p.keepOne':'At least one celebration must remain','defList':'Sunday',
+'x.prep':'Preparing the file…','x.saved':'File saved to Downloads: {f}','x.na':'Export not available here','x.bad':'Invalid file','x.impSongs':'Importing songs: {k} of {n}…','x.restored':'Backup restored: {s} songs, {l} celebrations','x.merged':'Backup imported: {s} new songs, {l} celebrations updated or added','x.one':'Imported “{n}” ({s} new songs)',
+'b.note':'Files are stored on this device and work offline, including those synced from the NAS. MP3 or M4A at normal quality are fine. In the first box (“No.”) enter the hymn number from the church hymnal: it will appear on the button so the celebrant can announce it.',
+'b.add':'Add songs','b.demo':'Create 3 test songs','b.tot':'{n} songs · {s}','b.numPh':'No.','b.numA':'Hymn number in the hymnal','b.title':'Title','b.licPh':'Source / licence (e.g. recorded by our choir)','b.licA':'Source and licence','b.listen':'Listen','b.del':'Delete song','b.vol':'Volume','b.used':'in use','b.nas':'from NAS','b.gone':'no longer on NAS','b.nolic':'licence missing',
+'b.empty':'No songs yet. Add your audio files, or create the test songs to try the app with the speaker right away.','b.sure':'Sure?','b.saving':'Saving songs…','b.added1':'1 song added','b.addedN':'{n} songs added',
+'d.mk':'Creating test songs…','d.a':'Test A – entrance song','d.b':'Test B – communion song','d.c':'Test C – closing song','d.lic':'Synthetic track generated by the app','d.done':'Test songs created and assigned to {a}, {b} and {c}',
+'n.h':'Main library on the NAS','n.urlA':'Address of the songs folder on the NAS','n.sync':'Sync','n.idle':'Not connected yet. You can still add songs manually above.','n.clean':'Remove songs no longer on the NAS','n.cleanC':'Tap again to remove them','n.removed':'{n} songs removed','n.how':'How it works and how to set up the folder',
+'n.li1':'Keep the main library on the NAS. “Sync” copies new or changed songs to this phone. In church the app always plays the copy on the phone, so no network is needed.',
+'n.li2':'Name files with number and title, e.g. <code>128 - Holy God We Praise Thy Name.mp3</code>: hymn number and title are read automatically.',
+'n.li3':'Alternatively, put a <code>canti.json</code> file in the folder with the number, title and licence of each song.',
+'n.li4':'If you change a title or number on the phone, your change stays until you also change it on the NAS.',
+'n.li5':'Songs removed from the NAS don’t disappear by themselves: they are flagged and you can remove them with one button.',
+'n.li6':'The simplest setup is to put the app on the NAS too; then just enter <code>canti/</code>. Instructions are in the README file.',
+'n.noUrl':'First enter the address of the songs folder on the NAS.','n.http':'The address is http: Chrome blocks it. An https address is required.','n.reading':'Reading the song list…','n.check':'Checking {k} of {n}: {t}','n.dl':'Downloading {k} of {n}: {t}',
+'n.sum':'{n} songs on NAS · {nu} new · {up} updated','n.errN':' · {n} not downloaded','n.goneN':' · {n} no longer on NAS','n.now':'Synced just now.','n.done':'Sync complete',
+'n.empty':'No songs found at this address: the folder listing must contain audio files (.mp3, .m4a…) or there must be a canti.json file.','n.unreach':'Library unreachable: check the address, connection, password and the NAS CORS permissions.','n.last':'Last sync {d} at {h}.',
+'s.lang':'Language','s.fade':'Fade-out when a song is stopped:','s.fadeN':'When switching to another song the fade lasts at most 1.5 s.','s.pre':'Delay before playback:','s.preN':'Gives the Bluetooth speaker time to “wake up”, so the start of the song isn’t lost.',
+'s.scr':'Screen always on','s.scr1':'Only on the Celebration screen','s.scr2':'Throughout the app','s.scr3':'No, let the phone decide','s.scrN':'While the app is open the phone won’t go to sleep. The screen stays on between songs too, so keep the phone charging or fully charged.',
+'s.keep':'Keep the Bluetooth speaker awake','s.keepN':'During the celebration it sends an inaudible signal, because many speakers switch off by themselves after a few minutes of silence. Check that it works with your speaker.',
+'s.mem':'Storage','s.persist':'Request persistent storage','s.bk':'Full backup','s.bkExp':'Export everything','s.bkShare':'Send to…','s.bkImp':'Import backup','s.bkRepl':'Replace everything (deletes current songs and celebrations)',
+'s.bkN':'A single file with all songs, celebrations and settings: keep it on your PC or Google Drive, or use it to set up another phone. Without the checkbox, importing adds missing songs and updates existing celebrations.',
+'s.before':'Before Mass','s.b1':'Install the app on the home screen (Chrome menu → “Install app”).','s.b2':'Turn on “Do Not Disturb” so notifications don’t come through the speaker.','s.b3':'Android Settings → Apps → Chrome → Battery: “Unrestricted”.','s.b4':'Test a button with the speaker on before people arrive.',
+'bk.info':'{s} songs ({mb}) and {l} celebrations. Last backup: {d}.','bk.never':'never','bk.saved':'Backup saved to Downloads ({mb})','bk.shareNA':'Sending not available: use “Export everything”','bk.shareFail':'Sending failed: file too large? Use “Export everything”',
+'mem.use':'{u} used of {q} available.','mem.p':'Persistent storage on: the browser won’t delete the songs.','mem.np':'Storage not yet persistent: install the app and press the button below.','mem.na':'Storage information not available in this browser.','mem.nodb':'Warning: this browser can’t save songs; they will be lost when it closes.','mem.ok':'Persistent storage enabled','mem.denied':'The browser didn’t grant it: install the app on the home screen first','mem.naHere':'Not available here',
+'save.fail':'Saving failed: storage full?','start':'To begin: “Songs” → add your songs, then “Prepare”',
+'m.ingresso':'Entrance','m.penit':'Penitential Act','m.gloria':'Gloria','m.salmo':'Responsorial Psalm','m.accl':'Gospel Acclamation','m.offert':'Offertory','m.santo':'Holy, Holy (Sanctus)','m.mistero':'Mystery of Faith','m.padre':'Lord’s Prayer','m.agnello':'Lamb of God','m.comun':'Communion','m.ringr':'Thanksgiving','m.finale':'Recessional'},
+
+es:{app:'Cantos de la Misa','nav.celebra':'Celebración','nav.prepara':'Preparar','nav.brani':'Cantos','nav.impost':'Ajustes',
+'c.reset':'Reiniciar','c.resetT':'Marcar todos los cantos como no sonados','c.church':'Modo iglesia','c.int':'Reproducción interrumpida: ¿se ha desconectado el altavoz Bluetooth?','c.resume':'Reanudar','c.stop1':'Detener','c.exit':'Mantén pulsado para salir','c.hold':'Sigue pulsando…',
+'k.err':'Archivo ilegible','k.play':'Sonando · toca para detener','k.done':'Ya sonado · toca para repetir','k.ready':'Toca para empezar','k.num':'Canto n.º {n}','numS':'n.º {n}',
+'c.empty':'No hay cantos asignados a esta celebración.','c.goP':'Ir a «Preparar»','c.playFail':'El teléfono no ha iniciado el audio: toca de nuevo el botón.','c.reconnect':'Vuelve a conectar el altavoz e inténtalo de nuevo',
+'wl.on':'Pantalla siempre encendida: el teléfono no entrará en reposo.','wl.no':'Este navegador no puede mantener la pantalla encendida: alarga el tiempo de apagado en los ajustes del teléfono.','wl.off':'La pantalla podría apagarse: toca cualquier botón para mantenerla encendida.',
+'p.h':'Prepara la celebración','p.note':'Elige un canto para cada momento. Los momentos sin canto no aparecerán como botones.','p.name':'Nombre','p.date':'Fecha','p.new':'Nueva celebración','p.dup':'Duplicar','p.del':'Eliminar','p.delC':'Toca de nuevo para eliminar','p.exp':'Exportar con los cantos','p.imp':'Importar','p.add':'+ Añadir momento',
+'p.foot':'«Exportar con los cantos» crea un único archivo con el orden y los cantos, para pasárselo a quien los hará sonar (WhatsApp, correo, memoria USB): lo abre con «Importar». «Importar» también acepta una copia de seguridad completa (ver Ajustes). En la vista previa de claude.ai la exportación está bloqueada; funciona en la app instalada.',
+'p.none':'— ningún canto —','p.moment':'Momento','p.songFor':'Canto para {m}','p.up':'Subir','p.dn':'Bajar','p.rm':'Quitar momento','p.newM':'Nuevo momento','p.dupDone':'Celebración duplicada','p.copy':'(copia)','p.keepOne':'Debe quedar al menos una celebración','defList':'Domingo',
+'x.prep':'Preparando el archivo…','x.saved':'Archivo guardado en Descargas: {f}','x.na':'Exportación no disponible aquí','x.bad':'Archivo no válido','x.impSongs':'Importando cantos: {k} de {n}…','x.restored':'Copia restaurada: {s} cantos, {l} celebraciones','x.merged':'Copia importada: {s} cantos nuevos, {l} celebraciones actualizadas o añadidas','x.one':'Importada «{n}» ({s} cantos nuevos)',
+'b.note':'Los archivos se guardan en este dispositivo y funcionan sin conexión, también los que llegan del NAS. Sirven MP3 o M4A, incluso de calidad normal. En la primera casilla («N.º») escribe el número del canto en el cantoral de la iglesia: aparecerá en el botón para que el celebrante pueda anunciarlo.',
+'b.add':'Añadir cantos','b.demo':'Crear 3 cantos de prueba','b.tot':'{n} cantos · {s}','b.numPh':'N.º','b.numA':'Número del canto en el cantoral','b.title':'Título','b.licPh':'Fuente / licencia (p. ej. grabado por nuestro coro)','b.licA':'Fuente y licencia','b.listen':'Escuchar','b.del':'Eliminar canto','b.vol':'Volumen','b.used':'en uso','b.nas':'del NAS','b.gone':'ya no está en el NAS','b.nolic':'falta la licencia',
+'b.empty':'Todavía no hay cantos. Añade tus archivos de audio o crea los cantos de prueba para probar la app con el altavoz.','b.sure':'¿Seguro?','b.saving':'Guardando cantos…','b.added1':'1 canto añadido','b.addedN':'{n} cantos añadidos',
+'d.mk':'Creando cantos de prueba…','d.a':'Prueba A – canto de entrada','d.b':'Prueba B – canto de comunión','d.c':'Prueba C – canto final','d.lic':'Pista sintética generada por la app','d.done':'Cantos de prueba creados y asignados a {a}, {b} y {c}',
+'n.h':'Archivo principal en el NAS','n.urlA':'Dirección de la carpeta de cantos en el NAS','n.sync':'Sincronizar','n.idle':'Aún no conectado. Puedes añadir cantos a mano aquí arriba.','n.clean':'Quitar los cantos que ya no están en el NAS','n.cleanC':'Toca de nuevo para quitarlos','n.removed':'{n} cantos eliminados','n.how':'Cómo funciona y cómo preparar la carpeta',
+'n.li1':'Guarda el archivo principal en el NAS. «Sincronizar» copia en este teléfono los cantos nuevos o modificados. En la iglesia la app siempre reproduce la copia del teléfono, así que no hace falta red.',
+'n.li2':'Nombra los archivos con número y título, por ejemplo <code>128 - Pescador de hombres.mp3</code>: el número del cantoral y el título se leen automáticamente.',
+'n.li3':'Como alternativa, pon en la carpeta un archivo <code>canti.json</code> con número, título y licencia de cada canto.',
+'n.li4':'Si cambias el título o el número en el teléfono, el cambio se mantiene hasta que lo cambies también en el NAS.',
+'n.li5':'Los cantos quitados del NAS no desaparecen solos: se señalan y puedes quitarlos con un botón.',
+'n.li6':'Lo más sencillo es poner también la app en el NAS; en ese caso basta con escribir <code>canti/</code>. Las instrucciones están en el archivo README (en inglés).',
+'n.noUrl':'Escribe primero la dirección de la carpeta de cantos en el NAS.','n.http':'La dirección es http: Chrome la bloquea. Hace falta una dirección https.','n.reading':'Leyendo la lista de cantos…','n.check':'Comprobando {k} de {n}: {t}','n.dl':'Descargando {k} de {n}: {t}',
+'n.sum':'{n} cantos en el NAS · {nu} nuevos · {up} actualizados','n.errN':' · {n} no descargados','n.goneN':' · {n} ya no están en el NAS','n.now':'Sincronizado ahora.','n.done':'Sincronización completada',
+'n.empty':'No se han encontrado cantos en esta dirección: la carpeta debe listar archivos de audio (.mp3, .m4a…) o contener un archivo canti.json.','n.unreach':'Archivo no accesible: revisa la dirección, la conexión, la contraseña y los permisos CORS del NAS.','n.last':'Última sincronización {d} a las {h}.',
+'s.lang':'Idioma','s.fade':'Fundido al detener un canto:','s.fadeN':'Al pasar a otro canto, el fundido dura como máximo 1,5 s.','s.pre':'Espera antes de empezar:','s.preN':'Da tiempo al altavoz Bluetooth para «despertarse», así no se pierde el inicio del canto.',
+'s.scr':'Pantalla siempre encendida','s.scr1':'Solo en la pantalla Celebración','s.scr2':'En toda la app','s.scr3':'No, que decida el teléfono','s.scrN':'Con la app abierta el teléfono no entra en reposo. La pantalla sigue encendida también entre un canto y otro, así que mantén el teléfono cargando o con la batería llena.',
+'s.keep':'Mantener despierto el altavoz Bluetooth','s.keepN':'Durante la celebración envía una señal inaudible, porque muchos altavoces se apagan solos tras unos minutos de silencio. Comprueba que funciona con vuestro altavoz.',
+'s.mem':'Almacenamiento','s.persist':'Solicitar almacenamiento permanente','s.bk':'Copia de seguridad completa','s.bkExp':'Exportar todo','s.bkShare':'Enviar a…','s.bkImp':'Importar copia','s.bkRepl':'Reemplazar todo (borra los cantos y celebraciones actuales)',
+'s.bkN':'Un único archivo con todos los cantos, las celebraciones y los ajustes: guárdalo en el PC o en Google Drive, o úsalo para preparar otro teléfono. Sin la casilla, la importación añade los cantos que faltan y actualiza las celebraciones existentes.',
+'s.before':'Antes de la misa','s.b1':'Instala la app en la pantalla de inicio (menú de Chrome → «Instalar aplicación»).','s.b2':'Activa «No molestar» para que las notificaciones no suenen por el altavoz.','s.b3':'Ajustes de Android → Aplicaciones → Chrome → Batería: «Sin restricciones».','s.b4':'Prueba un botón con el altavoz encendido antes de que llegue la gente.',
+'bk.info':'{s} cantos ({mb}) y {l} celebraciones. Última copia: {d}.','bk.never':'nunca','bk.saved':'Copia guardada en Descargas ({mb})','bk.shareNA':'Envío no disponible: usa «Exportar todo»','bk.shareFail':'Envío fallido: ¿archivo demasiado grande? Usa «Exportar todo»',
+'mem.use':'Usados {u} de {q} disponibles.','mem.p':'Almacenamiento permanente activo: el navegador no borrará los cantos.','mem.np':'Almacenamiento aún no permanente: instala la app y pulsa el botón de abajo.','mem.na':'Información de almacenamiento no disponible en este navegador.','mem.nodb':'Atención: este navegador no permite guardar los cantos; se perderán al cerrarlo.','mem.ok':'Almacenamiento permanente activado','mem.denied':'El navegador no lo ha concedido: instala primero la app en la pantalla de inicio','mem.naHere':'No disponible aquí',
+'save.fail':'No se ha podido guardar: ¿almacenamiento lleno?','start':'Para empezar: «Cantos» → añade los cantos, luego «Preparar»',
+'m.ingresso':'Entrada','m.penit':'Acto penitencial','m.gloria':'Gloria','m.salmo':'Salmo responsorial','m.accl':'Aclamación antes del Evangelio','m.offert':'Ofertorio','m.santo':'Santo','m.mistero':'Misterio de la fe','m.padre':'Padre nuestro','m.agnello':'Cordero de Dios','m.comun':'Comunión','m.ringr':'Acción de gracias','m.finale':'Canto final'},
+
+de:{app:'Lieder zur Messe','nav.celebra':'Feier','nav.prepara':'Vorbereiten','nav.brani':'Lieder','nav.impost':'Einstellungen',
+'c.reset':'Neu beginnen','c.resetT':'Alle Lieder als noch nicht gespielt markieren','c.church':'Kirchenmodus','c.int':'Wiedergabe unterbrochen: Ist der Bluetooth-Lautsprecher getrennt?','c.resume':'Fortsetzen','c.stop1':'Stoppen','c.exit':'Zum Beenden gedrückt halten','c.hold':'Weiter gedrückt halten…',
+'k.err':'Datei nicht lesbar','k.play':'Läuft · tippen zum Stoppen','k.done':'Schon gespielt · tippen zum Wiederholen','k.ready':'Tippen zum Starten','k.num':'Lied Nr. {n}','numS':'Nr. {n}',
+'c.empty':'Dieser Feier sind keine Lieder zugeordnet.','c.goP':'Zu „Vorbereiten“','c.playFail':'Das Telefon hat die Wiedergabe nicht gestartet: Taste erneut antippen.','c.reconnect':'Lautsprecher neu verbinden und erneut versuchen',
+'wl.on':'Bildschirm bleibt an: Das Telefon geht nicht in den Standby.','wl.no':'Dieser Browser kann den Bildschirm nicht anlassen: Verlängere die automatische Abschaltung in den Telefoneinstellungen.','wl.off':'Der Bildschirm könnte ausgehen: Tippe auf eine beliebige Taste, damit er an bleibt.',
+'p.h':'Feier vorbereiten','p.note':'Wähle für jeden Teil ein Lied. Teile ohne Lied erscheinen nicht als Tasten.','p.name':'Name','p.date':'Datum','p.new':'Neue Feier','p.dup':'Duplizieren','p.del':'Löschen','p.delC':'Zum Löschen erneut tippen','p.exp':'Mit Liedern exportieren','p.imp':'Importieren','p.add':'+ Teil hinzufügen',
+'p.foot':'„Mit Liedern exportieren“ erstellt eine einzige Datei mit Ablauf und Liedern für die Person, die sie abspielt (WhatsApp, E-Mail, USB-Stick): Sie öffnet sie mit „Importieren“. „Importieren“ nimmt auch eine vollständige Sicherung an (siehe Einstellungen). In der Vorschau auf claude.ai ist der Export gesperrt; in der installierten App funktioniert er.',
+'p.none':'— kein Lied —','p.moment':'Teil','p.songFor':'Lied für {m}','p.up':'Nach oben','p.dn':'Nach unten','p.rm':'Teil entfernen','p.newM':'Neuer Teil','p.dupDone':'Feier dupliziert','p.copy':'(Kopie)','p.keepOne':'Mindestens eine Feier muss bleiben','defList':'Sonntag',
+'x.prep':'Datei wird vorbereitet…','x.saved':'Datei in Downloads gespeichert: {f}','x.na':'Export hier nicht verfügbar','x.bad':'Ungültige Datei','x.impSongs':'Lieder werden importiert: {k} von {n}…','x.restored':'Sicherung wiederhergestellt: {s} Lieder, {l} Feiern','x.merged':'Sicherung importiert: {s} neue Lieder, {l} Feiern aktualisiert oder hinzugefügt','x.one':'„{n}“ importiert ({s} neue Lieder)',
+'b.note':'Die Dateien bleiben auf diesem Gerät gespeichert und funktionieren auch ohne Verbindung, auch wenn sie vom NAS kommen. MP3 oder M4A in normaler Qualität genügen. Trage im ersten Feld („Nr.“) die Liednummer aus dem Gesangbuch der Kirche ein: Sie erscheint auf der Taste, damit der Zelebrant sie ansagen kann.',
+'b.add':'Lieder hinzufügen','b.demo':'3 Testlieder erstellen','b.tot':'{n} Lieder · {s}','b.numPh':'Nr.','b.numA':'Liednummer im Gesangbuch','b.title':'Titel','b.licPh':'Quelle / Lizenz (z. B. von unserem Chor aufgenommen)','b.licA':'Quelle und Lizenz','b.listen':'Anhören','b.del':'Lied löschen','b.vol':'Lautstärke','b.used':'in Verwendung','b.nas':'vom NAS','b.gone':'nicht mehr auf dem NAS','b.nolic':'Lizenz fehlt',
+'b.empty':'Noch keine Lieder. Füge deine Audiodateien hinzu oder erstelle die Testlieder, um die App gleich mit dem Lautsprecher auszuprobieren.','b.sure':'Sicher?','b.saving':'Lieder werden gespeichert…','b.added1':'1 Lied hinzugefügt','b.addedN':'{n} Lieder hinzugefügt',
+'d.mk':'Testlieder werden erstellt…','d.a':'Test A – Einzugslied','d.b':'Test B – Kommunionlied','d.c':'Test C – Schlusslied','d.lic':'Von der App erzeugter synthetischer Titel','d.done':'Testlieder erstellt und {a}, {b} und {c} zugeordnet',
+'n.h':'Hauptarchiv auf dem NAS','n.urlA':'Adresse des Liederordners auf dem NAS','n.sync':'Synchronisieren','n.idle':'Noch nicht verbunden. Lieder können oben trotzdem von Hand hinzugefügt werden.','n.clean':'Lieder entfernen, die nicht mehr auf dem NAS sind','n.cleanC':'Zum Entfernen erneut tippen','n.removed':'{n} Lieder entfernt','n.how':'So funktioniert es und so richtest du den Ordner ein',
+'n.li1':'Das Hauptarchiv liegt auf dem NAS. „Synchronisieren“ kopiert neue oder geänderte Lieder auf dieses Telefon. In der Kirche spielt die App immer die Kopie auf dem Telefon, ein Netz ist also nicht nötig.',
+'n.li2':'Benenne die Dateien mit Nummer und Titel, z. B. <code>128 - Großer Gott, wir loben dich.mp3</code>: Liednummer und Titel werden automatisch übernommen.',
+'n.li3':'Alternativ lege eine Datei <code>canti.json</code> mit Nummer, Titel und Lizenz jedes Liedes in den Ordner.',
+'n.li4':'Wenn du Titel oder Nummer auf dem Telefon änderst, bleibt die Änderung, bis du sie auch auf dem NAS änderst.',
+'n.li5':'Vom NAS entfernte Lieder verschwinden nicht von selbst: Sie werden markiert und lassen sich mit einer Taste entfernen.',
+'n.li6':'Am einfachsten liegt auch die App auf dem NAS; dann genügt die Eingabe <code>canti/</code>. Die Anleitung steht in der Datei README (auf Englisch).',
+'n.noUrl':'Gib zuerst die Adresse des Liederordners auf dem NAS ein.','n.http':'Die Adresse beginnt mit http: Chrome blockiert sie. Es wird eine https-Adresse benötigt.','n.reading':'Liederliste wird gelesen…','n.check':'Prüfe {k} von {n}: {t}','n.dl':'Lade {k} von {n}: {t}',
+'n.sum':'{n} Lieder auf dem NAS · {nu} neu · {up} aktualisiert','n.errN':' · {n} nicht geladen','n.goneN':' · {n} nicht mehr auf dem NAS','n.now':'Gerade synchronisiert.','n.done':'Synchronisierung abgeschlossen',
+'n.empty':'An dieser Adresse wurden keine Lieder gefunden: Der Ordner muss Audiodateien (.mp3, .m4a…) auflisten oder eine Datei canti.json enthalten.','n.unreach':'Archiv nicht erreichbar: Prüfe Adresse, Verbindung, Passwort und die CORS-Freigaben des NAS.','n.last':'Letzte Synchronisierung {d} um {h}.',
+'s.lang':'Sprache','s.fade':'Ausblenden beim Stoppen eines Liedes:','s.fadeN':'Beim Wechsel zu einem anderen Lied dauert das Ausblenden höchstens 1,5 s.','s.pre':'Wartezeit vor dem Start:','s.preN':'Gibt dem Bluetooth-Lautsprecher Zeit „aufzuwachen“, damit der Anfang des Liedes nicht verloren geht.',
+'s.scr':'Bildschirm bleibt an','s.scr1':'Nur im Bildschirm Feier','s.scr2':'In der ganzen App','s.scr3':'Nein, das Telefon entscheidet','s.scrN':'Solange die App offen ist, geht das Telefon nicht in den Standby. Der Bildschirm bleibt auch zwischen den Liedern an, also lade das Telefon oder sorge für einen vollen Akku.',
+'s.keep':'Bluetooth-Lautsprecher wach halten','s.keepN':'Während der Feier wird ein unhörbares Signal gesendet, weil sich viele Lautsprecher nach einigen Minuten Stille von selbst abschalten. Prüfe, ob es mit eurem Lautsprecher funktioniert.',
+'s.mem':'Speicher','s.persist':'Dauerhaften Speicher anfordern','s.bk':'Vollständige Sicherung','s.bkExp':'Alles exportieren','s.bkShare':'Senden an…','s.bkImp':'Sicherung importieren','s.bkRepl':'Alles ersetzen (löscht die aktuellen Lieder und Feiern)',
+'s.bkN':'Eine einzige Datei mit allen Liedern, Feiern und Einstellungen: Bewahre sie auf dem PC oder in Google Drive auf oder richte damit ein weiteres Telefon ein. Ohne das Häkchen fügt der Import fehlende Lieder hinzu und aktualisiert vorhandene Feiern.',
+'s.before':'Vor der Messe','s.b1':'Installiere die App auf dem Startbildschirm (Chrome-Menü → „App installieren“).','s.b2':'Aktiviere „Bitte nicht stören“, damit Benachrichtigungen nicht über den Lautsprecher kommen.','s.b3':'Android-Einstellungen → Apps → Chrome → Akku: „Nicht eingeschränkt“.','s.b4':'Teste eine Taste bei eingeschaltetem Lautsprecher, bevor die Leute kommen.',
+'bk.info':'{s} Lieder ({mb}) und {l} Feiern. Letzte Sicherung: {d}.','bk.never':'nie','bk.saved':'Sicherung in Downloads gespeichert ({mb})','bk.shareNA':'Senden nicht verfügbar: „Alles exportieren“ verwenden','bk.shareFail':'Senden fehlgeschlagen: Datei zu groß? „Alles exportieren“ verwenden',
+'mem.use':'{u} von {q} verfügbar belegt.','mem.p':'Dauerhafter Speicher aktiv: Der Browser löscht die Lieder nicht.','mem.np':'Speicher noch nicht dauerhaft: Installiere die App und drücke die Taste unten.','mem.na':'Speicherinformationen sind in diesem Browser nicht verfügbar.','mem.nodb':'Achtung: Dieser Browser kann keine Lieder speichern; sie gehen beim Schließen verloren.','mem.ok':'Dauerhafter Speicher aktiviert','mem.denied':'Der Browser hat ihn nicht gewährt: Installiere zuerst die App auf dem Startbildschirm','mem.naHere':'Hier nicht verfügbar',
+'save.fail':'Speichern fehlgeschlagen: Speicher voll?','start':'Zum Start: „Lieder“ → Lieder hinzufügen, dann „Vorbereiten“',
+'m.ingresso':'Einzug','m.penit':'Bußakt','m.gloria':'Gloria','m.salmo':'Antwortpsalm','m.accl':'Ruf vor dem Evangelium','m.offert':'Gabenbereitung','m.santo':'Sanctus','m.mistero':'Geheimnis des Glaubens','m.padre':'Vaterunser','m.agnello':'Agnus Dei','m.comun':'Kommunion','m.ringr':'Danksagung','m.finale':'Schlusslied'},
+
+fr:{app:'Chants de la Messe','nav.celebra':'Célébration','nav.prepara':'Préparer','nav.brani':'Chants','nav.impost':'Réglages',
+'c.reset':'Recommencer','c.resetT':'Marquer tous les chants comme non joués','c.church':'Mode église','c.int':'Lecture interrompue : l’enceinte Bluetooth s’est-elle déconnectée ?','c.resume':'Reprendre','c.stop1':'Arrêter','c.exit':'Maintenir appuyé pour quitter','c.hold':'Continuez d’appuyer…',
+'k.err':'Fichier illisible','k.play':'En lecture · touchez pour arrêter','k.done':'Déjà joué · touchez pour rejouer','k.ready':'Touchez pour lancer','k.num':'Chant n° {n}','numS':'n° {n}',
+'c.empty':'Aucun chant attribué à cette célébration.','c.goP':'Aller à « Préparer »','c.playFail':'Le téléphone n’a pas lancé l’audio : touchez à nouveau le bouton.','c.reconnect':'Reconnectez l’enceinte et réessayez',
+'wl.on':'Écran toujours allumé : le téléphone ne se mettra pas en veille.','wl.no':'Ce navigateur ne peut pas garder l’écran allumé : allongez le délai de mise en veille dans les réglages du téléphone.','wl.off':'L’écran pourrait s’éteindre : touchez n’importe quel bouton pour le garder allumé.',
+'p.h':'Préparer la célébration','p.note':'Choisissez un chant pour chaque moment. Les moments sans chant n’apparaîtront pas parmi les boutons.','p.name':'Nom','p.date':'Date','p.new':'Nouvelle célébration','p.dup':'Dupliquer','p.del':'Supprimer','p.delC':'Touchez à nouveau pour supprimer','p.exp':'Exporter avec les chants','p.imp':'Importer','p.add':'+ Ajouter un moment',
+'p.foot':'« Exporter avec les chants » crée un seul fichier avec le déroulé et les chants, à transmettre à la personne qui les jouera (WhatsApp, e-mail, clé USB) : elle l’ouvre avec « Importer ». « Importer » accepte aussi une sauvegarde complète (voir Réglages). Dans l’aperçu sur claude.ai l’export est bloqué ; il fonctionne dans l’app installée.',
+'p.none':'— aucun chant —','p.moment':'Moment','p.songFor':'Chant pour {m}','p.up':'Monter','p.dn':'Descendre','p.rm':'Retirer le moment','p.newM':'Nouveau moment','p.dupDone':'Célébration dupliquée','p.copy':'(copie)','p.keepOne':'Il doit rester au moins une célébration','defList':'Dimanche',
+'x.prep':'Préparation du fichier…','x.saved':'Fichier enregistré dans Téléchargements : {f}','x.na':'Export non disponible ici','x.bad':'Fichier non valide','x.impSongs':'Import des chants : {k} sur {n}…','x.restored':'Sauvegarde restaurée : {s} chants, {l} célébrations','x.merged':'Sauvegarde importée : {s} nouveaux chants, {l} célébrations mises à jour ou ajoutées','x.one':'« {n} » importée ({s} nouveaux chants)',
+'b.note':'Les fichiers restent enregistrés sur cet appareil et fonctionnent sans connexion, y compris ceux venant du NAS. Des MP3 ou M4A de qualité normale conviennent. Dans la première case (« N° »), indiquez le numéro du chant dans le carnet de l’église : il apparaîtra sur le bouton pour que le célébrant puisse l’annoncer.',
+'b.add':'Ajouter des chants','b.demo':'Créer 3 chants de test','b.tot':'{n} chants · {s}','b.numPh':'N°','b.numA':'Numéro du chant dans le carnet','b.title':'Titre','b.licPh':'Source / licence (ex. enregistré par notre chorale)','b.licA':'Source et licence','b.listen':'Écouter','b.del':'Supprimer le chant','b.vol':'Volume','b.used':'utilisé','b.nas':'du NAS','b.gone':'plus sur le NAS','b.nolic':'licence à indiquer',
+'b.empty':'Aucun chant pour l’instant. Ajoutez vos fichiers audio ou créez les chants de test pour essayer tout de suite l’app avec l’enceinte.','b.sure':'Sûr ?','b.saving':'Enregistrement des chants…','b.added1':'1 chant ajouté','b.addedN':'{n} chants ajoutés',
+'d.mk':'Création des chants de test…','d.a':'Test A – chant d’entrée','d.b':'Test B – chant de communion','d.c':'Test C – chant d’envoi','d.lic':'Morceau synthétique généré par l’app','d.done':'Chants de test créés et attribués à {a}, {b} et {c}',
+'n.h':'Archive principale sur le NAS','n.urlA':'Adresse du dossier des chants sur le NAS','n.sync':'Synchroniser','n.idle':'Pas encore connecté. Vous pouvez toujours ajouter des chants à la main ci-dessus.','n.clean':'Retirer les chants qui ne sont plus sur le NAS','n.cleanC':'Touchez à nouveau pour les retirer','n.removed':'{n} chants retirés','n.how':'Fonctionnement et préparation du dossier',
+'n.li1':'L’archive principale reste sur le NAS. « Synchroniser » copie sur ce téléphone les chants nouveaux ou modifiés. À l’église, l’app joue toujours la copie du téléphone : pas besoin de réseau.',
+'n.li2':'Nommez les fichiers avec numéro et titre, par exemple <code>128 - Peuple de Dieu.mp3</code> : le numéro du carnet et le titre sont lus automatiquement.',
+'n.li3':'Sinon, placez dans le dossier un fichier <code>canti.json</code> avec le numéro, le titre et la licence de chaque chant.',
+'n.li4':'Si vous modifiez le titre ou le numéro sur le téléphone, la modification reste jusqu’à ce que vous les changiez aussi sur le NAS.',
+'n.li5':'Les chants retirés du NAS ne disparaissent pas tout seuls : ils sont signalés et vous pouvez les retirer d’un bouton.',
+'n.li6':'Le plus simple est de mettre aussi l’app sur le NAS ; il suffit alors d’indiquer <code>canti/</code>. Les instructions sont dans le fichier README (en anglais).',
+'n.noUrl':'Indiquez d’abord l’adresse du dossier des chants sur le NAS.','n.http':'L’adresse est en http : Chrome la bloque. Une adresse https est nécessaire.','n.reading':'Lecture de la liste des chants…','n.check':'Vérification {k} sur {n} : {t}','n.dl':'Téléchargement {k} sur {n} : {t}',
+'n.sum':'{n} chants sur le NAS · {nu} nouveaux · {up} mis à jour','n.errN':' · {n} non téléchargés','n.goneN':' · {n} plus sur le NAS','n.now':'Synchronisé à l’instant.','n.done':'Synchronisation terminée',
+'n.empty':'Aucun chant trouvé à cette adresse : le dossier doit lister des fichiers audio (.mp3, .m4a…) ou contenir un fichier canti.json.','n.unreach':'Archive inaccessible : vérifiez l’adresse, la connexion, le mot de passe et les autorisations CORS du NAS.','n.last':'Dernière synchronisation le {d} à {h}.',
+'s.lang':'Langue','s.fade':'Fondu à l’arrêt d’un chant :','s.fadeN':'En passant à un autre chant, le fondu dure au maximum 1,5 s.','s.pre':'Délai avant le départ :','s.preN':'Laisse à l’enceinte Bluetooth le temps de « se réveiller » pour ne pas perdre le début du chant.',
+'s.scr':'Écran toujours allumé','s.scr1':'Seulement sur l’écran Célébration','s.scr2':'Dans toute l’app','s.scr3':'Non, laisser le téléphone décider','s.scrN':'Tant que l’app est ouverte, le téléphone ne se met pas en veille. L’écran reste allumé aussi entre les chants : gardez le téléphone en charge ou la batterie pleine.',
+'s.keep':'Garder l’enceinte Bluetooth éveillée','s.keepN':'Pendant la célébration, un signal inaudible est envoyé, car beaucoup d’enceintes s’éteignent seules après quelques minutes de silence. Vérifiez que cela fonctionne avec votre enceinte.',
+'s.mem':'Stockage','s.persist':'Demander un stockage permanent','s.bk':'Sauvegarde complète','s.bkExp':'Tout exporter','s.bkShare':'Envoyer à…','s.bkImp':'Importer une sauvegarde','s.bkRepl':'Tout remplacer (efface les chants et célébrations actuels)',
+'s.bkN':'Un seul fichier avec tous les chants, les célébrations et les réglages : conservez-le sur le PC ou sur Google Drive, ou utilisez-le pour préparer un autre téléphone. Sans la case, l’import ajoute les chants manquants et met à jour les célébrations existantes.',
+'s.before':'Avant la messe','s.b1':'Installez l’app sur l’écran d’accueil (menu Chrome → « Installer l’application »).','s.b2':'Activez « Ne pas déranger » pour que les notifications ne passent pas dans l’enceinte.','s.b3':'Paramètres Android → Applications → Chrome → Batterie : « Non restreinte ».','s.b4':'Testez un bouton avec l’enceinte allumée avant l’arrivée des fidèles.',
+'bk.info':'{s} chants ({mb}) et {l} célébrations. Dernière sauvegarde : {d}.','bk.never':'jamais','bk.saved':'Sauvegarde enregistrée dans Téléchargements ({mb})','bk.shareNA':'Envoi non disponible : utilisez « Tout exporter »','bk.shareFail':'Échec de l’envoi : fichier trop volumineux ? Utilisez « Tout exporter »',
+'mem.use':'{u} utilisés sur {q} disponibles.','mem.p':'Stockage permanent actif : le navigateur n’effacera pas les chants.','mem.np':'Stockage pas encore permanent : installez l’app et appuyez sur le bouton ci-dessous.','mem.na':'Informations de stockage non disponibles dans ce navigateur.','mem.nodb':'Attention : ce navigateur ne peut pas enregistrer les chants ; ils seront perdus à la fermeture.','mem.ok':'Stockage permanent activé','mem.denied':'Le navigateur ne l’a pas accordé : installez d’abord l’app sur l’écran d’accueil','mem.naHere':'Non disponible ici',
+'save.fail':'Échec de l’enregistrement : stockage plein ?','start':'Pour commencer : « Chants » → ajoutez les chants, puis « Préparer »',
+'m.ingresso':'Entrée','m.penit':'Préparation pénitentielle','m.gloria':'Gloire à Dieu','m.salmo':'Psaume','m.accl':'Acclamation de l’Évangile','m.offert':'Offertoire','m.santo':'Sanctus','m.mistero':'Anamnèse','m.padre':'Notre Père','m.agnello':'Agneau de Dieu','m.comun':'Communion','m.ringr':'Action de grâce','m.finale':'Chant d’envoi'}
+};
+const LANGS=[['it','🇮🇹','Italiano'],['en','🇬🇧','English'],['es','🇪🇸','Español'],['de','🇩🇪','Deutsch'],['fr','🇫🇷','Français']];
+const LOC={it:'it-IT',en:'en-GB',es:'es-ES',de:'de-DE',fr:'fr-FR'};
+const MK=['ingresso','penit','gloria','salmo','accl','offert','santo','mistero','padre','agnello','comun','ringr','finale'];
+let lang='it';
+const t=(k,v)=>{let s=(L[lang]&&L[lang][k])??L.it[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const IT_M=MK.map(k=>L.it['m.'+k]);
+const momName=it=>it.k?t('m.'+it.k):it.m;
+function normList(l){for(const it of l.items||[])if(!it.k){const i=IT_M.indexOf(it.m);if(i>=0){it.k=MK[i];it.m=''}}return l}
+const loc=()=>LOC[lang]||'it-IT';
+const DEF={fade:2.5,preroll:500,keep:false,screen:'celebra',lang:null};
+const S={songs:[],lists:[],cur:null,set:{...DEF}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtDate=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(loc(),{day:'2-digit',month:'2-digit',year:'numeric'})};
+const mmss=t=>{t=Math.max(0,Math.round(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const mb=b=>(b/1048576).toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1})+' MB';
+const secs=(x,d)=>x.toLocaleString(loc(),{minimumFractionDigits:d,maximumFractionDigits:1})+' s';
+
+/* ---------- archivio locale (IndexedDB) ---------- */
+let db=null;
+const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('canti-messa',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('songs',{keyPath:'id'});d.createObjectStore('lists',{keyPath:'id'});d.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const tx=(st,mode,fn)=>new Promise((res,rej)=>{const t=db.transaction(st,mode);const r=fn(t.objectStore(st));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)});
+const all=st=>db?tx(st,'readonly',s=>s.getAll()).catch(()=>[]):Promise.resolve([]);
+const get=(st,k)=>db?tx(st,'readonly',s=>s.get(k)).catch(()=>undefined):Promise.resolve();
+const put=(st,v,k)=>db?tx(st,'readwrite',s=>k===undefined?s.put(v):s.put(v,k)).catch(e=>toast(t('save.fail'))):Promise.resolve();
+const del=(st,k)=>db?tx(st,'readwrite',s=>s.delete(k)).catch(()=>{}):Promise.resolve();
+
+const newList=name=>({id:uid(),name,date:today(),items:MK.map(k=>({id:uid(),k,m:'',song:null})),upd:Date.now()});
+const list=()=>S.lists.find(l=>l.id===S.cur)||S.lists[0];
+const songOf=id=>id?S.songs.find(s=>s.id===id):null;
+const saveList=l=>{l.upd=Date.now();return put('lists',l)};
+const saveSet=()=>put('kv',S.set,'set');
+
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
+function twoTap(btn,label,fn){if(btn.dataset.arm){delete btn.dataset.arm;btn.textContent=btn.dataset.lbl;fn();return}btn.dataset.lbl=btn.textContent;btn.dataset.arm=1;btn.textContent=label;setTimeout(()=>{if(btn.dataset.arm){delete btn.dataset.arm;btn.textContent=btn.dataset.lbl}},3000)}
+
+/* ---------- navigazione ---------- */
+let view='celebra';
+function show(v){view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.id!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+  if(v==='celebra')arm();else{disarm();keepOff()}
+  if(wantScreen())screenOn();else screenOff();
+  if(v==='impost')renderI();if(v==='prepara')renderP();window.scrollTo(0,0)}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+
+/* ---------- audio: celebrazione ---------- */
+let players={},playing=null,done=new Set(),ac=null,osc=null,wl=null,lastTap=0;
+function itemsOn(){return list().items.filter(i=>songOf(i.song))}
+function arm(){disarm();for(const it of itemsOn()){const s=songOf(it.song);if(!s.blob)continue;const a=new Audio();a.preload='auto';a._url=URL.createObjectURL(s.blob);a.src=a._url;
+  a.onended=()=>{done.add(it.id);if(playing===it.id)playing=null;renderC()};
+  a.onpause=()=>{if(a._stop||a.ended){a._stop=false;return}if(playing===it.id)interrupted(it.id)};
+  a.onerror=()=>{a._err=true;renderC()};
+  a.load();players[it.id]=a}
+  renderC()}
+function disarm(){for(const k in players){const a=players[k];a._stop=true;a.pause();URL.revokeObjectURL(a._url)}players={};playing=null;$('#int').hidden=true}
+function ctx(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state==='suspended')ac.resume()}catch(e){return null}return ac}
+function keepOn(){const c=ctx();if(!c||osc)return;osc=c.createOscillator();const g=c.createGain();osc.frequency.value=20;g.gain.value=0.004;osc.connect(g).connect(c.destination);osc.start()}
+function keepOff(){if(osc){try{osc.stop();osc.disconnect()}catch(e){}osc=null}}
+async function preroll(){const ms=S.set.preroll;if(!ms||osc)return;const c=ctx();if(!c)return;try{const b=c.createBuffer(1,Math.ceil(c.sampleRate*ms/1000),c.sampleRate);const src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start()}catch(e){}await sleep(ms)}
+/* schermo sempre acceso (Screen Wake Lock) */
+const wantScreen=()=>S.set.screen==='sempre'||(S.set.screen==='celebra'&&view==='celebra');
+function wlShow(){const e=$('#wlInd');if(S.set.screen==='no'){e.hidden=true;return}e.hidden=false;e.classList.toggle('off',!wl);
+  e.textContent=wl?t('wl.on'):!('wakeLock' in navigator)?t('wl.no'):t('wl.off')}
+async function screenOn(){if(!wantScreen()||wl||document.visibilityState!=='visible'){wlShow();return}try{if('wakeLock' in navigator){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;wlShow()})}}catch(e){}wlShow()}
+async function screenOff(){if(wl&&!wantScreen()){try{await wl.release()}catch(e){}wl=null}wlShow()}
+async function wake(){if(S.set.keep)keepOn();await screenOn()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')screenOn()});
+document.addEventListener('pointerdown',()=>{if(!wl&&wantScreen())screenOn()},{passive:true});
+
+async function start(id){const a=players[id];if(!a)return;$('#int').hidden=true;await preroll();const s=songOf(list().items.find(i=>i.id===id)?.song);
+  a._stop=false;try{a.currentTime=0}catch(e){}a.volume=Math.min(1,s?.vol??1);playing=id;renderC();
+  try{await a.play()}catch(e){if(playing===id)playing=null;renderC();toast(t('c.playFail'))}}
+function stop(id,secs){const a=players[id];if(!a)return Promise.resolve();return new Promise(r=>{const v0=a.volume,ms=secs*1000,t0=Date.now();
+  const fine=()=>{a._stop=true;a.pause();try{a.currentTime=0}catch(e){}a.volume=v0;done.add(id);if(playing===id)playing=null;$('#int').hidden=true;renderC();r()};
+  if(!ms||a.paused){fine();return}const h=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);a.volume=Math.max(0,v0*(1-k));if(k>=1){clearInterval(h);fine()}},40)})}
+async function tap(id){const now=Date.now();if(now-lastTap<450)return;lastTap=now;wake();
+  if(playing===id){await stop(id,S.set.fade);return}
+  if(playing)await stop(playing,Math.min(1.5,S.set.fade));
+  await start(id)}
+let intId=null;
+function interrupted(id){intId=id;$('#int').hidden=false}
+$('#intGo').onclick=async()=>{const a=players[intId];$('#int').hidden=true;if(!a)return;try{await a.play()}catch(e){toast(t('c.reconnect'))}};
+$('#intStop').onclick=()=>{if(intId)stop(intId,0)};
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.tasto');if(b)tap(b.dataset.id)});
+$('#stopAll').onclick=()=>{if(playing)stop(playing,Math.min(1,S.set.fade))};
+$('#reset').onclick=()=>{done=new Set();renderC()};
+$('#selC').onchange=e=>{S.cur=e.target.value;put('kv',S.cur,'cur');arm();renderSel()};
+
+function renderC(){const its=itemsOn();
+  $('#grid').innerHTML=its.length?its.map((it,n)=>{const s=songOf(it.song),a=players[it.id];const st=playing===it.id?'play':done.has(it.id)?'done':'';
+    const lab=a&&a._err?t('k.err'):st==='play'?t('k.play'):st==='done'?t('k.done'):t('k.ready');
+    return `<button class="tasto ${st}${a&&a._err?' err':''}" data-id="${esc(it.id)}"><span class="bar"></span><span class="tm">${st==='play'?'':esc(mmss(s.dur))}</span><span class="n">${n+1}</span><span class="mo">${esc(momName(it))}</span>${s.num?`<span class="lib">${esc(t('k.num',{n:s.num}))}</span>`:''}<span class="ti">${esc(s.title)}</span><span class="st">${lab}</span></button>`}).join('')
+    :`<div class="vuoto">${esc(t('c.empty'))}<br><button class="btn" id="goP">${esc(t('c.goP'))}</button></div>`;
+  const g=$('#goP');if(g)g.onclick=()=>show('prepara');
+  $('#stopAll').disabled=!playing;$('#stopAll').textContent=playing?'STOP':'STOP';}
+setInterval(()=>{if(!playing)return;const a=players[playing];const b=document.querySelector(`.tasto[data-id="${CSS.escape(playing)}"]`);if(!a||!b)return;const d=a.duration||0;
+  b.querySelector('.bar').style.width=(d?a.currentTime/d*100:0)+'%';b.querySelector('.tm').textContent=d?'−'+mmss(d-a.currentTime):''},250);
+
+/* modalità chiesa: nasconde i menu, esce con pressione lunga */
+$('#chiesaBtn').onclick=async()=>{document.body.classList.add('chiesa');$('header').hidden=true;$('#esci').hidden=false;wake();try{await document.documentElement.requestFullscreen()}catch(e){}};
+let lp;const esci=$('#esci');
+esci.addEventListener('pointerdown',()=>{esci.textContent=t('c.hold');lp=setTimeout(()=>{document.body.classList.remove('chiesa');$('header').hidden=false;esci.hidden=true;esci.textContent=t('c.exit');try{document.exitFullscreen()}catch(e){}},1000)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>esci.addEventListener(ev,()=>{clearTimeout(lp);if(!esci.hidden)esci.textContent=t('c.exit')}));
+
+/* ---------- prepara ---------- */
+function renderSel(){const l=list();const o=S.lists.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<option value="${esc(x.id)}"${x.id===l.id?' selected':''}>${esc(x.name)}${x.date?' · '+esc(fmtDate(x.date)):''}</option>`).join('');$('#selC').innerHTML=o;$('#selP').innerHTML=o}
+function renderP(){const l=list();renderSel();$('#lName').value=l.name;$('#lDate').value=l.date||'';
+  const so=S.songs.slice().sort((a,b)=>a.title.localeCompare(b.title,lang));
+  const opts=v=>`<option value="">${esc(t('p.none'))}</option>`+so.map(x=>`<option value="${esc(x.id)}"${x.id===v?' selected':''}>${x.num?esc(t('numS',{n:x.num}))+' · ':''}${esc(x.title)}</option>`).join('');
+  $('#rows').innerHTML=l.items.map((it,i)=>`<div class="row${songOf(it.song)?' on':''}" data-i="${i}"><input type="text" class="mo" value="${esc(momName(it))}" aria-label="${esc(t('p.moment'))}"><select class="so" aria-label="${esc(t('p.songFor',{m:momName(it)}))}">${opts(it.song)}</select><div class="ra"><button class="ic up" aria-label="${esc(t('p.up'))}">↑</button><button class="ic dn" aria-label="${esc(t('p.dn'))}">↓</button><button class="ic rm" aria-label="${esc(t('p.rm'))}">✕</button></div></div>`).join('')}
+$('#rows').addEventListener('change',e=>{const r=e.target.closest('.row');if(!r)return;const l=list(),it=l.items[+r.dataset.i];
+  if(e.target.classList.contains('so')){it.song=e.target.value||null;r.classList.toggle('on',!!it.song)}
+  if(e.target.classList.contains('mo')){const v=e.target.value.trim();if(!v){e.target.value=momName(it)}else if(!(it.k&&v===t('m.'+it.k))){it.m=v;delete it.k}}saveList(l)});
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.row'),l=list(),i=+r.dataset.i,a=l.items;
+  if(b.classList.contains('up')&&i>0)[a[i-1],a[i]]=[a[i],a[i-1]];
+  else if(b.classList.contains('dn')&&i<a.length-1)[a[i+1],a[i]]=[a[i],a[i+1]];
+  else if(b.classList.contains('rm'))a.splice(i,1);else return;saveList(l);renderP()});
+$('#addM').onclick=()=>{const l=list();l.items.push({id:uid(),m:t('p.newM'),song:null});saveList(l);renderP();const ins=document.querySelectorAll('#rows .mo');ins[ins.length-1]?.select()};
+$('#selP').onchange=e=>{S.cur=e.target.value;put('kv',S.cur,'cur');renderP()};
+$('#lName').onchange=e=>{const l=list();l.name=e.target.value.trim()||t('nav.celebra');saveList(l);renderSel()};
+$('#lDate').onchange=e=>{const l=list();l.date=e.target.value;saveList(l);renderSel()};
+$('#lNew').onclick=()=>{const l=newList(t('p.new'));S.lists.push(l);S.cur=l.id;saveList(l);put('kv',S.cur,'cur');renderP();$('#lName').select()};
+$('#lDup').onclick=()=>{const o=list(),l={...o,id:uid(),name:o.name+' '+t('p.copy'),date:today(),items:o.items.map(i=>({...i,id:uid()}))};S.lists.push(l);S.cur=l.id;saveList(l);put('kv',S.cur,'cur');renderP();toast(t('p.dupDone'))};
+$('#lDel').onclick=e=>twoTap(e.currentTarget,t('p.delC'),()=>{if(S.lists.length<2){toast(t('p.keepOne'));return}const l=list();S.lists=S.lists.filter(x=>x!==l);del('lists',l.id);S.cur=S.lists[0].id;put('kv',S.cur,'cur');renderP()});
+
+/* esporta / importa: un file con scaletta + brani */
+const toB64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)});
+const fromB64=u=>{const [h,d]=u.split(',');const bin=atob(d),n=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)n[i]=bin.charCodeAt(i);return new Blob([n],{type:(h.match(/data:([^;]+)/)||[])[1]||'audio/mpeg'})};
+$('#lExp').onclick=async()=>{const l=list();const ids=[...new Set(l.items.map(i=>i.song).filter(id=>songOf(id)))];toast(t('x.prep'));
+  const songs=[];for(const id of ids){const s=songOf(id);songs.push({id:s.id,title:s.title,num:s.num||'',lic:s.lic,vol:s.vol,dur:s.dur,size:s.size,data:await toB64(s.blob)})}
+  const name=(l.name+' '+(l.date||'')).trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')+'.canti.json';
+  const f=new File([JSON.stringify({app:'canti-messa',v:1,list:l,songs})],name,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:l.name});return}}catch(e){if(e.name==='AbortError')return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();toast(t('x.saved',{f:name}))}catch(e){toast(t('x.na'))}};
+const clear=st=>db?tx(st,'readwrite',x=>x.clear()).catch(()=>{}):Promise.resolve();
+/* importa: riconosce sia la singola celebrazione (.canti.json) sia il backup completo (.cantibackup) */
+async function importAny(f,replace){const head=await f.slice(0,25).text();
+  if(head.startsWith('CANTIMESSA1\n')){const n=parseInt(head.slice(12,24),10),base=25+n;const meta=JSON.parse(await f.slice(25,base).text());
+    if(meta.app!=='canti-messa')throw 0;disarm();
+    if(replace){await clear('songs');await clear('lists');S.songs=[];S.lists=[]}
+    let k=0,add=0;for(const m of meta.songs){k++;toast(t('x.impSongs',{k,n:meta.songs.length}));if(S.songs.some(x=>x.id===m.id))continue;
+      const blob=new Blob([await f.slice(base+m.off,base+m.off+m.len).arrayBuffer()],{type:m.type||'audio/mpeg'});const {off,len,type,...rest}=m;const ns={...rest,blob,size:blob.size};S.songs.push(ns);await put('songs',ns);add++}
+    for(const l of meta.lists){normList(l);const i=S.lists.findIndex(x=>x.id===l.id);if(i>=0)S.lists[i]=l;else S.lists.push(l);await put('lists',l)}
+    if(replace){S.set={...DEF,...(meta.set||{}),lang:S.set.lang};await saveSet()}
+    if(!S.lists.length){const l=newList(t('defList'));S.lists.push(l);await saveList(l)}
+    S.cur=S.lists.some(l=>l.id===meta.cur)?meta.cur:S.lists[0].id;put('kv',S.cur,'cur');renderAll();if(view==='impost')renderI();
+    toast(replace?t('x.restored',{s:S.songs.length,l:S.lists.length}):t('x.merged',{s:add,l:meta.lists.length}));return}
+  const j=JSON.parse(await f.text());if(j.app!=='canti-messa'||!j.list)throw 0;
+  let n=0;for(const s of j.songs||[]){if(S.songs.some(x=>x.id===s.id))continue;const blob=fromB64(s.data);const ns={id:s.id,title:s.title,num:s.num||'',lic:s.lic||'',vol:s.vol??1,dur:s.dur||0,size:blob.size,blob,add:Date.now()};S.songs.push(ns);await put('songs',ns);n++}
+  const l=normList(j.list);const i=S.lists.findIndex(x=>x.id===l.id);if(i>=0)S.lists[i]=l;else S.lists.push(l);await saveList(l);S.cur=l.id;put('kv',S.cur,'cur');renderAll();toast(t('x.one',{n:l.name,s:n}))}
+$('#lImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await importAny(f,false)}catch(err){toast(t('x.bad'))}};
+
+/* backup completo: intestazione + elenco in JSON + file audio originali in coda (niente conversioni, niente memoria sprecata) */
+function backupFile(){const meta={app:'canti-messa',kind:'backup',v:1,date:new Date().toISOString(),set:S.set,cur:S.cur,lists:S.lists,songs:[]};let off=0;const parts=[];
+  for(const s of S.songs){if(!s.blob)continue;const {blob,...m}=s;meta.songs.push({...m,off,len:blob.size,type:blob.type});parts.push(blob);off+=blob.size}
+  const enc=new TextEncoder(),js=enc.encode(JSON.stringify(meta)),head=enc.encode('CANTIMESSA1\n'+String(js.length).padStart(12,'0')+'\n');
+  return new File([head,js,...parts],`canti-messa-backup-${today()}.cantibackup`,{type:'application/octet-stream'})}
+async function markBackup(){await put('kv',today(),'lastBk');renderI()}
+$('#bkExp').onclick=async()=>{const f=backupFile();try{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();toast(t('bk.saved',{mb:mb(f.size)}));markBackup()}catch(e){toast(t('x.na'))}};
+$('#bkShare').onclick=async()=>{const f=backupFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Backup '+t('app')});markBackup();return}toast(t('bk.shareNA'))}catch(e){if(e.name!=='AbortError')toast(t('bk.shareFail'))}};
+$('#bkImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const rep=$('#bkRepl').checked;try{await importAny(f,rep);$('#bkRepl').checked=false;$('#bkReplL').classList.remove('danger')}catch(err){toast(t('x.bad'))}};
+$('#bkRepl').onchange=e=>$('#bkReplL').classList.toggle('danger',e.target.checked);
+
+/* ---------- brani ---------- */
+const dur=blob=>new Promise(r=>{const a=new Audio(),u=URL.createObjectURL(blob);let ok=false;const end=v=>{if(ok)return;ok=true;URL.revokeObjectURL(u);r(v)};a.preload='metadata';a.onloadedmetadata=()=>end(isFinite(a.duration)?a.duration:0);a.onerror=()=>end(0);a.src=u;setTimeout(()=>end(0),5000)});
+async function addSong(blob,title,lic){const s={id:uid(),title,num:'',lic:lic||'',vol:1,blob,size:blob.size,dur:await dur(blob),add:Date.now()};S.songs.push(s);await put('songs',s);return s}
+$('#files').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;toast(t('b.saving'));for(const f of fs)await addSong(f,f.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' '));renderAll();toast(fs.length===1?t('b.added1'):t('b.addedN',{n:fs.length}))};
+function renderB(){const so=S.songs.slice().sort((a,b)=>a.title.localeCompare(b.title,lang));const used=new Set(S.lists.flatMap(l=>l.items.map(i=>i.song)));
+  $('#nasClean').hidden=!S.songs.some(x=>x.gone);$('#tot').textContent=so.length?t('b.tot',{n:so.length,s:mb(so.reduce((a,x)=>a+(x.size||0),0))}):'';
+  $('#songs').innerHTML=so.length?so.map(s=>`<div class="song" data-id="${esc(s.id)}"><input type="text" class="num" inputmode="numeric" value="${esc(s.num)}" placeholder="${esc(t('b.numPh'))}" aria-label="${esc(t('b.numA'))}" title="${esc(t('b.numA'))}"><input type="text" class="ti" value="${esc(s.title)}" aria-label="${esc(t('b.title'))}"><input type="text" class="lic" value="${esc(s.lic)}" placeholder="${esc(t('b.licPh'))}" aria-label="${esc(t('b.licA'))}"><div class="ra"><button class="ic pv" aria-label="${esc(t('b.listen'))}">▶</button><button class="ic rm" aria-label="${esc(t('b.del'))}">✕</button></div>
+    <div class="meta"><span>${esc(mmss(s.dur))}</span><span>${esc(mb(s.size||0))}</span><label>${esc(t('b.vol'))} <input type="range" class="vol" min="0.3" max="1" step="0.05" value="${s.vol??1}"></label>${used.has(s.id)?`<span>${esc(t('b.used'))}</span>`:''}${s.src?`<span>${esc(t('b.nas'))}</span>`:''}${s.gone?`<span class="nolic">${esc(t('b.gone'))}</span>`:''}${s.lic?'':`<span class="nolic">${esc(t('b.nolic'))}</span>`}</div></div>`).join('')
+    :`<p class="note">${esc(t('b.empty'))}</p>`}
+$('#songs').addEventListener('change',e=>{const r=e.target.closest('.song');if(!r)return;const s=songOf(r.dataset.id);const c=e.target.classList;
+  if(c.contains('num'))s.num=e.target.value.trim();if(c.contains('ti'))s.title=e.target.value.trim()||s.title;if(c.contains('lic'))s.lic=e.target.value.trim();if(c.contains('vol'))s.vol=+e.target.value;put('songs',s);if(!c.contains('vol')){renderB();renderP()}});
+const prev=$('#prev');let prevId=null;
+$('#songs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.song'),s=songOf(r.dataset.id);
+  if(b.classList.contains('pv')){if(prevId===s.id&&!prev.paused){prev.pause();b.textContent='▶';prevId=null;return}document.querySelectorAll('.pv').forEach(x=>x.textContent='▶');if(prev.src)URL.revokeObjectURL(prev.src);prev.src=URL.createObjectURL(s.blob);prev.volume=s.vol??1;prev.play().catch(()=>{});prevId=s.id;b.textContent='■';prev.onended=()=>{b.textContent='▶';prevId=null}}
+  if(b.classList.contains('rm'))twoTap(b,t('b.sure'),()=>{removeSong(s);renderAll()})});
+
+/* ---------- archivio principale sul NAS ---------- */
+const AUD=/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i;
+function removeSong(s){S.songs=S.songs.filter(x=>x!==s);del('songs',s.id);for(const l of S.lists){let ch=false;for(const i of l.items)if(i.song===s.id){i.song=null;ch=true}if(ch)saveList(l)}}
+const nasBase=()=>{let u=(S.set.nas||'').trim();if(!u)return null;if(!u.endsWith('/')&&!u.endsWith('.json'))u+='/';return new URL(u,location.href)};
+function parseName(file){const n=decodeURIComponent(file.split('/').pop()).replace(AUD,'').replace(/_/g,' ').trim();const m=n.match(/^(\d+[a-zA-Z]?)\s*[-–.)]\s*(.+)$/)||n.match(/^(\d+[a-zA-Z]?)\s+(.+)$/);return m?{num:m[1],title:m[2].trim()}:{num:'',title:n}}
+async function nasList(base){
+  const jurl=base.pathname.endsWith('.json')?base:new URL('canti.json',base);
+  try{const r=await fetch(jurl,{cache:'no-store'});if(r.ok){const j=await r.json();const arr=Array.isArray(j)?j:j.canti;if(Array.isArray(arr))return arr.filter(x=>x&&x.file).map(x=>{const p=parseName(x.file);return{url:new URL(x.file,jurl).href,title:x.titolo||x.title||p.title,num:String(x.numero??x.num??p.num),lic:x.licenza||x.lic||''}})}}catch(e){}
+  if(base.pathname.endsWith('.json'))throw new Error('json');
+  const r=await fetch(base,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=new DOMParser().parseFromString(await r.text(),'text/html'),seen=new Set(),out=[];
+  for(const a of d.querySelectorAll('a[href]')){let u;try{u=new URL(a.getAttribute('href'),base)}catch(e){continue}if(!AUD.test(u.pathname)||seen.has(u.href))continue;seen.add(u.href);out.push({url:u.href,...parseName(u.pathname),lic:''})}
+  return out}
+async function ver(url){try{const r=await fetch(url,{method:'HEAD',cache:'no-store'});if(!r.ok)return null;return [r.headers.get('etag'),r.headers.get('last-modified'),r.headers.get('content-length')].join('|')}catch(e){return null}}
+function applyMeta(s,m){const o=s.rmeta||{};for(const k of ['title','num','lic'])if(m[k]&&m[k]!==o[k])s[k]=m[k];s.rmeta=m}
+function nasStatus(t,warn){const e=$('#nasSt');e.textContent=t;e.classList.toggle('warn',!!warn)}
+let syncing=false;
+async function nasSync(){if(syncing)return;const base=nasBase();if(!base){nasStatus(t('n.noUrl'),true);return}
+  if(base.protocol==='http:'&&location.protocol==='https:'){nasStatus(t('n.http'),true);return}
+  syncing=true;$('#nasSync').disabled=true;disarm();
+  try{nasStatus(t('n.reading'));const items=await nasList(base);if(!items.length)throw new Error('vuoto');
+    let nu=0,up=0,err=0,k=0;const urls=new Set(items.map(i=>i.url));
+    for(const it of items){k++;nasStatus(t('n.check',{k,n:items.length,t:it.title}));let s=S.songs.find(x=>x.src===it.url);const v=await ver(it.url);const meta={title:it.title,num:it.num,lic:it.lic};
+      if(s&&s.blob&&(v===null||v===s.ver)){applyMeta(s,meta);delete s.gone;await put('songs',s);continue}
+      nasStatus(t('n.dl',{k,n:items.length,t:it.title}));
+      try{const r=await fetch(it.url,{cache:'no-store'});if(!r.ok||(r.headers.get('content-type')||'').includes('text/html'))throw 0;let blob=await r.blob();if(!blob.type)blob=new Blob([blob],{type:'audio/mpeg'});
+        if(s){s.blob=blob;s.size=blob.size;s.dur=await dur(blob);s.ver=v;delete s.gone;applyMeta(s,meta);await put('songs',s);up++}
+        else{s={id:uid(),title:it.title,num:it.num,lic:it.lic,vol:1,blob,size:blob.size,dur:await dur(blob),add:Date.now(),src:it.url,ver:v,rmeta:meta};S.songs.push(s);await put('songs',s);nu++}
+      }catch(e){err++}}
+    let gone=0;for(const s of S.songs)if(s.src&&!urls.has(s.src)){if(!s.gone){s.gone=true;await put('songs',s)}gone++}
+    const c={n:items.length,nu,up,err,gone};
+    await put('kv',{when:Date.now(),c},'lastSync');renderAll();nasStatus(t('n.now')+' '+sumText(c),err>0);toast(t('n.done'))}
+  catch(e){nasStatus(e.message==='vuoto'?t('n.empty'):t('n.unreach'),true)}
+  finally{syncing=false;$('#nasSync').disabled=false;if(view==='celebra')arm()}}
+$('#nasSync').onclick=nasSync;
+$('#nasUrl').onchange=e=>{S.set.nas=e.target.value.trim();saveSet()};
+$('#nasClean').onclick=e=>twoTap(e.currentTarget,t('n.cleanC'),()=>{const g=S.songs.filter(x=>x.gone);g.forEach(removeSong);renderAll();toast(t('n.removed',{n:g.length}))});
+const sumText=c=>t('n.sum',c)+(c.err?t('n.errN',{n:c.err}):'')+(c.gone?t('n.goneN',{n:c.gone}):'');
+async function nasInfo(){$('#nasUrl').value=S.set.nas||'';if(syncing)return;const l=await get('kv','lastSync');if(!l){nasStatus(t('n.idle'));return}const d=new Date(l.when);nasStatus(t('n.last',{d:d.toLocaleDateString(loc()),h:d.toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})})+' '+(l.c?sumText(l.c):l.msg||''))}
+
+/* brani di prova sintetici (WAV) per provare cassa e tasti */
+function demoWav(k,secs){const sr=22050,n=sr*secs,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  const base=[261.63,220,293.66][k%3],prog=[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],tp=2.2+k*0.3;
+  for(let i=0;i<n;i++){const t=i/sr,ch=prog[Math.floor(t/tp)%4],nt=Math.floor(t*3)%3,f=base*2**(ch[nt]/12),tn=(t*3)%1;
+    const pad=ch.reduce((s,c)=>s+Math.sin(2*Math.PI*base/2*2**(c/12)*t),0)*0.07;const s=Math.sin(2*Math.PI*f*t)*Math.exp(-3*tn)*0.45+pad;const g=Math.min(1,t/0.4,(secs-t)/1.5);
+    v.setInt16(44+i*2,Math.max(-1,Math.min(1,s*g))*28000,true)}
+  return new Blob([buf],{type:'audio/wav'})}
+$('#demo').onclick=async()=>{toast(t('d.mk'));const nomi=[t('d.a'),t('d.b'),t('d.c')];const made=[];
+  for(let k=0;k<3;k++)made.push(await addSong(demoWav(k,30),nomi[k],t('d.lic')));
+  const l=list();const map={ingresso:made[0],comun:made[1],finale:made[2]};let ch=false;for(const it of l.items)if(map[it.k]&&!songOf(it.song)){it.song=map[it.k].id;ch=true}if(ch)saveList(l);
+  renderAll();toast(t('d.done',{a:t('m.ingresso'),b:t('m.comun'),c:t('m.finale')}))};
+
+/* ---------- impostazioni ---------- */
+function renderI(){bkInfo();$('#sFade').value=S.set.fade;$('#vFade').textContent=secs(S.set.fade,0);$('#sPre').value=S.set.preroll;$('#vPre').textContent=secs(S.set.preroll/1000,1);$('#sKeep').checked=S.set.keep;$('#sScreen').value=S.set.screen;renderLangs();memInfo()}
+$('#sFade').oninput=e=>{S.set.fade=+e.target.value;saveSet();renderI()};
+$('#sPre').oninput=e=>{S.set.preroll=+e.target.value;saveSet();renderI()};
+$('#sScreen').onchange=e=>{S.set.screen=e.target.value;saveSet();if(wantScreen())screenOn();else screenOff()};
+$('#sKeep').onchange=e=>{S.set.keep=e.target.checked;saveSet();if(!S.set.keep)keepOff()};
+async function bkInfo(){const last=await get('kv','lastBk');$('#bkInfo').textContent=t('bk.info',{s:S.songs.length,mb:mb(S.songs.reduce((a,x)=>a+(x.size||0),0)),l:S.lists.length,d:last?fmtDate(last):t('bk.never')})}
+async function memInfo(){let m='';try{const e=await navigator.storage.estimate();m=t('mem.use',{u:mb(e.usage||0),q:mb(e.quota||0)})+' ';const p=await navigator.storage.persisted();m+=p?t('mem.p'):t('mem.np');$('#persist').hidden=p}catch(e){m=t('mem.na')}if(!db)m=t('mem.nodb')+' '+m;$('#mem').textContent=m}
+$('#persist').onclick=async()=>{try{const ok=await navigator.storage.persist();toast(ok?t('mem.ok'):t('mem.denied'));memInfo()}catch(e){toast(t('mem.naHere'))}};
+
+function renderAll(){renderSel();renderP();renderB();if(view==='celebra')arm()}
+
+/* lingua: testi fissi con data-t / data-th / data-ta / data-tt, resto ridisegnato */
+function renderLangs(){$('#langs').innerHTML=LANGS.map(([c,f,n])=>`<button data-l="${c}" aria-pressed="${c===lang}" lang="${c}"><span class="fl" aria-hidden="true">${f}</span>${n}</button>`).join('')}
+$('#langs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l,true)});
+function applyLang(){document.documentElement.lang=lang;document.title=t('app');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
+  document.querySelectorAll('[data-tt]').forEach(e=>e.title=t(e.dataset.tt));}
+function setLang(c,save){lang=L[c]?c:'it';if(save){S.set.lang=lang;saveSet()}applyLang();renderSel();renderP();renderB();if(view==='celebra')renderC();if(view==='impost')renderI();wlShow();nasInfo()}
+
+async function init(){try{db=await idb()}catch(e){db=null}
+  S.songs=await all('songs');S.lists=await all('lists');S.set={...DEF,...(await get('kv','set')||{})};
+  lang=S.set.lang||(navigator.languages||[navigator.language||'it']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>L[x])||'it';applyLang();
+  for(const l of S.lists){const before=JSON.stringify(l.items);normList(l);if(JSON.stringify(l.items)!==before)await put('lists',l)}
+  if(!S.lists.length){const l=newList(t('defList'));S.lists.push(l);await saveList(l)}
+  const c=await get('kv','cur');S.cur=S.lists.some(l=>l.id===c)?c:S.lists[0].id;
+  renderAll();nasInfo();screenOn();if(!S.songs.length)toast(t('start'));
+  try{if(navigator.storage&&navigator.storage.persist&&matchMedia('(display-mode: standalone)').matches)navigator.storage.persist()}catch(e){}
+  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+init();
+}
+</script>
+</body>
+</html>

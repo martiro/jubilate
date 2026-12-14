@@ -1,0 +1,113 @@
+# Canti della Messa: come metterla online e installarla
+
+> **Lingue disponibili**: l'app è tradotta in italiano 🇮🇹, inglese 🇬🇧, spagnolo 🇪🇸, tedesco 🇩🇪 e francese 🇫🇷.
+> Al primo avvio usa la lingua del telefono; si cambia in **Impostazioni → Lingua**.
+> Queste istruzioni sono disponibili in italiano (questo file) e in inglese ([README.md](README.md)).
+
+L'app è fatta di pochi file statici e non ha bisogno di un server particolare.
+Per poterla installare su Android serve solo un indirizzo **https**.
+
+## 1. Metterla online (5 minuti, gratis)
+
+**Netlify Drop**, la via più semplice:
+1. Estrai lo zip in una cartella.
+2. Vai su https://app.netlify.com/drop e trascina la cartella nella pagina.
+3. Ricevi un indirizzo tipo `https://nome-a-caso.netlify.app`. Per tenerlo nel tempo crea un account gratuito e rinomina il sito, per esempio `canti-parrocchia`.
+
+In alternativa vanno bene **GitHub Pages** o **Cloudflare Pages**: basta caricare i file così come sono.
+
+## 2. Installarla sul telefono o tablet Android
+
+1. Apri l'indirizzo con **Chrome**.
+2. Menu ⋮ → **Installa app** (o «Aggiungi a schermata Home»).
+3. Apri l'app dall'icona, vai in **Impostazioni** e premi «Chiedi memoria permanente».
+
+Da quel momento l'app funziona anche **senza connessione**.
+
+## 3. Uso
+
+- **Brani**: aggiungi i file audio (MP3/M4A) a mano oppure sincronizzali dal NAS (vedi sotto). Per ognuno indica il **numero del canto sul libretto** della chiesa, che compare sul tasto e nella scelta dei canti, e annota fonte e licenza.
+- **Prepara**: scegli o crea la celebrazione e assegna un canto ai momenti che volete animare.
+- **Celebrazione**: un tasto per ogni canto. Un tocco lo avvia, un altro tocco lo ferma con dissolvenza.
+  Se tocchi un altro tasto mentre un brano suona, quello in corso sfuma e parte il nuovo. STOP ferma tutto.
+- **Lingua**: in Impostazioni scegli tra italiano, inglese, spagnolo, tedesco e francese. Al primo avvio l'app usa la lingua del telefono. Cambiando lingua si traducono anche i nomi dei momenti della messa, tranne quelli che hai rinominato tu.
+- **Schermo sempre acceso**: nella schermata Celebrazione il telefono non va in standby (in Impostazioni puoi estenderlo a tutta l'app o disattivarlo).
+- **Modalità chiesa** nasconde i menu. Per uscire tieni premuto «Tieni premuto per uscire» per un secondo.
+
+## Archivio principale sul NAS
+
+Puoi tenere i canti in una cartella del NAS e usarla come archivio principale.
+In **Brani → Archivio principale sul NAS** scrivi l'indirizzo della cartella e premi **Sincronizza**:
+l'app copia sul telefono i brani nuovi o modificati. In chiesa suona sempre la copia sul telefono,
+quindi durante la messa la rete non serve.
+
+**Nomi dei file**: `128 - Te lodiamo Trinità.mp3` → numero del libretto 128, titolo «Te lodiamo Trinità».
+
+**Cosa succede alla sincronizzazione**
+- I brani nuovi vengono scaricati.
+- Un file sostituito sul NAS con lo stesso nome viene riscaricato. Il brano resta assegnato alle celebrazioni.
+- Titolo e numero modificati a mano sul telefono restano, finché non li cambi anche sul NAS.
+- I brani tolti dal NAS vengono segnalati e li rimuovi con un tasto. Nulla sparisce da solo.
+
+### Configurazione consigliata: app e canti sullo stesso NAS
+
+1. Attiva sul NAS il server web in **https**. Su Synology: Web Station, poi DDNS e certificato Let's Encrypt dal Pannello di controllo.
+   Su QNAP: Web Server, poi myQNAPcloud e certificato.
+2. Copia i file dell'app in una cartella del sito, per esempio `canti-messa/`, e i brani in una sottocartella `canti-messa/canti/`.
+3. Dal telefono apri `https://tuo-nas.indirizzo/canti-messa/`, installa l'app e in **Brani** scrivi semplicemente `canti/`.
+
+Con app e canti sullo stesso indirizzo non servono altre configurazioni. Se il sito del NAS è protetto da password,
+Chrome la chiede all'apertura dell'app.
+
+### L'elenco dei file
+
+L'app trova i brani in due modi:
+- **elenco della cartella** generato dal server (directory listing / autoindex). Su Apache serve `Options +Indexes`,
+  su nginx `autoindex on;`;
+- **file `canti.json`** nella cartella, se il server non mostra l'elenco. Lo crei con lo script incluso:
+  `python3 crea-canti-json.py /volume1/web/canti-messa/canti`. Va rilanciato quando aggiungi brani.
+  Nel file puoi anche scrivere a mano la licenza di ogni canto.
+
+### Se l'app resta su Netlify e i canti sul NAS
+
+Funziona, ma il NAS deve consentire all'app di leggere i file con le intestazioni CORS, per esempio su nginx:
+
+```
+add_header Access-Control-Allow-Origin "https://canti-parrocchia.netlify.app";
+add_header Access-Control-Expose-Headers "ETag, Last-Modified, Content-Length";
+```
+
+In questo caso evita la password sul NAS e usa un indirizzo della cartella difficile da indovinare.
+In ogni caso l'indirizzo deve essere **https**: da un'app in https, Chrome non scarica file da indirizzi `http://`.
+
+## Passare la scaletta a chi suona
+
+Se a preparare è il celebrante e a suonare è un'altra persona: in **Prepara** → «Esporta con i brani»
+si genera un unico file con scaletta e canti. Lo si invia via WhatsApp o e-mail e chi lo riceve lo apre con «Importa».
+«Importa» accetta anche il file di backup completo.
+
+## Dove stanno i dati
+
+I brani e le scalette sono salvati **solo sul dispositivo**, nel database del browser.
+Non vengono caricati su nessun server. Se si disinstalla l'app o si cancellano i dati di Chrome, si perdono:
+per questo c'è il backup completo.
+
+## Backup completo
+
+In **Impostazioni → Backup completo**:
+- **Esporta tutto** salva in Download un unico file `canti-messa-backup-AAAA-MM-GG.cantibackup`
+  con tutti i brani, le celebrazioni e le impostazioni. **Invia a…** lo manda direttamente a Drive, e-mail o altre app.
+- **Importa backup** lo ricarica. Di norma aggiunge i brani che mancano e aggiorna le celebrazioni già presenti.
+  Con la casella «Sostituisci tutto» cancella prima il contenuto attuale e ripristina il backup così com'è.
+- Lo stesso file serve anche per preparare un secondo telefono o tablet con tutto il repertorio.
+- La pagina mostra la data dell'ultimo backup: fanne uno ogni volta che aggiungi brani.
+
+## Aggiornare l'app
+
+Sostituisci i file sul sito. Alla successiva apertura con connessione l'app si aggiorna da sola.
+Per forzare l'aggiornamento, aumenta il numero di versione dentro `sw.js` (per esempio da `canti-messa-v2` a `canti-messa-v3`).
+
+## Diritti d'autore
+
+Riprodurre in pubblico musica registrata può richiedere delle licenze, anche per canti antichi (la registrazione ha diritti propri).
+Usa il campo «fonte / licenza» di ogni brano e verifica le regole valide nella tua diocesi, ad esempio con l'ufficio amministrativo diocesano.
