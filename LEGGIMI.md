@@ -43,6 +43,7 @@ dove si possono anche rileggere presentazione e avvertenze.
 - **Brani**: aggiungi i file audio (MP3/M4A) a mano oppure sincronizzali dal NAS (vedi sotto). Finché non ci sono brani tuoi puoi creare 3 brani di prova; il pulsante sparisce quando aggiungi il primo brano vero. Per ognuno indica il **numero del canto sul libretto** della chiesa, che compare sul tasto e nella scelta dei canti, e annota fonte e licenza.
 - **Prepara**: scegli o crea la celebrazione e assegna un canto ai momenti che volete animare. Ogni celebrazione ha un **nome o descrizione** libero (se serve, scrivici anche la data, es. «Domenica 21 dicembre, IV di Avvento»).
   Con la **stellina ☆** accanto all'elenco segni come **preferite** le celebrazioni che riusi spesso: compaiono in cima, con ★, sia in Prepara sia in Celebrazione.
+  L'elenco delle celebrazioni è diviso in tre gruppi: **★ Preferite**, **Recenti** (le ultime 3 modificate) e **Altre celebrazioni** (in ordine alfabetico).
   **Duplica** crea una copia da modificare; **Elimina** (da toccare due volte per conferma) cancella la celebrazione e la sua scaletta. Se era l'unica, ne viene creata una nuova vuota.
 - **Celebrazione**: un tasto per ogni canto. Un tocco lo avvia, un altro tocco lo ferma con dissolvenza.
   Se tocchi un altro tasto mentre un brano suona, quello in corso sfuma e parte il nuovo. STOP ferma tutto.
@@ -94,6 +95,8 @@ Se non vuoi toccare la configurazione CORS, installa una copia dell'app sullo st
 
 Se a preparare è il celebrante e a suonare è un'altra persona: in **Prepara** → «Esporta con i brani»
 si genera un unico file con scaletta e canti. Lo si invia via WhatsApp o e-mail e chi lo riceve lo apre con «Importa».
+Il file conserva tutto: nome o descrizione, stellina delle preferite, momenti e, per ogni brano, numero del libretto, fonte/licenza, volume e collegamento al NAS.
+La celebrazione importata compare tra le **Recenti**. I file creati con le versioni precedenti (con la data) si importano ancora: la data viene aggiunta al nome.
 «Importa» accetta anche il file di backup completo.
 
 ## Dove stanno i dati
@@ -106,7 +109,7 @@ per questo c'è il backup completo.
 
 In **Impostazioni → Backup completo**:
 - **Esporta tutto** salva in Download un unico file `jubilate-backup-AAAA-MM-GG.cantibackup`
-  con tutti i brani, le celebrazioni e le impostazioni. **Invia a…** lo manda direttamente a Drive, e-mail o altre app.
+  con tutti i brani (con numero, licenza, volume e collegamento al NAS), le celebrazioni (con le preferite) e le impostazioni. **Invia a…** lo manda direttamente a Drive, e-mail o altre app.
 - **Importa backup** lo ricarica. Di norma aggiunge i brani che mancano e aggiorna le celebrazioni già presenti.
   Con la casella «Sostituisci tutto» cancella prima il contenuto attuale e ripristina il backup così com'è.
 - Lo stesso file serve anche per preparare un secondo telefono o tablet con tutto il repertorio.

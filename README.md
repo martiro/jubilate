@@ -43,6 +43,7 @@ where you can also reread the introduction and the notice.
 - **Songs**: add audio files (MP3/M4A) by hand or sync them from the NAS (see below). Until you have songs of your own you can create 3 test songs; the button disappears once you add your first real song. For each one, enter the **hymn number from the church hymnal**, which appears on the button and in the song picker, and note the source and licence.
 - **Prepare**: choose or create the celebration and assign a song to each moment you want to accompany with music. Each celebration has a free **name or description** (add the date there if needed, e.g. "Sunday 21 December, 4th of Advent").
   Use the **star ☆** next to the list to mark the celebrations you reuse often as **favourites**: they appear at the top, with ★, both in Prepare and in Celebration.
+  The list of celebrations is split into three groups: **★ Favourites**, **Recent** (the last 3 modified) and **Other celebrations** (alphabetical).
   **Duplicate** creates a copy to edit; **Delete** (tap twice to confirm) removes the celebration and its running order. If it was the only one, a new empty one is created.
 - **Celebration**: one button per song. One tap starts it, another tap stops it with a fade-out.
   If you tap another button while a song is playing, the current one fades out and the new one starts. STOP stops everything.
@@ -94,6 +95,8 @@ If you'd rather not touch the CORS configuration, install a copy of the app on t
 
 If the celebrant prepares and someone else plays: in **Prepare** → "Export with songs"
 a single file with the running order and songs is created. Send it via WhatsApp or email; the recipient opens it with "Import".
+The file keeps everything: name or description, favourite star, moments and, for each song, hymn number, source/licence, volume and NAS link.
+The imported celebration appears under **Recent**. Files created with earlier versions (with a date) can still be imported: the date is added to the name.
 "Import" also accepts the full backup file.
 
 ## Where the data is kept
@@ -106,7 +109,7 @@ that's what the full backup is for.
 
 In **Settings → Full backup**:
 - **Export everything** saves a single file `jubilate-backup-YYYY-MM-DD.cantibackup` to Downloads
-  with all songs, celebrations and settings. **Send to…** sends it directly to Drive, email or other apps.
+  with all songs (with hymn number, licence, volume and NAS link), celebrations (with favourites) and settings. **Send to…** sends it directly to Drive, email or other apps.
 - **Import backup** loads it back. Normally it adds missing songs and updates existing celebrations.
   With the "Replace everything" box ticked, it first deletes the current content and restores the backup exactly as it was.
 - The same file can be used to set up a second phone or tablet with the whole repertoire.
