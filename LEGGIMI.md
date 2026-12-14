@@ -1,20 +1,21 @@
-# Canti della Messa: come metterla online e installarla
+# Canti della Messa
+
+App per riprodurre i canti durante la messa da telefono o tablet: si prepara la celebrazione scegliendo un canto
+per ogni momento, e in chiesa si usa una griglia di grandi tasti. Un tocco avvia il brano, un altro lo ferma con dissolvenza.
 
 > **Lingue disponibili**: l'app è tradotta in italiano 🇮🇹, inglese 🇬🇧, spagnolo 🇪🇸, tedesco 🇩🇪 e francese 🇫🇷.
 > Al primo avvio usa la lingua del telefono; si cambia in **Impostazioni → Lingua**.
 > Queste istruzioni sono disponibili in italiano (questo file) e in inglese ([README.md](README.md)).
 
-L'app è fatta di pochi file statici e non ha bisogno di un server particolare.
-Per poterla installare su Android serve solo un indirizzo **https**.
+## 1. Usala subito
 
-## 1. Metterla online (5 minuti, gratis)
+L'app è pubblicata qui: **https://jubilate.netlify.app/**
 
-**Netlify Drop**, la via più semplice:
-1. Estrai lo zip in una cartella.
-2. Vai su https://app.netlify.com/drop e trascina la cartella nella pagina.
-3. Ricevi un indirizzo tipo `https://nome-a-caso.netlify.app`. Per tenerlo nel tempo crea un account gratuito e rinomina il sito, per esempio `canti-parrocchia`.
+Non serve installare nulla sul server: apri l'indirizzo e segui il punto 2.
+Il codice sorgente è su GitHub: https://github.com/martiro/jubilate
 
-In alternativa vanno bene **GitHub Pages** o **Cloudflare Pages**: basta caricare i file così come sono.
+Se preferisci, puoi anche installarne **una tua copia** sul tuo sito, sul NAS della parrocchia o in locale sul tuo computer
+(vedi «Installare una propria copia» più sotto).
 
 ## 2. Installarla sul telefono o tablet Android
 
@@ -24,7 +25,16 @@ In alternativa vanno bene **GitHub Pages** o **Cloudflare Pages**: basta caricar
 
 Da quel momento l'app funziona anche **senza connessione**.
 
-## 3. Uso
+## 3. Primo avvio
+
+Alla prima apertura compare una **presentazione** dell'app con le **avvertenze sull'uso dei brani** (vedi «Esclusione di responsabilità»):
+per proseguire bisogna spuntare «Ho letto e accetto queste condizioni».
+Subito dopo l'app propone una **guida passo passo**: un cursore animato mostra dove toccare, mentre un riquadro spiega ogni passaggio
+(caricare i brani, preparare la celebrazione, usarla in chiesa, fare il backup).
+La guida si può riavviare quando si vuole con il pulsante **? Guida** in alto, oppure da **Impostazioni → Informazioni**,
+dove si possono anche rileggere presentazione e avvertenze.
+
+## 4. Uso
 
 - **Brani**: aggiungi i file audio (MP3/M4A) a mano oppure sincronizzali dal NAS (vedi sotto). Per ognuno indica il **numero del canto sul libretto** della chiesa, che compare sul tasto e nella scelta dei canti, e annota fonte e licenza.
 - **Prepara**: scegli o crea la celebrazione e assegna un canto ai momenti che volete animare.
@@ -49,16 +59,6 @@ quindi durante la messa la rete non serve.
 - Titolo e numero modificati a mano sul telefono restano, finché non li cambi anche sul NAS.
 - I brani tolti dal NAS vengono segnalati e li rimuovi con un tasto. Nulla sparisce da solo.
 
-### Configurazione consigliata: app e canti sullo stesso NAS
-
-1. Attiva sul NAS il server web in **https**. Su Synology: Web Station, poi DDNS e certificato Let's Encrypt dal Pannello di controllo.
-   Su QNAP: Web Server, poi myQNAPcloud e certificato.
-2. Copia i file dell'app in una cartella del sito, per esempio `canti-messa/`, e i brani in una sottocartella `canti-messa/canti/`.
-3. Dal telefono apri `https://tuo-nas.indirizzo/canti-messa/`, installa l'app e in **Brani** scrivi semplicemente `canti/`.
-
-Con app e canti sullo stesso indirizzo non servono altre configurazioni. Se il sito del NAS è protetto da password,
-Chrome la chiede all'apertura dell'app.
-
 ### L'elenco dei file
 
 L'app trova i brani in due modi:
@@ -68,17 +68,18 @@ L'app trova i brani in due modi:
   `python3 crea-canti-json.py /volume1/web/canti-messa/canti`. Va rilanciato quando aggiungi brani.
   Nel file puoi anche scrivere a mano la licenza di ogni canto.
 
-### Se l'app resta su Netlify e i canti sul NAS
+### Usare l'app pubblicata con i canti sul NAS
 
 Funziona, ma il NAS deve consentire all'app di leggere i file con le intestazioni CORS, per esempio su nginx:
 
 ```
-add_header Access-Control-Allow-Origin "https://canti-parrocchia.netlify.app";
+add_header Access-Control-Allow-Origin "https://jubilate.netlify.app";
 add_header Access-Control-Expose-Headers "ETag, Last-Modified, Content-Length";
 ```
 
 In questo caso evita la password sul NAS e usa un indirizzo della cartella difficile da indovinare.
 In ogni caso l'indirizzo deve essere **https**: da un'app in https, Chrome non scarica file da indirizzi `http://`.
+Se non vuoi toccare la configurazione CORS, installa una copia dell'app sullo stesso NAS (vedi sotto).
 
 ## Passare la scaletta a chi suona
 
@@ -89,7 +90,7 @@ si genera un unico file con scaletta e canti. Lo si invia via WhatsApp o e-mail 
 ## Dove stanno i dati
 
 I brani e le scalette sono salvati **solo sul dispositivo**, nel database del browser.
-Non vengono caricati su nessun server. Se si disinstalla l'app o si cancellano i dati di Chrome, si perdono:
+Non vengono caricati su nessun server, nemmeno usando l'app pubblicata. Se si disinstalla l'app o si cancellano i dati di Chrome, si perdono:
 per questo c'è il backup completo.
 
 ## Backup completo
@@ -102,12 +103,43 @@ In **Impostazioni → Backup completo**:
 - Lo stesso file serve anche per preparare un secondo telefono o tablet con tutto il repertorio.
 - La pagina mostra la data dell'ultimo backup: fanne uno ogni volta che aggiungi brani.
 
-## Aggiornare l'app
+## Installare una propria copia (facoltativo)
+
+L'app è fatta di pochi file statici e non ha bisogno di un server particolare: per installarla su Android serve solo un indirizzo **https**.
+Scarica i file dal repository GitHub (pulsante «Code → Download ZIP») e scegli una di queste strade.
+
+**Su un sito gratuito**
+- **Netlify Drop**: vai su https://app.netlify.com/drop e trascina la cartella. Per tenere l'indirizzo nel tempo crea un account gratuito e rinomina il sito.
+- **GitHub Pages** o **Cloudflare Pages**: carica i file così come sono.
+
+**Sul NAS della parrocchia** (consigliato se tenete lì anche i canti)
+1. Attiva sul NAS il server web in **https**. Su Synology: Web Station, poi DDNS e certificato Let's Encrypt dal Pannello di controllo.
+   Su QNAP: Web Server, poi myQNAPcloud e certificato.
+2. Copia i file dell'app in una cartella del sito, per esempio `canti-messa/`, e i brani in una sottocartella `canti-messa/canti/`.
+3. Dal telefono apri `https://tuo-nas.indirizzo/canti-messa/`, installa l'app e in **Brani** scrivi semplicemente `canti/`.
+
+Con app e canti sullo stesso indirizzo non servono altre configurazioni. Se il sito del NAS è protetto da password,
+Chrome la chiede all'apertura dell'app.
+
+**In locale sul tuo computer** (per provarla o modificarla)
+Dalla cartella dei file avvia un piccolo server, per esempio `python3 -m http.server 8000`, e apri `http://localhost:8000` nel browser.
+Su `localhost` l'app funziona completamente, compresa l'installazione come app. Per usarla dal telefono, invece, serve un indirizzo https.
+
+### Aggiornare la propria copia
 
 Sostituisci i file sul sito. Alla successiva apertura con connessione l'app si aggiorna da sola.
-Per forzare l'aggiornamento, aumenta il numero di versione dentro `sw.js` (per esempio da `canti-messa-v2` a `canti-messa-v3`).
+Per forzare l'aggiornamento, aumenta il numero di versione dentro `sw.js` (per esempio da `canti-messa-v3` a `canti-messa-v4`).
 
 ## Diritti d'autore
 
 Riprodurre in pubblico musica registrata può richiedere delle licenze, anche per canti antichi (la registrazione ha diritti propri).
 Usa il campo «fonte / licenza» di ogni brano e verifica le regole valide nella tua diocesi, ad esempio con l'ufficio amministrativo diocesano.
+
+## Esclusione di responsabilità
+
+L'app è solo uno strumento per riprodurre i file audio caricati dall'utente: non contiene e non distribuisce musica.
+Chi usa l'app è l'unico responsabile di avere i diritti necessari per riprodurre in pubblico i brani caricati,
+sia il diritto d'autore sui canti sia i diritti sulle registrazioni.
+L'autore dell'app non è responsabile dell'uso dell'app per riprodurre brani senza averne il diritto.
+L'app è fornita «così com'è», senza garanzie (vedi anche la licenza MIT nel file `LICENSE`).
+Le stesse avvertenze vanno accettate al primo avvio dell'app e sono ricordate nella sezione Brani.

@@ -1,20 +1,21 @@
-# Songs for Mass (Canti della Messa): how to put it online and install it
+# Songs for Mass (Canti della Messa)
+
+An app to play the songs during Mass from a phone or tablet: prepare the celebration by choosing a song
+for each moment, and in church use a grid of big buttons. One tap starts the song, another tap stops it with a fade-out.
 
 > **Available languages**: the app is translated into Italian 🇮🇹, English 🇬🇧, Spanish 🇪🇸, German 🇩🇪 and French 🇫🇷.
 > On first launch it uses the phone's language; you can change it in **Settings → Language**.
 > These instructions are available in English (this file) and Italian ([LEGGIMI.md](LEGGIMI.md)).
 
-The app is just a few static files and doesn't need any special server.
-To install it on Android, all you need is an **https** address.
+## 1. Use it right away
 
-## 1. Put it online (5 minutes, free)
+The app is published here: **https://jubilate.netlify.app/**
 
-**Netlify Drop**, the easiest way:
-1. Extract the zip into a folder.
-2. Go to https://app.netlify.com/drop and drag the folder onto the page.
-3. You get an address like `https://random-name.netlify.app`. To keep it over time, create a free account and rename the site, e.g. `parish-songs`.
+There is nothing to install on a server: open the address and follow step 2.
+The source code is on GitHub: https://github.com/martiro/jubilate
 
-**GitHub Pages** or **Cloudflare Pages** also work: just upload the files as they are.
+If you prefer, you can also install **your own copy** on your website, on the parish NAS or locally on your computer
+(see "Installing your own copy" below).
 
 ## 2. Install it on an Android phone or tablet
 
@@ -24,7 +25,16 @@ To install it on Android, all you need is an **https** address.
 
 From then on the app also works **offline**.
 
-## 3. Using it
+## 3. First launch
+
+On first opening, an **introduction** to the app appears together with the **notice on the use of songs** (see "Disclaimer"):
+to continue you must tick "I have read and accept these terms".
+Right after that the app offers a **step-by-step guide**: an animated cursor shows where to tap while a box explains each step
+(loading songs, preparing a celebration, using it in church, making a backup).
+You can restart the guide at any time with the **? Guide** button at the top, or from **Settings → About**,
+where you can also reread the introduction and the notice.
+
+## 4. Using it
 
 - **Songs**: add audio files (MP3/M4A) by hand or sync them from the NAS (see below). For each one, enter the **hymn number from the church hymnal**, which appears on the button and in the song picker, and note the source and licence.
 - **Prepare**: choose or create the celebration and assign a song to each moment you want to accompany with music.
@@ -49,16 +59,6 @@ so no network is needed during Mass.
 - Titles and numbers edited by hand on the phone are kept, until you also change them on the NAS.
 - Songs removed from the NAS are flagged and you remove them with one button. Nothing disappears on its own.
 
-### Recommended setup: app and songs on the same NAS
-
-1. Enable the NAS web server with **https**. On Synology: Web Station, then DDNS and a Let's Encrypt certificate from the Control Panel.
-   On QNAP: Web Server, then myQNAPcloud and a certificate.
-2. Copy the app files into a folder of the website, e.g. `canti-messa/`, and the songs into a subfolder `canti-messa/canti/`.
-3. On the phone open `https://your-nas.address/canti-messa/`, install the app and in **Songs** simply enter `canti/`.
-
-With the app and the songs on the same address no further configuration is needed. If the NAS website is password-protected,
-Chrome asks for the password when the app opens.
-
 ### The file list
 
 The app finds the songs in two ways:
@@ -68,17 +68,18 @@ The app finds the songs in two ways:
   `python3 crea-canti-json.py /volume1/web/canti-messa/canti`. Run it again whenever you add songs.
   You can also write the licence of each song into the file by hand.
 
-### If the app stays on Netlify and the songs on the NAS
+### Using the published app with songs on the NAS
 
 This works, but the NAS must allow the app to read the files with CORS headers, e.g. on nginx:
 
 ```
-add_header Access-Control-Allow-Origin "https://parish-songs.netlify.app";
+add_header Access-Control-Allow-Origin "https://jubilate.netlify.app";
 add_header Access-Control-Expose-Headers "ETag, Last-Modified, Content-Length";
 ```
 
 In this case avoid a password on the NAS and use a folder address that is hard to guess.
 In any case the address must be **https**: from an https app, Chrome doesn't download files from `http://` addresses.
+If you'd rather not touch the CORS configuration, install a copy of the app on the same NAS (see below).
 
 ## Passing the running order to whoever plays
 
@@ -89,7 +90,7 @@ a single file with the running order and songs is created. Send it via WhatsApp 
 ## Where the data is kept
 
 Songs and running orders are stored **only on the device**, in the browser's database.
-They are not uploaded to any server. If you uninstall the app or clear Chrome's data, they are lost:
+They are not uploaded to any server, not even when using the published app. If you uninstall the app or clear Chrome's data, they are lost:
 that's what the full backup is for.
 
 ## Full backup
@@ -102,12 +103,43 @@ In **Settings → Full backup**:
 - The same file can be used to set up a second phone or tablet with the whole repertoire.
 - The page shows the date of the last backup: make one every time you add songs.
 
-## Updating the app
+## Installing your own copy (optional)
+
+The app is just a few static files and doesn't need any special server: to install it on Android all you need is an **https** address.
+Download the files from the GitHub repository ("Code → Download ZIP") and choose one of these options.
+
+**On a free website**
+- **Netlify Drop**: go to https://app.netlify.com/drop and drag the folder in. To keep the address over time, create a free account and rename the site.
+- **GitHub Pages** or **Cloudflare Pages**: upload the files as they are.
+
+**On the parish NAS** (recommended if you keep the songs there too)
+1. Enable the NAS web server with **https**. On Synology: Web Station, then DDNS and a Let's Encrypt certificate from the Control Panel.
+   On QNAP: Web Server, then myQNAPcloud and a certificate.
+2. Copy the app files into a folder of the website, e.g. `canti-messa/`, and the songs into a subfolder `canti-messa/canti/`.
+3. On the phone open `https://your-nas.address/canti-messa/`, install the app and in **Songs** simply enter `canti/`.
+
+With the app and the songs on the same address no further configuration is needed. If the NAS website is password-protected,
+Chrome asks for the password when the app opens.
+
+**Locally on your computer** (to try it or modify it)
+From the files folder start a small server, e.g. `python3 -m http.server 8000`, and open `http://localhost:8000` in the browser.
+On `localhost` the app works fully, including installing it as an app. To use it from a phone, however, you need an https address.
+
+### Updating your own copy
 
 Replace the files on the website. The next time the app is opened with a connection, it updates itself.
-To force the update, increase the version number in `sw.js` (e.g. change `canti-messa-v2` to `canti-messa-v3`).
+To force the update, increase the version number in `sw.js` (e.g. change `canti-messa-v3` to `canti-messa-v4`).
 
 ## Copyright
 
 Playing recorded music in public may require licences, even for older hymns (the recording has its own rights).
 Use the "source / licence" field for each song and check the rules that apply in your country and diocese.
+
+## Disclaimer
+
+The app is only a tool for playing audio files loaded by the user: it contains and distributes no music.
+Users alone are responsible for holding the rights needed to play the loaded songs in public,
+both the copyright on the songs and the rights on the recordings.
+The author of the app is not liable for any use of the app to play songs without the necessary rights.
+The app is provided "as is", without warranty (see also the MIT licence in the `LICENSE` file).
+Users must accept the same notice on the app's first launch, and it is repeated in the Songs section.

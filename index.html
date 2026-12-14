@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canti della Messa</title>
-<meta name="claude:search" content="Applicazione multilingue (italiano, inglese, spagnolo, tedesco, francese) per riprodurre i canti durante la messa da telefono o tablet. Si prepara una scaletta scegliendo un brano per ogni momento della celebrazione, con il numero del canto sul libretto da annunciare ai fedeli, con backup completo, sincronizzazione dei brani da un archivio su NAS, poi in chiesa si usa una griglia di grandi tasti: un tocco avvia il brano, un altro lo ferma con dissolvenza. Funziona offline, salva i brani sul dispositivo; è un lettore di cue come quelli teatrali, pensato per la liturgia.">
+<meta name="claude:search" content="Applicazione multilingue con presentazione iniziale, avvertenze sui diritti da accettare e guida animata passo passo, (italiano, inglese, spagnolo, tedesco, francese) per riprodurre i canti durante la messa da telefono o tablet. Si prepara una scaletta scegliendo un brano per ogni momento della celebrazione, con il numero del canto sul libretto da annunciare ai fedeli, con backup completo, sincronizzazione dei brani da un archivio su NAS, poi in chiesa si usa una griglia di grandi tasti: un tocco avvia il brano, un altro lo ferma con dissolvenza. Funziona offline, salva i brani sul dispositivo; è un lettore di cue come quelli teatrali, pensato per la liturgia.">
 <meta name="theme-color" content="#6e1626">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -37,6 +37,7 @@ header h1 svg{flex:none}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button{background:transparent;border-color:transparent;color:#f3d9de;font-weight:700;padding:8px 12px}
 nav button[aria-current=true]{background:#fff;color:var(--wine)}
+.help{background:var(--gold);border-color:var(--gold);color:#2a1208;font-weight:800;padding:8px 14px;border-radius:999px}
 </style>
 <header>
   <div class="wrap">
@@ -47,6 +48,7 @@ nav button[aria-current=true]{background:#fff;color:var(--wine)}
       <button data-v="brani" data-t="nav.brani">Brani</button>
       <button data-v="impost" data-t="nav.impost">Impostazioni</button>
     </nav>
+    <button id="helpBtn" class="help" data-ta="helpA"><span aria-hidden="true">?</span> <span data-t="help">Guida</span></button>
   </div>
 </header>
 
@@ -134,6 +136,8 @@ body.chiesa #celebra{min-height:100vh}
 </section>
 
 <style>
+
+.disc{font-size:14px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:light-dark(#fff4df,#2b2216);color:light-dark(#5a3d00,#ffd89a);border-left:4px solid var(--gold)}
 .drop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 18px}
 .song{display:grid;grid-template-columns:90px minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
 .song .meta{font-size:13px;color:var(--mute);grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
@@ -151,6 +155,7 @@ body.chiesa #celebra{min-height:100vh}
   <div class="wrap">
     <h2 data-t="nav.brani">Brani</h2>
     <p class="note" data-t="b.note"></p>
+    <p class="disc" data-t="b.disc"></p>
     <div class="drop">
       <label class="btn" style="display:inline-flex;align-items:center;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px"><span data-t="b.add">Aggiungi brani</span><input type="file" id="files" accept="audio/*" multiple hidden></label>
       <button id="demo" data-t="b.demo">Crea 3 brani di prova</button>
@@ -207,6 +212,8 @@ body.chiesa #celebra{min-height:100vh}
         <label class="btn" style="display:inline-flex;align-items:center;padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px"><span data-t="s.bkImp"></span><input type="file" id="bkImp" hidden></label></div>
         <label class="chk" id="bkReplL"><input type="checkbox" id="bkRepl"><span data-t="s.bkRepl"></span></label>
         <span class="note" data-t="s.bkN"></span></div>
+      <div class="it"><b data-t="s.info"></b>
+        <div class="acts" style="margin:10px 0 0"><button id="infoBtn" data-t="s.infoShow"></button><button id="tourBtn2" class="btn" data-t="w.tourGo"></button></div></div>
       <div class="it"><b data-t="s.before"></b>
         <ul class="note" style="padding-left:18px;margin:6px 0 0">
           <li data-t="s.b1"></li><li data-t="s.b2"></li><li data-t="s.b3"></li><li data-t="s.b4"></li>
@@ -220,6 +227,56 @@ body.chiesa #celebra{min-height:100vh}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9;max-width:90vw;text-align:center}
 </style>
 <div id="toast" hidden></div>
+
+<style>
+#modal{position:fixed;inset:0;z-index:20;background:#0d080bcc;display:grid;place-items:center;padding:16px;overflow:auto}
+#modal .box{background:var(--bg);color:var(--ink);border-radius:18px;max-width:560px;width:100%;padding:22px 20px;box-shadow:0 20px 60px #0008;max-height:calc(100vh - 32px);overflow:auto}
+#modal h3{font-size:clamp(24px,5vw,30px);line-height:1.1;margin:0 0 10px;font-weight:800;color:var(--wine2)}
+#modal h4{font-size:17px;margin:16px 0 6px}
+#modal p{margin:0 0 10px}
+#modal .dl{font-size:14px;color:var(--mute);padding-left:18px;margin:0 0 14px}
+#modal .acts{margin:14px 0 0}
+#modal .btn:disabled{opacity:.45;cursor:not-allowed}
+#tour{position:fixed;inset:0;z-index:30}
+#tblock{position:absolute;inset:0}
+#spot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px #0d080ba6;outline:3px solid var(--gold);transition:all .35s ease;pointer-events:none}
+#cur{position:fixed;left:0;top:0;width:30px;height:30px;transition:transform .8s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:2;filter:drop-shadow(0 2px 3px #0008)}
+#cur .ring{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:3px solid var(--gold);opacity:0;transform:scale(.3)}
+#cur.click .ring{animation:ring .5s ease-out}
+@keyframes ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+#bub{position:fixed;width:min(340px,calc(100vw - 24px));background:#fff;color:#1d1619;border-radius:14px;padding:14px 16px;box-shadow:0 12px 40px #0009;transition:top .3s,left .3s;z-index:3}
+#bub p{margin:0 0 12px;font-size:16px}
+#bub .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#bub .cnt{font-size:13px;color:#6d6066;flex:1 1 100%}
+#bub .x{margin-right:auto}
+#bub button{min-height:40px;padding:8px 12px;background:#f3eef0;border-color:#e4d9dc;color:#1d1619}
+#bub .btn{background:var(--wine);border-color:var(--wine);color:#fff}
+#bub .x{background:transparent;border-color:transparent;text-decoration:underline;font-size:14px;color:#6d6066;padding-inline:4px}
+</style>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <div id="mIntro">
+      <div class="langs" id="mLangs" style="margin:0 0 14px"></div>
+      <h3 id="mTitle"></h3>
+      <p data-t="w.intro"></p>
+      <h4 data-t="w.discT"></h4>
+      <ul class="dl"><li data-t="w.d1"></li><li data-t="w.d2"></li><li data-t="w.d3"></li><li data-t="w.d4"></li></ul>
+      <label class="chk" id="accL"><input type="checkbox" id="acc"><span data-t="w.accept"></span></label>
+      <div class="acts"><button id="mCont" class="btn" disabled></button></div>
+    </div>
+    <div id="mTour" hidden>
+      <h3 data-t="w.tourQ"></h3>
+      <p data-t="w.tourT"></p>
+      <div class="acts"><button id="mGo" class="btn" data-t="w.tourGo"></button><button id="mLater" data-t="w.later"></button></div>
+    </div>
+  </div>
+</div>
+<div id="tour" hidden>
+  <div id="tblock"></div>
+  <div id="spot"></div>
+  <div id="cur"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9.5-6.6 1.3 3.9 7.3-2.9 1.5-3.9-7.3L4 19z" fill="#fff" stroke="#1d1619" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="ring"></span></div>
+  <div id="bub" role="dialog" aria-live="polite"><p id="bTxt"></p><div class="row2"><span class="cnt" id="bCnt"></span><button class="x" id="bSkip" data-t="g.skip"></button><button id="bBack" data-t="g.back"></button><button class="btn" id="bNext" data-t="g.next"></button></div></div>
+</div>
 <audio id="prev" preload="none"></audio>
 
 <script>
@@ -262,7 +319,7 @@ it:{app:'Canti della Messa','nav.celebra':'Celebrazione','nav.prepara':'Prepara'
 'bk.info':'{s} brani ({mb}) e {l} celebrazioni. Ultimo backup: {d}.','bk.never':'mai','bk.saved':'Backup salvato in Download ({mb})','bk.shareNA':'Invio non disponibile: usa «Esporta tutto»','bk.shareFail':'Invio non riuscito: file troppo grande? Usa «Esporta tutto»',
 'mem.use':'Usati {u} su {q} disponibili.','mem.p':'Memoria permanente attiva: i brani non verranno cancellati dal browser.','mem.np':'Memoria non ancora permanente: installa l’app e premi il pulsante qui sotto.','mem.na':'Informazioni sulla memoria non disponibili in questo browser.','mem.nodb':'Attenzione: questo browser non permette di salvare i brani; verranno persi alla chiusura.','mem.ok':'Memoria permanente attivata','mem.denied':'Il browser non l’ha concessa: installa prima l’app sulla Home','mem.naHere':'Non disponibile qui',
 'save.fail':'Salvataggio non riuscito: memoria piena?','start':'Per iniziare: «Brani» → aggiungi i canti, poi «Prepara»',
-'m.ingresso':'Ingresso','m.penit':'Atto penitenziale','m.gloria':'Gloria','m.salmo':'Salmo responsoriale','m.accl':'Acclamazione al Vangelo','m.offert':'Offertorio','m.santo':'Santo','m.mistero':'Mistero della fede','m.padre':'Padre nostro','m.agnello':'Agnello di Dio','m.comun':'Comunione','m.ringr':'Ringraziamento','m.finale':'Canto finale'},
+'m.ingresso':'Ingresso','m.penit':'Atto penitenziale','m.gloria':'Gloria','m.salmo':'Salmo responsoriale','m.accl':'Acclamazione al Vangelo','m.offert':'Offertorio','m.santo':'Santo','m.mistero':'Mistero della fede','m.padre':'Padre nostro','m.agnello':'Agnello di Dio','m.comun':'Comunione','m.ringr':'Ringraziamento','m.finale':'Canto finale',"help":"Guida","helpA":"Avvia la guida passo passo","w.title":"Benvenuto in {app}","w.intro":"Con questa app prepari i canti di ogni celebrazione e in chiesa li fai partire con un tocco: un grande tasto per ogni momento della messa, con il numero del libretto da annunciare. Funziona anche senza connessione, perché i brani restano salvati sul telefono.","w.discT":"Avvertenze sull’uso dei brani","w.d1":"L’app è solo uno strumento per riprodurre i file audio che carichi tu: non contiene e non distribuisce musica.","w.d2":"Chi usa l’app è l’unico responsabile di avere i diritti necessari per riprodurre in pubblico i brani caricati, sia il diritto d’autore sui canti sia i diritti sulle registrazioni, per esempio tramite le licenze della diocesi o della parrocchia.","w.d3":"L’autore dell’app non è responsabile dell’uso dell’app per riprodurre brani senza averne il diritto.","w.d4":"L’app è fornita «così com’è», senza garanzie.","w.accept":"Ho letto e accetto queste condizioni","w.cont":"Continua","w.tourQ":"Vuoi una guida passo passo?","w.tourT":"In un paio di minuti ti mostro come caricare i canti, preparare una celebrazione e usarla in chiesa. Puoi rivederla quando vuoi con il pulsante «Guida» in alto.","w.tourGo":"Avvia la guida","w.later":"Più tardi","w.close":"Chiudi","b.disc":"Carica solo brani che hai il diritto di riprodurre in pubblico. L’autore dell’app non è responsabile dell’uso di brani senza i diritti necessari.","s.info":"Informazioni","s.infoShow":"Presentazione e avvertenze","g.next":"Avanti","g.back":"Indietro","g.end":"Fine","g.skip":"Esci dalla guida","g.of":"{i} di {n}","g.1":"Per prima cosa carica i canti: apri la sezione «Brani».","g.2":"Tocca «Aggiungi brani» e scegli i file audio dal telefono (MP3 o M4A). Puoi selezionarne molti insieme.","g.3":"Vuoi solo provare? Questo pulsante crea 3 brani di prova e li assegna già a una celebrazione.","g.4":"Per ogni brano scrivi il numero del libretto, controlla il titolo e annota fonte e licenza.","g.5":"Se avete un NAS, qui colleghi l’archivio principale e sincronizzi i brani con un tocco.","g.6":"Ora prepara la celebrazione: apri «Prepara».","g.7":"Scegli la celebrazione oppure creane una nuova, con nome e data.","g.8":"Per ogni momento scegli il canto dall’elenco. I momenti senza canto non compariranno in chiesa.","g.9":"In chiesa apri «Celebrazione».","g.10":"Ogni canto è un grande tasto con il numero del libretto. Un tocco lo avvia, un altro lo ferma con dissolvenza.","g.11":"STOP ferma subito il brano in corso.","g.12":"«Modalità chiesa» nasconde i menu, così durante la messa non tocchi nulla per sbaglio.","g.13":"Infine le «Impostazioni».","g.14":"Qui trovi lingua, dissolvenza, schermo acceso e il backup completo: fallo ogni volta che aggiungi brani.","g.15":"Finito! Puoi rivedere questa guida quando vuoi da qui."},
 
 en:{app:'Songs for Mass','nav.celebra':'Celebration','nav.prepara':'Prepare','nav.brani':'Songs','nav.impost':'Settings',
 'c.reset':'Start over','c.resetT':'Mark all songs as not yet played','c.church':'Church mode','c.int':'Playback stopped: did the Bluetooth speaker disconnect?','c.resume':'Resume','c.stop1':'Stop','c.exit':'Press and hold to exit','c.hold':'Keep holding…',
@@ -296,7 +353,7 @@ en:{app:'Songs for Mass','nav.celebra':'Celebration','nav.prepara':'Prepare','na
 'bk.info':'{s} songs ({mb}) and {l} celebrations. Last backup: {d}.','bk.never':'never','bk.saved':'Backup saved to Downloads ({mb})','bk.shareNA':'Sending not available: use “Export everything”','bk.shareFail':'Sending failed: file too large? Use “Export everything”',
 'mem.use':'{u} used of {q} available.','mem.p':'Persistent storage on: the browser won’t delete the songs.','mem.np':'Storage not yet persistent: install the app and press the button below.','mem.na':'Storage information not available in this browser.','mem.nodb':'Warning: this browser can’t save songs; they will be lost when it closes.','mem.ok':'Persistent storage enabled','mem.denied':'The browser didn’t grant it: install the app on the home screen first','mem.naHere':'Not available here',
 'save.fail':'Saving failed: storage full?','start':'To begin: “Songs” → add your songs, then “Prepare”',
-'m.ingresso':'Entrance','m.penit':'Penitential Act','m.gloria':'Gloria','m.salmo':'Responsorial Psalm','m.accl':'Gospel Acclamation','m.offert':'Offertory','m.santo':'Holy, Holy (Sanctus)','m.mistero':'Mystery of Faith','m.padre':'Lord’s Prayer','m.agnello':'Lamb of God','m.comun':'Communion','m.ringr':'Thanksgiving','m.finale':'Recessional'},
+'m.ingresso':'Entrance','m.penit':'Penitential Act','m.gloria':'Gloria','m.salmo':'Responsorial Psalm','m.accl':'Gospel Acclamation','m.offert':'Offertory','m.santo':'Holy, Holy (Sanctus)','m.mistero':'Mystery of Faith','m.padre':'Lord’s Prayer','m.agnello':'Lamb of God','m.comun':'Communion','m.ringr':'Thanksgiving','m.finale':'Recessional',"help":"Guide","helpA":"Start the step-by-step guide","w.title":"Welcome to {app}","w.intro":"With this app you prepare the songs for each celebration and, in church, start them with one tap: a big button for each moment of the Mass, showing the hymn number to announce. It also works offline, because the songs are stored on the phone.","w.discT":"Notice on the use of songs","w.d1":"The app is only a tool for playing the audio files you load: it contains and distributes no music.","w.d2":"Users alone are responsible for holding the rights needed to play the loaded songs in public, both the copyright on the songs and the rights on the recordings, for example through the licences of their diocese or parish.","w.d3":"The author of the app is not liable for any use of the app to play songs without the necessary rights.","w.d4":"The app is provided “as is”, without warranty.","w.accept":"I have read and accept these terms","w.cont":"Continue","w.tourQ":"Would you like a step-by-step guide?","w.tourT":"In a couple of minutes I’ll show you how to load songs, prepare a celebration and use it in church. You can replay it any time with the “Guide” button at the top.","w.tourGo":"Start the guide","w.later":"Later","w.close":"Close","b.disc":"Only load songs you have the right to play in public. The author of the app is not liable for the use of songs without the necessary rights.","s.info":"About","s.infoShow":"Introduction and notice","g.next":"Next","g.back":"Back","g.end":"Done","g.skip":"Exit guide","g.of":"{i} of {n}","g.1":"First, load the songs: open the “Songs” section.","g.2":"Tap “Add songs” and choose audio files from the phone (MP3 or M4A). You can select many at once.","g.3":"Just want to try? This button creates 3 test songs and assigns them to a celebration.","g.4":"For each song enter the hymn number, check the title and note the source and licence.","g.5":"If you have a NAS, connect the main library here and sync the songs with one tap.","g.6":"Now prepare the celebration: open “Prepare”.","g.7":"Choose the celebration or create a new one, with name and date.","g.8":"For each moment pick a song from the list. Moments without a song won’t appear in church.","g.9":"In church, open “Celebration”.","g.10":"Each song is a big button with its hymn number. One tap starts it, another stops it with a fade-out.","g.11":"STOP immediately stops the song that is playing.","g.12":"“Church mode” hides the menus, so you can’t tap anything by mistake during Mass.","g.13":"Finally, “Settings”.","g.14":"Here you’ll find language, fade-out, screen always on and the full backup: make one every time you add songs.","g.15":"All done! You can replay this guide any time from here."},
 
 es:{app:'Cantos de la Misa','nav.celebra':'Celebración','nav.prepara':'Preparar','nav.brani':'Cantos','nav.impost':'Ajustes',
 'c.reset':'Reiniciar','c.resetT':'Marcar todos los cantos como no sonados','c.church':'Modo iglesia','c.int':'Reproducción interrumpida: ¿se ha desconectado el altavoz Bluetooth?','c.resume':'Reanudar','c.stop1':'Detener','c.exit':'Mantén pulsado para salir','c.hold':'Sigue pulsando…',
@@ -330,7 +387,7 @@ es:{app:'Cantos de la Misa','nav.celebra':'Celebración','nav.prepara':'Preparar
 'bk.info':'{s} cantos ({mb}) y {l} celebraciones. Última copia: {d}.','bk.never':'nunca','bk.saved':'Copia guardada en Descargas ({mb})','bk.shareNA':'Envío no disponible: usa «Exportar todo»','bk.shareFail':'Envío fallido: ¿archivo demasiado grande? Usa «Exportar todo»',
 'mem.use':'Usados {u} de {q} disponibles.','mem.p':'Almacenamiento permanente activo: el navegador no borrará los cantos.','mem.np':'Almacenamiento aún no permanente: instala la app y pulsa el botón de abajo.','mem.na':'Información de almacenamiento no disponible en este navegador.','mem.nodb':'Atención: este navegador no permite guardar los cantos; se perderán al cerrarlo.','mem.ok':'Almacenamiento permanente activado','mem.denied':'El navegador no lo ha concedido: instala primero la app en la pantalla de inicio','mem.naHere':'No disponible aquí',
 'save.fail':'No se ha podido guardar: ¿almacenamiento lleno?','start':'Para empezar: «Cantos» → añade los cantos, luego «Preparar»',
-'m.ingresso':'Entrada','m.penit':'Acto penitencial','m.gloria':'Gloria','m.salmo':'Salmo responsorial','m.accl':'Aclamación antes del Evangelio','m.offert':'Ofertorio','m.santo':'Santo','m.mistero':'Misterio de la fe','m.padre':'Padre nuestro','m.agnello':'Cordero de Dios','m.comun':'Comunión','m.ringr':'Acción de gracias','m.finale':'Canto final'},
+'m.ingresso':'Entrada','m.penit':'Acto penitencial','m.gloria':'Gloria','m.salmo':'Salmo responsorial','m.accl':'Aclamación antes del Evangelio','m.offert':'Ofertorio','m.santo':'Santo','m.mistero':'Misterio de la fe','m.padre':'Padre nuestro','m.agnello':'Cordero de Dios','m.comun':'Comunión','m.ringr':'Acción de gracias','m.finale':'Canto final',"help":"Guía","helpA":"Iniciar la guía paso a paso","w.title":"Bienvenido a {app}","w.intro":"Con esta app preparas los cantos de cada celebración y, en la iglesia, los haces sonar con un toque: un gran botón para cada momento de la misa, con el número del cantoral para anunciarlo. Funciona también sin conexión, porque los cantos se guardan en el teléfono.","w.discT":"Aviso sobre el uso de los cantos","w.d1":"La app es solo una herramienta para reproducir los archivos de audio que cargas tú: no contiene ni distribuye música.","w.d2":"Quien usa la app es el único responsable de tener los derechos necesarios para reproducir en público los cantos cargados, tanto los derechos de autor de los cantos como los derechos sobre las grabaciones, por ejemplo mediante las licencias de la diócesis o de la parroquia.","w.d3":"El autor de la app no es responsable del uso de la app para reproducir cantos sin tener los derechos.","w.d4":"La app se ofrece «tal cual», sin garantías.","w.accept":"He leído y acepto estas condiciones","w.cont":"Continuar","w.tourQ":"¿Quieres una guía paso a paso?","w.tourT":"En un par de minutos te muestro cómo cargar los cantos, preparar una celebración y usarla en la iglesia. Puedes volver a verla cuando quieras con el botón «Guía» de arriba.","w.tourGo":"Iniciar la guía","w.later":"Más tarde","w.close":"Cerrar","b.disc":"Carga solo cantos que tengas derecho a reproducir en público. El autor de la app no es responsable del uso de cantos sin los derechos necesarios.","s.info":"Información","s.infoShow":"Presentación y aviso","g.next":"Siguiente","g.back":"Atrás","g.end":"Terminar","g.skip":"Salir de la guía","g.of":"{i} de {n}","g.1":"Primero carga los cantos: abre la sección «Cantos».","g.2":"Toca «Añadir cantos» y elige los archivos de audio del teléfono (MP3 o M4A). Puedes seleccionar muchos a la vez.","g.3":"¿Solo quieres probar? Este botón crea 3 cantos de prueba y ya los asigna a una celebración.","g.4":"Para cada canto escribe el número del cantoral, revisa el título y anota la fuente y la licencia.","g.5":"Si tenéis un NAS, aquí conectas el archivo principal y sincronizas los cantos con un toque.","g.6":"Ahora prepara la celebración: abre «Preparar».","g.7":"Elige la celebración o crea una nueva, con nombre y fecha.","g.8":"Para cada momento elige el canto de la lista. Los momentos sin canto no aparecerán en la iglesia.","g.9":"En la iglesia abre «Celebración».","g.10":"Cada canto es un gran botón con el número del cantoral. Un toque lo inicia, otro lo detiene con un fundido.","g.11":"STOP detiene de inmediato el canto que está sonando.","g.12":"«Modo iglesia» oculta los menús, para que durante la misa no toques nada por error.","g.13":"Por último, los «Ajustes».","g.14":"Aquí tienes el idioma, el fundido, la pantalla encendida y la copia de seguridad completa: hazla cada vez que añadas cantos.","g.15":"¡Listo! Puedes volver a ver esta guía cuando quieras desde aquí."},
 
 de:{app:'Lieder zur Messe','nav.celebra':'Feier','nav.prepara':'Vorbereiten','nav.brani':'Lieder','nav.impost':'Einstellungen',
 'c.reset':'Neu beginnen','c.resetT':'Alle Lieder als noch nicht gespielt markieren','c.church':'Kirchenmodus','c.int':'Wiedergabe unterbrochen: Ist der Bluetooth-Lautsprecher getrennt?','c.resume':'Fortsetzen','c.stop1':'Stoppen','c.exit':'Zum Beenden gedrückt halten','c.hold':'Weiter gedrückt halten…',
@@ -364,7 +421,7 @@ de:{app:'Lieder zur Messe','nav.celebra':'Feier','nav.prepara':'Vorbereiten','na
 'bk.info':'{s} Lieder ({mb}) und {l} Feiern. Letzte Sicherung: {d}.','bk.never':'nie','bk.saved':'Sicherung in Downloads gespeichert ({mb})','bk.shareNA':'Senden nicht verfügbar: „Alles exportieren“ verwenden','bk.shareFail':'Senden fehlgeschlagen: Datei zu groß? „Alles exportieren“ verwenden',
 'mem.use':'{u} von {q} verfügbar belegt.','mem.p':'Dauerhafter Speicher aktiv: Der Browser löscht die Lieder nicht.','mem.np':'Speicher noch nicht dauerhaft: Installiere die App und drücke die Taste unten.','mem.na':'Speicherinformationen sind in diesem Browser nicht verfügbar.','mem.nodb':'Achtung: Dieser Browser kann keine Lieder speichern; sie gehen beim Schließen verloren.','mem.ok':'Dauerhafter Speicher aktiviert','mem.denied':'Der Browser hat ihn nicht gewährt: Installiere zuerst die App auf dem Startbildschirm','mem.naHere':'Hier nicht verfügbar',
 'save.fail':'Speichern fehlgeschlagen: Speicher voll?','start':'Zum Start: „Lieder“ → Lieder hinzufügen, dann „Vorbereiten“',
-'m.ingresso':'Einzug','m.penit':'Bußakt','m.gloria':'Gloria','m.salmo':'Antwortpsalm','m.accl':'Ruf vor dem Evangelium','m.offert':'Gabenbereitung','m.santo':'Sanctus','m.mistero':'Geheimnis des Glaubens','m.padre':'Vaterunser','m.agnello':'Agnus Dei','m.comun':'Kommunion','m.ringr':'Danksagung','m.finale':'Schlusslied'},
+'m.ingresso':'Einzug','m.penit':'Bußakt','m.gloria':'Gloria','m.salmo':'Antwortpsalm','m.accl':'Ruf vor dem Evangelium','m.offert':'Gabenbereitung','m.santo':'Sanctus','m.mistero':'Geheimnis des Glaubens','m.padre':'Vaterunser','m.agnello':'Agnus Dei','m.comun':'Kommunion','m.ringr':'Danksagung','m.finale':'Schlusslied',"help":"Hilfe","helpA":"Schritt-für-Schritt-Anleitung starten","w.title":"Willkommen bei {app}","w.intro":"Mit dieser App bereitest du die Lieder jeder Feier vor und startest sie in der Kirche mit einem Tipp: eine große Taste für jeden Teil der Messe, mit der Liednummer zum Ansagen. Sie funktioniert auch ohne Verbindung, denn die Lieder bleiben auf dem Telefon gespeichert.","w.discT":"Hinweis zur Nutzung der Lieder","w.d1":"Die App ist nur ein Werkzeug zum Abspielen der Audiodateien, die du selbst lädst: Sie enthält und verbreitet keine Musik.","w.d2":"Allein die Nutzer sind dafür verantwortlich, die nötigen Rechte für die öffentliche Wiedergabe der geladenen Lieder zu besitzen, sowohl das Urheberrecht an den Liedern als auch die Rechte an den Aufnahmen, zum Beispiel über die Lizenzen des Bistums oder der Pfarrei.","w.d3":"Der Autor der App haftet nicht für die Nutzung der App zur Wiedergabe von Liedern ohne die erforderlichen Rechte.","w.d4":"Die App wird „wie besehen“ und ohne Gewähr bereitgestellt.","w.accept":"Ich habe diese Bedingungen gelesen und akzeptiere sie","w.cont":"Weiter","w.tourQ":"Möchtest du eine Schritt-für-Schritt-Anleitung?","w.tourT":"In wenigen Minuten zeige ich dir, wie du Lieder lädst, eine Feier vorbereitest und sie in der Kirche nutzt. Du kannst sie jederzeit über die Taste „Hilfe“ oben wiederholen.","w.tourGo":"Anleitung starten","w.later":"Später","w.close":"Schließen","b.disc":"Lade nur Lieder, die du öffentlich abspielen darfst. Der Autor der App haftet nicht für die Nutzung von Liedern ohne die erforderlichen Rechte.","s.info":"Info","s.infoShow":"Einführung und Hinweis","g.next":"Weiter","g.back":"Zurück","g.end":"Fertig","g.skip":"Anleitung beenden","g.of":"{i} von {n}","g.1":"Lade zuerst die Lieder: Öffne den Bereich „Lieder“.","g.2":"Tippe auf „Lieder hinzufügen“ und wähle Audiodateien vom Telefon (MP3 oder M4A). Du kannst viele auf einmal auswählen.","g.3":"Nur ausprobieren? Diese Taste erstellt 3 Testlieder und ordnet sie gleich einer Feier zu.","g.4":"Trage bei jedem Lied die Liednummer ein, prüfe den Titel und notiere Quelle und Lizenz.","g.5":"Wenn ihr ein NAS habt, verbindest du hier das Hauptarchiv und synchronisierst die Lieder mit einem Tipp.","g.6":"Bereite jetzt die Feier vor: Öffne „Vorbereiten“.","g.7":"Wähle die Feier oder lege eine neue mit Name und Datum an.","g.8":"Wähle für jeden Teil ein Lied aus der Liste. Teile ohne Lied erscheinen in der Kirche nicht.","g.9":"In der Kirche öffnest du „Feier“.","g.10":"Jedes Lied ist eine große Taste mit Liednummer. Ein Tipp startet es, ein weiterer stoppt es mit Ausblenden.","g.11":"STOP beendet sofort das laufende Lied.","g.12":"„Kirchenmodus“ blendet die Menüs aus, damit du während der Messe nichts versehentlich antippst.","g.13":"Zum Schluss die „Einstellungen“.","g.14":"Hier findest du Sprache, Ausblenden, Bildschirm an und die vollständige Sicherung: Erstelle sie jedes Mal, wenn du Lieder hinzufügst.","g.15":"Fertig! Diese Anleitung kannst du hier jederzeit wiederholen."},
 
 fr:{app:'Chants de la Messe','nav.celebra':'Célébration','nav.prepara':'Préparer','nav.brani':'Chants','nav.impost':'Réglages',
 'c.reset':'Recommencer','c.resetT':'Marquer tous les chants comme non joués','c.church':'Mode église','c.int':'Lecture interrompue : l’enceinte Bluetooth s’est-elle déconnectée ?','c.resume':'Reprendre','c.stop1':'Arrêter','c.exit':'Maintenir appuyé pour quitter','c.hold':'Continuez d’appuyer…',
@@ -398,7 +455,7 @@ fr:{app:'Chants de la Messe','nav.celebra':'Célébration','nav.prepara':'Prépa
 'bk.info':'{s} chants ({mb}) et {l} célébrations. Dernière sauvegarde : {d}.','bk.never':'jamais','bk.saved':'Sauvegarde enregistrée dans Téléchargements ({mb})','bk.shareNA':'Envoi non disponible : utilisez « Tout exporter »','bk.shareFail':'Échec de l’envoi : fichier trop volumineux ? Utilisez « Tout exporter »',
 'mem.use':'{u} utilisés sur {q} disponibles.','mem.p':'Stockage permanent actif : le navigateur n’effacera pas les chants.','mem.np':'Stockage pas encore permanent : installez l’app et appuyez sur le bouton ci-dessous.','mem.na':'Informations de stockage non disponibles dans ce navigateur.','mem.nodb':'Attention : ce navigateur ne peut pas enregistrer les chants ; ils seront perdus à la fermeture.','mem.ok':'Stockage permanent activé','mem.denied':'Le navigateur ne l’a pas accordé : installez d’abord l’app sur l’écran d’accueil','mem.naHere':'Non disponible ici',
 'save.fail':'Échec de l’enregistrement : stockage plein ?','start':'Pour commencer : « Chants » → ajoutez les chants, puis « Préparer »',
-'m.ingresso':'Entrée','m.penit':'Préparation pénitentielle','m.gloria':'Gloire à Dieu','m.salmo':'Psaume','m.accl':'Acclamation de l’Évangile','m.offert':'Offertoire','m.santo':'Sanctus','m.mistero':'Anamnèse','m.padre':'Notre Père','m.agnello':'Agneau de Dieu','m.comun':'Communion','m.ringr':'Action de grâce','m.finale':'Chant d’envoi'}
+'m.ingresso':'Entrée','m.penit':'Préparation pénitentielle','m.gloria':'Gloire à Dieu','m.salmo':'Psaume','m.accl':'Acclamation de l’Évangile','m.offert':'Offertoire','m.santo':'Sanctus','m.mistero':'Anamnèse','m.padre':'Notre Père','m.agnello':'Agneau de Dieu','m.comun':'Communion','m.ringr':'Action de grâce','m.finale':'Chant d’envoi',"help":"Guide","helpA":"Lancer le guide pas à pas","w.title":"Bienvenue dans {app}","w.intro":"Avec cette app, vous préparez les chants de chaque célébration et, à l’église, vous les lancez d’un seul geste : un grand bouton pour chaque moment de la messe, avec le numéro du carnet à annoncer. Elle fonctionne aussi sans connexion, car les chants restent enregistrés sur le téléphone.","w.discT":"Avertissement sur l’utilisation des chants","w.d1":"L’app est seulement un outil pour lire les fichiers audio que vous chargez : elle ne contient ni ne distribue aucune musique.","w.d2":"L’utilisateur est seul responsable de détenir les droits nécessaires pour diffuser en public les chants chargés, qu’il s’agisse des droits d’auteur sur les chants ou des droits sur les enregistrements, par exemple via les licences du diocèse ou de la paroisse.","w.d3":"L’auteur de l’app décline toute responsabilité en cas d’utilisation de l’app pour diffuser des chants sans les droits nécessaires.","w.d4":"L’app est fournie « en l’état », sans garantie.","w.accept":"J’ai lu et j’accepte ces conditions","w.cont":"Continuer","w.tourQ":"Voulez-vous un guide pas à pas ?","w.tourT":"En quelques minutes, je vous montre comment charger les chants, préparer une célébration et l’utiliser à l’église. Vous pouvez le revoir à tout moment avec le bouton « Guide » en haut.","w.tourGo":"Lancer le guide","w.later":"Plus tard","w.close":"Fermer","b.disc":"Ne chargez que des chants que vous avez le droit de diffuser en public. L’auteur de l’app décline toute responsabilité en cas d’utilisation de chants sans les droits nécessaires.","s.info":"Informations","s.infoShow":"Présentation et avertissement","g.next":"Suivant","g.back":"Retour","g.end":"Terminer","g.skip":"Quitter le guide","g.of":"{i} sur {n}","g.1":"D’abord, chargez les chants : ouvrez la section « Chants ».","g.2":"Touchez « Ajouter des chants » et choisissez les fichiers audio du téléphone (MP3 ou M4A). Vous pouvez en sélectionner plusieurs à la fois.","g.3":"Vous voulez juste essayer ? Ce bouton crée 3 chants de test et les attribue déjà à une célébration.","g.4":"Pour chaque chant, indiquez le numéro du carnet, vérifiez le titre et notez la source et la licence.","g.5":"Si vous avez un NAS, connectez ici l’archive principale et synchronisez les chants d’un geste.","g.6":"Préparez maintenant la célébration : ouvrez « Préparer ».","g.7":"Choisissez la célébration ou créez-en une nouvelle, avec nom et date.","g.8":"Pour chaque moment, choisissez le chant dans la liste. Les moments sans chant n’apparaîtront pas à l’église.","g.9":"À l’église, ouvrez « Célébration ».","g.10":"Chaque chant est un grand bouton avec le numéro du carnet. Un geste le lance, un autre l’arrête avec un fondu.","g.11":"STOP arrête immédiatement le chant en cours.","g.12":"« Mode église » masque les menus pour ne rien toucher par erreur pendant la messe.","g.13":"Enfin, les « Réglages ».","g.14":"Vous y trouvez la langue, le fondu, l’écran allumé et la sauvegarde complète : faites-la chaque fois que vous ajoutez des chants.","g.15":"Terminé ! Vous pouvez revoir ce guide à tout moment d’ici."}
 };
 const LANGS=[['it','🇮🇹','Italiano'],['en','🇬🇧','English'],['es','🇪🇸','Español'],['de','🇩🇪','Deutsch'],['fr','🇫🇷','Français']];
 const LOC={it:'it-IT',en:'en-GB',es:'es-ES',de:'de-DE',fr:'fr-FR'};
@@ -643,15 +700,70 @@ $('#persist').onclick=async()=>{try{const ok=await navigator.storage.persist();t
 
 function renderAll(){renderSel();renderP();renderB();if(view==='celebra')arm()}
 
+/* ---------- presentazione iniziale e avvertenze ---------- */
+const ACC_V=1;
+function openIntro(readOnly){renderLangs();$('#mTitle').textContent=t('w.title',{app:t('app')});$('#mIntro').hidden=false;$('#mTour').hidden=true;
+  $('#acc').checked=!!readOnly;$('#mCont').disabled=!readOnly;$('#mCont').textContent=readOnly?t('w.close'):t('w.cont');$('#mCont').dataset.ro=readOnly?1:'';
+  $('#modal').hidden=false;$('#acc').focus()}
+$('#acc').onchange=e=>{$('#mCont').disabled=!e.target.checked};
+$('#mCont').onclick=async()=>{if($('#mCont').dataset.ro){$('#modal').hidden=true;return}
+  await put('kv',{v:ACC_V,when:Date.now()},'accepted');$('#mIntro').hidden=true;$('#mTour').hidden=false;$('#mGo').focus()};
+$('#mLater').onclick=()=>{$('#modal').hidden=true;toast(t('w.tourT').split('. ').pop())};
+$('#mGo').onclick=()=>{$('#modal').hidden=true;tourStart()};
+$('#infoBtn').onclick=()=>openIntro(true);
+
+/* ---------- guida animata: un cursore finto indica e "tocca" gli elementi ---------- */
+const TOUR=[
+ {sel:'nav [data-v=brani]',k:'g.1',go:'brani'},
+ {sel:'#files',up:1,k:'g.2'},
+ {sel:'#demo',k:'g.3'},
+ {sel:'.song .num',alt:'#songs',k:'g.4'},
+ {sel:'.nas',k:'g.5'},
+ {sel:'nav [data-v=prepara]',k:'g.6',go:'prepara'},
+ {sel:'.ptop',k:'g.7'},
+ {sel:'#rows .so',alt:'#rows',k:'g.8'},
+ {sel:'nav [data-v=celebra]',k:'g.9',go:'celebra'},
+ {sel:'.tasto',alt:'#grid',k:'g.10'},
+ {sel:'#stopAll',k:'g.11'},
+ {sel:'#chiesaBtn',k:'g.12'},
+ {sel:'nav [data-v=impost]',k:'g.13',go:'impost'},
+ {sel:'#bkExp',up:1,k:'g.14'},
+ {sel:'#helpBtn',k:'g.15'}];
+let ti=-1,tbusy=false;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tEl(st){let e=document.querySelector(st.sel)||document.querySelector(st.alt||'');if(e&&st.up)e=e.closest('label,.it')||e;if(e&&st.sel==='#bkExp')e=e.closest('.it');return e}
+function tourStart(){if(document.body.classList.contains('chiesa')){document.body.classList.remove('chiesa');$('header').hidden=false;$('#esci').hidden=true}
+  $('#modal').hidden=true;$('#tour').hidden=false;const c=$('#cur');c.style.transition='none';c.style.transform=`translate(${innerWidth/2}px,${innerHeight-60}px)`;c.offsetWidth;c.style.transition='';ti=0;tourStep()}
+function tourEnd(){$('#tour').hidden=true;ti=-1;show('celebra')}
+async function tourStep(){if(tbusy)return;tbusy=true;const st=TOUR[ti];let el=tEl(st);
+  if(!el){tbusy=false;if(ti<TOUR.length-1){ti++;return tourStep()}return tourEnd()}
+  el.scrollIntoView({block:'center',behavior:'instant'});await sleep(60);
+  place(el);$('#bTxt').textContent=t(st.k);$('#bCnt').textContent=t('g.of',{i:ti+1,n:TOUR.length});
+  $('#bBack').disabled=ti===0;$('#bNext').textContent=ti===TOUR.length-1?t('g.end'):t('g.next');
+  const r=el.getBoundingClientRect();$('#cur').style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px)`;
+  await sleep(reduce?0:850);
+  if(st.go){const c=$('#cur');c.classList.remove('click');c.offsetWidth;c.classList.add('click');await sleep(reduce?0:300);show(st.go);await sleep(80);el=tEl(st);if(el)place(el)}
+  tbusy=false;$('#bNext').focus()}
+function place(el){const r=el.getBoundingClientRect(),pad=6,sp=$('#spot');
+  sp.style.left=(r.left-pad)+'px';sp.style.top=(r.top-pad)+'px';sp.style.width=(r.width+pad*2)+'px';sp.style.height=(r.height+pad*2)+'px';
+  const b=$('#bub'),bw=b.offsetWidth,bh=b.offsetHeight||150;let top=r.bottom+16;if(top+bh>innerHeight-8)top=Math.max(8,r.top-bh-16);if(top<8)top=8;
+  b.style.top=top+'px';b.style.left=Math.min(Math.max(12,r.left+r.width/2-bw/2),innerWidth-bw-12)+'px'}
+$('#bNext').onclick=()=>{if(tbusy)return;if(ti>=TOUR.length-1)return tourEnd();ti++;tourStep()};
+$('#bBack').onclick=()=>{if(tbusy||ti<=0)return;ti--;const st=TOUR[ti];const v=TOUR.slice(0,ti+1).reverse().find(x=>x.go);show(v?v.go:'celebra');tourStep()};
+$('#bSkip').onclick=tourEnd;
+addEventListener('resize',()=>{if(ti>=0&&!tbusy){const el=tEl(TOUR[ti]);if(el)place(el)}});
+document.addEventListener('keydown',e=>{if(ti<0)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight')$('#bNext').click();else if(e.key==='ArrowLeft')$('#bBack').click()});
+$('#helpBtn').onclick=tourStart;$('#tourBtn2').onclick=tourStart;
+
+
 /* lingua: testi fissi con data-t / data-th / data-ta / data-tt, resto ridisegnato */
-function renderLangs(){$('#langs').innerHTML=LANGS.map(([c,f,n])=>`<button data-l="${c}" aria-pressed="${c===lang}" lang="${c}"><span class="fl" aria-hidden="true">${f}</span>${n}</button>`).join('')}
-$('#langs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l,true)});
+function renderLangs(){const h=LANGS.map(([c,f,n])=>`<button data-l="${c}" aria-pressed="${c===lang}" lang="${c}"><span class="fl" aria-hidden="true">${f}</span>${n}</button>`).join('');$('#langs').innerHTML=h;$('#mLangs').innerHTML=h}
+['#langs','#mLangs'].forEach(q=>$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l,true)}));
 function applyLang(){document.documentElement.lang=lang;document.title=t('app');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
   document.querySelectorAll('[data-tt]').forEach(e=>e.title=t(e.dataset.tt));}
-function setLang(c,save){lang=L[c]?c:'it';if(save){S.set.lang=lang;saveSet()}applyLang();renderSel();renderP();renderB();if(view==='celebra')renderC();if(view==='impost')renderI();wlShow();nasInfo()}
+function setLang(c,save){lang=L[c]?c:'it';if(save){S.set.lang=lang;saveSet()}applyLang();renderLangs();$('#mTitle').textContent=t('w.title',{app:t('app')});$('#mCont').textContent=$('#mCont').dataset.ro?t('w.close'):t('w.cont');renderSel();renderP();renderB();if(view==='celebra')renderC();if(view==='impost')renderI();wlShow();nasInfo()}
 
 async function init(){try{db=await idb()}catch(e){db=null}
   S.songs=await all('songs');S.lists=await all('lists');S.set={...DEF,...(await get('kv','set')||{})};
@@ -659,7 +771,7 @@ async function init(){try{db=await idb()}catch(e){db=null}
   for(const l of S.lists){const before=JSON.stringify(l.items);normList(l);if(JSON.stringify(l.items)!==before)await put('lists',l)}
   if(!S.lists.length){const l=newList(t('defList'));S.lists.push(l);await saveList(l)}
   const c=await get('kv','cur');S.cur=S.lists.some(l=>l.id===c)?c:S.lists[0].id;
-  renderAll();nasInfo();screenOn();if(!S.songs.length)toast(t('start'));
+  renderAll();nasInfo();screenOn();const acc=await get('kv','accepted');if(!acc||acc.v<ACC_V)openIntro(false);else if(!S.songs.length)toast(t('start'));
   try{if(navigator.storage&&navigator.storage.persist&&matchMedia('(display-mode: standalone)').matches)navigator.storage.persist()}catch(e){}
   try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 init();
