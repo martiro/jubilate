@@ -48,7 +48,9 @@ where you can also reread the introduction and the notice.
 - **Celebration**: one button per song. One tap starts it, another tap stops it with a fade-out.
   If you tap another button while a song is playing, the current one fades out and the new one starts. STOP stops everything.
   Songs already played turn dark, with a dashed border; the next song to play has a gold border.
-  The ↺ button ("Start over"), right after the celebration picker, marks them all as not yet played.
+  The ↺ button ("Start over"), right after the celebration picker, marks them all as not yet played. While a song is playing (or paused) it is disabled: it is enabled again after STOP or when the song ends.
+- **Simple or advanced player**: the **simple** player shows only volume and STOP at the bottom. The **advanced** one adds a row with restart song ⏮, back and forward a few seconds (5, 10, 15 or 30, set in Settings) and pause/resume. While paused, tapping the song's card resumes it.
+  Switch between them with the arrow button at the bottom left; in **Settings → Player on the Celebration screen** choose which one opens by default.
 - **Volume**: at the bottom of the Celebration screen, next to STOP, there is a big volume slider for the songs (100% matches the volume set on the phone). It can be hidden in **Settings**.
 - **Language**: in Settings choose Italian, English, Spanish, German or French. On first launch the app uses the phone's language. Switching language also translates the names of the moments of the Mass, except those you renamed yourself.
 - **Screen always on**: on the Celebration screen the phone doesn't go to sleep (in Settings you can extend this to the whole app or turn it off).

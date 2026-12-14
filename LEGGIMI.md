@@ -48,7 +48,9 @@ dove si possono anche rileggere presentazione e avvertenze.
 - **Celebrazione**: un tasto per ogni canto. Un tocco lo avvia, un altro tocco lo ferma con dissolvenza.
   Se tocchi un altro tasto mentre un brano suona, quello in corso sfuma e parte il nuovo. STOP ferma tutto.
   I canti già suonati diventano scuri, con bordo tratteggiato; il prossimo da suonare ha il bordo dorato.
-  Il pulsante ↺ («Ricomincia»), subito dopo la scelta della celebrazione, li riporta tutti da suonare.
+  Il pulsante ↺ («Ricomincia»), subito dopo la scelta della celebrazione, li riporta tutti da suonare. Mentre un brano suona (o è in pausa) è disattivato: si riattiva dopo STOP o alla fine del brano.
+- **Player semplice o avanzato**: il **semplice** mostra in basso solo volume e STOP. L'**avanzato** aggiunge una riga con ricomincia il brano ⏮, indietro e avanti di qualche secondo (5, 10, 15 o 30, da Impostazioni) e pausa/riprendi. In pausa, toccare la card del brano lo fa ripartire.
+  Si passa dall'uno all'altro con il pulsante a freccia in basso a sinistra; in **Impostazioni → Player nella Celebrazione** scegli con quale si apre.
 - **Volume**: in fondo alla schermata Celebrazione, accanto a STOP, c'è un grande cursore del volume dei canti (il 100% corrisponde al volume impostato sul telefono). Si può nascondere da **Impostazioni**.
 - **Lingua**: in Impostazioni scegli tra italiano, inglese, spagnolo, tedesco e francese. Al primo avvio l'app usa la lingua del telefono. Cambiando lingua si traducono anche i nomi dei momenti della messa, tranne quelli che hai rinominato tu.
 - **Schermo sempre acceso**: nella schermata Celebrazione il telefono non va in standby (in Impostazioni puoi estenderlo a tutta l'app o disattivarlo).
