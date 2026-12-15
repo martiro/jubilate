@@ -42,6 +42,7 @@ dove si possono anche rileggere presentazione e avvertenze.
 
 - **Brani**: aggiungi i file audio (MP3/M4A) a mano oppure sincronizzali dal NAS (vedi sotto). Finché non ci sono brani tuoi puoi creare 3 brani di prova; il pulsante sparisce quando aggiungi il primo brano vero. Per ognuno indica il **numero del canto sul libretto** della chiesa, che compare sul tasto e nella scelta dei canti, e annota fonte e licenza.
 - **Prepara**: scegli o crea la celebrazione e assegna un canto ai momenti che volete animare. Ogni celebrazione ha un **nome o descrizione** libero (se serve, scrivici anche la data, es. «Domenica 21 dicembre, IV di Avvento»).
+  Toccando il canto di un momento si apre la stessa lista a comparsa delle celebrazioni, con ricerca. Se l'archivio ha **sottocartelle con il nome dei momenti**, in cima trovi i canti della cartella giusta, poi quelli non classificati, poi quelli delle altre cartelle (vedi «Sottocartelle per momento»).
   Con la **stellina ☆** accanto all'elenco segni come **preferite** le celebrazioni che riusi spesso: compaiono in cima, con ★, sia in Prepara sia in Celebrazione.
   L'elenco delle celebrazioni è diviso in tre gruppi: **★ Preferite**, **Recenti** (le ultime 3 modificate) e **Altre celebrazioni** (in ordine alfabetico).
   **Duplica** crea una copia da modificare; **Elimina** (da toccare due volte per conferma) cancella la celebrazione e la sua scaletta. Se era l'unica, ne viene creata una nuova vuota.
@@ -83,6 +84,13 @@ quindi durante la messa la rete non serve.
 | `212b) Santo di Lourdes.mp3` | 212b | Santo di Lourdes |
 | `Ave Maria.mp3` | (vuoto) | Ave Maria |
 
+**Sottocartelle per momento** (NAS e Google Drive): puoi pre-classificare i canti mettendoli in sottocartelle chiamate come i momenti, per esempio `Ingresso/`, `Comunione/`, `Canto finale/`. Il confronto ignora maiuscole e accenti e accetta anche parti del nome: `Canti d'ingresso` vale per «Ingresso», `Comunione` per «Comunione». Valgono sia i nomi dei momenti nella lingua dell'app sia quelli rinominati da te. Si legge un solo livello di sottocartelle. Quando scegli il canto di un momento, l'app propone:
+1. i canti della cartella che corrisponde al momento;
+2. i canti non classificati (quelli direttamente nella cartella principale);
+3. i canti delle altre cartelle, con il nome della cartella accanto.
+
+Nella scheda del brano, in **Brani**, compare la cartella di provenienza (📁).
+
 **Cosa succede alla sincronizzazione**
 - I brani nuovi vengono scaricati.
 - Un file sostituito sul NAS con lo stesso nome viene riscaricato. Il brano resta assegnato alle celebrazioni.
@@ -96,7 +104,8 @@ L'app trova i brani in due modi:
   su nginx `autoindex on;`;
 - **file `canti.json`** nella cartella, se il server non mostra l'elenco. Lo crei con lo script incluso:
   `python3 crea-canti-json.py /volume1/web/jubilate/canti`. Va rilanciato quando aggiungi brani.
-  Nel file puoi anche scrivere a mano la licenza di ogni canto.
+  Nel file puoi anche scrivere a mano la licenza di ogni canto. Lo script include anche le sottocartelle di primo livello
+  (`"file": "Comunione/45 - Pane di vita.mp3"`, `"cartella": "Comunione"`).
 
 ### Usare l'app pubblicata con i canti sul NAS
 
@@ -132,7 +141,7 @@ Le due schede (Google Drive e NAS) hanno ciascuna i propri campi e la propria sp
 **Configurazione protetta**: dopo il primo Sincronizza andato a buon fine (o dopo «Salva») link e chiave vengono **bloccati**; se la sincronizzazione fallisce restano modificabili, così puoi correggerli: i campi diventano tratteggiati, non si possono modificare per sbaglio e la chiave è mostrata mascherata. Per cambiarli tocca **🔒 Modifica**, poi **Salva** oppure **Annulla** per tornare ai valori precedenti. Questi pulsanti stanno sulla stessa riga di **Sincronizza**. La configurazione è inclusa nel **backup completo**: importandolo su un telefono che non ce l'ha, link e chiave vengono recuperati.
 
 Note:
-- Si leggono i file direttamente dentro la cartella (non le sottocartelle). I nomi seguono le regole di «Nomi dei file»; puoi usare anche un `canti.json` messo nella stessa cartella.
+- Si leggono i file della cartella e delle sue sottocartelle di primo livello (vedi «Sottocartelle per momento»). I nomi seguono le regole di «Nomi dei file»; puoi usare anche un `canti.json` messo nella stessa cartella.
 - Con le restrizioni del punto 4 la chiave funziona solo dall'app e solo per leggere file pubblici: non dà accesso al resto del tuo Drive.
 - Se qualcosa non va, l'app mostra il messaggio di Google (per esempio chiave non valida, API non abilitata, cartella non condivisa).
 

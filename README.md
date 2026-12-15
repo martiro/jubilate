@@ -42,6 +42,7 @@ where you can also reread the introduction and the notice.
 
 - **Songs**: add audio files (MP3/M4A) by hand or sync them from the NAS (see below). Until you have songs of your own you can create 3 test songs; the button disappears once you add your first real song. For each one, enter the **hymn number from the church hymnal**, which appears on the button and in the song picker, and note the source and licence.
 - **Prepare**: choose or create the celebration and assign a song to each moment you want to accompany with music. Each celebration has a free **name or description** (add the date there if needed, e.g. "Sunday 21 December, 4th of Advent").
+  Tapping a moment's song opens the same pop-up list used for celebrations, with search. If the library has **subfolders named after the moments**, the songs from the matching folder come first, then unclassified ones, then those from other folders (see "Subfolders per moment").
   Use the **star ☆** next to the list to mark the celebrations you reuse often as **favourites**: they appear at the top, with ★, both in Prepare and in Celebration.
   The list of celebrations is split into three groups: **★ Favourites**, **Recent** (the last 3 modified) and **Other celebrations** (alphabetical).
   **Duplicate** creates a copy to edit; **Delete** (tap twice to confirm) removes the celebration and its running order. If it was the only one, a new empty one is created.
@@ -83,6 +84,13 @@ so no network is needed during Mass.
 | `212b) Sanctus.mp3` | 212b | Sanctus |
 | `Ave Maria.mp3` | (empty) | Ave Maria |
 
+**Subfolders per moment** (NAS and Google Drive): you can pre-classify songs by putting them in subfolders named after the moments, e.g. `Ingresso/`, `Comunione/`, `Canto finale/` (or `Entrance/`, `Communion/`…). Matching ignores case and accents and also accepts parts of the name: `Entrance songs` matches "Entrance". Moment names in any app language and the names you renamed are all accepted. Only one level of subfolders is read. When you choose the song for a moment, the app offers:
+1. songs from the folder matching the moment;
+2. unclassified songs (directly in the main folder);
+3. songs from other folders, with the folder name next to them.
+
+In **Songs**, each song card shows the folder it came from (📁).
+
 **What happens when you sync**
 - New songs are downloaded.
 - A file replaced on the NAS with the same name is downloaded again. The song stays assigned to its celebrations.
@@ -96,7 +104,8 @@ The app finds the songs in two ways:
   on nginx `autoindex on;`;
 - a **`canti.json` file** in the folder, if the server doesn't show the listing. Create it with the included script:
   `python3 crea-canti-json.py /volume1/web/jubilate/canti`. Run it again whenever you add songs.
-  You can also write the licence of each song into the file by hand.
+  You can also write the licence of each song into the file by hand. The script also includes first-level subfolders
+  (`"file": "Comunione/45 - Pane di vita.mp3"`, `"cartella": "Comunione"`).
 
 ### Using the published app with songs on the NAS
 
@@ -132,7 +141,7 @@ The two tabs (Google Drive and NAS) each have their own fields and explanation; 
 **Protected settings**: after the first successful Sync (or after "Save") link and key are **locked**; if the sync fails they stay editable so you can fix them: the fields turn dashed, can't be changed by mistake and the key is shown masked. To change them tap **🔒 Edit**, then **Save** or **Cancel** to go back to the previous values. These buttons sit on the same row as **Sync**. The settings are included in the **full backup**: importing it on a phone that doesn't have them recovers link and key.
 
 Notes:
-- Only files directly inside the folder are read (not subfolders). Names follow the "File names" rules; you can also put a `canti.json` in the same folder.
+- Files in the folder and in its first-level subfolders are read (see "Subfolders per moment"). Names follow the "File names" rules; you can also put a `canti.json` in the same folder.
 - With the restrictions in step 4 the key only works from the app and only reads public files: it gives no access to the rest of your Drive.
 - If something goes wrong, the app shows Google's message (e.g. invalid key, API not enabled, folder not shared).
 
