@@ -214,7 +214,7 @@ On `localhost` the app works fully, including installing it as an app. To use it
 Replace the files on the website. The next time the app is opened with a connection, it updates itself.
 To force the update, increase the version number: `VER` and `VDATE` in `index.html` and the same number in `V` in `sw.js` (e.g. `jubilate-1.12` → `jubilate-1.13`).
 
-**Which version do I have?** **Settings → Information** shows the installed version and its date. The app checks by itself whether the website has a newer one and, if so, shows an **Update** button.
+**Which version do I have?** **Settings → About** shows the installed version and its date. The app checks by itself whether the website has a newer one and, if so, shows an **Update** button.
 
 ## Copyright
 
