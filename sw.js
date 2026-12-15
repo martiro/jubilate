@@ -1,6 +1,6 @@
 // Service worker: rende l'app disponibile anche senza connessione.
 // I brani NON passano di qui: sono salvati nel database del browser (IndexedDB).
-const V = 'jubilate-v7';
+const V = 'jubilate-v8';
 const AUDIO = /\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {

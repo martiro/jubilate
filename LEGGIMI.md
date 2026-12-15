@@ -154,6 +154,7 @@ Se a preparare è il celebrante e a suonare è un'altra persona: in **Prepara** 
 - **Scaletta con i brani**: contiene anche l'audio dei canti scelti e funziona su qualsiasi telefono.
 
 Poi **Invia…** lo manda con WhatsApp, e-mail o altre app, **Salva** lo mette in Download. Chi lo riceve lo apre con **⋯ → Importa**.
+Chrome su Android permette di inviare solo alcuni tipi di file, quindi con **Invia…** il file parte con estensione `.txt` (es. `Domenica.canti.txt`): è normale, l'app lo riconosce lo stesso.
 Il file conserva nome o descrizione, stellina delle preferite, momenti e, per ogni brano, numero del libretto, fonte/licenza, link di riferimento, volume e collegamento all'archivio.
 La celebrazione importata compare tra le **Recenti**. Con «Solo la scaletta», i canti che il telefono non ha ancora restano segnati **(da scaricare)** e arrivano con il prossimo **Sincronizza**; quelli che non si trovano vengono segnalati.
 I file creati con le versioni precedenti (con la data) si importano ancora: la data viene aggiunta al nome.
@@ -172,6 +173,8 @@ In **Impostazioni → Backup** ci sono due tipi di backup. Per ciascuno scegli *
   (numero, titolo, licenza, volume, link di riferimento, collegamento all'archivio), **senza audio**. Dopo averlo importato, i brani si riscaricano con **Sincronizza** dall'archivio e tornano al loro posto nelle celebrazioni.
   I brani aggiunti a mano, che non vengono da un archivio, non si possono recuperare così: per quelli serve il backup completo.
 - **Backup completo** (`jubilate-backup-AAAA-MM-GG.cantibackup`): le stesse cose più l'audio di tutti i brani. Serve per un telefono nuovo o se non hai un archivio.
+
+Con **Invia…** i file partono con estensione `.txt` (per esempio `jubilate-backup-AAAA-MM-GG.cantibackup.txt`), perché Chrome su Android invia solo alcuni tipi di file: l'importazione li riconosce lo stesso.
 
 **Link degli archivi e chiave API.** Se hai configurato Google Drive o il NAS, l'app chiede se includerli nel backup (la casella è vuota di partenza).
 Link e chiave aprono il tuo archivio: chi riceve il file può scaricare tutti i brani della cartella e usare la tua chiave Google.
