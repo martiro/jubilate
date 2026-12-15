@@ -129,7 +129,7 @@ The app uses the official Google Drive API, which requires a free **API key** (a
 **3. In the app**: in **Songs → Main library**, **Google Drive** tab, paste the folder link and the API key, then press **Sync**. A bar shows the download progress.
 The two tabs (Google Drive and NAS) each have their own fields and explanation; syncing uses the library of the open tab.
 
-**Protected settings**: after the first Sync (or after "Save") link and key are **locked**: the fields turn dashed, can't be changed by mistake and the key is shown masked. To change them tap **🔒 Edit**, then **Save** or **Cancel** to go back to the previous values. The settings are included in the **full backup**: importing it on a phone that doesn't have them recovers link and key.
+**Protected settings**: after the first successful Sync (or after "Save") link and key are **locked**; if the sync fails they stay editable so you can fix them: the fields turn dashed, can't be changed by mistake and the key is shown masked. To change them tap **🔒 Edit**, then **Save** or **Cancel** to go back to the previous values. These buttons sit on the same row as **Sync**. The settings are included in the **full backup**: importing it on a phone that doesn't have them recovers link and key.
 
 Notes:
 - Only files directly inside the folder are read (not subfolders). Names follow the "File names" rules; you can also put a `canti.json` in the same folder.

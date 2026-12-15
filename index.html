@@ -826,7 +826,11 @@ const curSrc=()=>S.set.src==='nas'?'nas':'gdrive';
 function prog(f){const p=$('#nasProg');if(f==null){p.hidden=true;return}p.hidden=false;p.firstElementChild.style.width=Math.round(Math.max(0,Math.min(1,f))*100)+'%'}
 async function readBlob(r,on){const len=+r.headers.get('content-length')||0;if(!r.body||!len)return r.blob();const rd=r.body.getReader(),parts=[];let got=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;on(Math.min(1,got/len))}return new Blob(parts,{type:r.headers.get('content-type')||''})}
-async function nasSync(){if(syncing)return;const src=curSrc();if(editing[src]||!hasCfg(src))await cfgSave(src,true);const gid=src==='gdrive'?gFolder(S.set.gdrive):null;const base=src==='nas'?nasBase():null;
+async function nasSync(){if(syncing)return;const src=curSrc();
+  if(editing[src]||!hasCfg(src)){/* campi in modifica: blocca solo se completi, altrimenti segnala cosa manca e lascia modificare */
+    if(src==='gdrive'){const u=$('#gUrl').value.trim(),k=$('#gKey').value.trim()||GKEY;if(!gFolder(u)){nasStatus(t('n.gBad'),true);$('#gUrl').focus();return}if(!k){nasStatus(t('n.noKey'),true);$('#gKey').focus();return}}
+    else if(!$('#nasUrl').value.trim()){nasStatus(t('n.noUrl'),true);$('#nasUrl').focus();return}
+    await cfgSave(src,true,true)}const gid=src==='gdrive'?gFolder(S.set.gdrive):null;const base=src==='nas'?nasBase():null;
   if(src==='gdrive'&&!gid){nasStatus(S.set.gdrive?t('n.gBad'):t('n.gBad'),true);$('#gUrl').focus();return}
   if(src==='nas'&&!base){nasStatus(t('n.noUrl'),true);$('#nasUrl').focus();return}
   if(gid&&!gKey()){nasStatus(t('n.noKey'),true);$('#gKey').focus();return}
@@ -843,7 +847,7 @@ async function nasSync(){if(syncing)return;const src=curSrc();if(editing[src]||!
       }catch(e){err++;if(e&&e.message==='gdrive'&&e.gmsg)lastErr=e.gmsg}}
     let gone=0;for(const s of S.songs)if(s.src&&!urls.has(s.src)){if(!s.gone){s.gone=true;await put('songs',s)}gone++}
     const c={n:items.length,nu,up,err,gone};
-    prog(1);await put('kv',{when:Date.now(),c,src},'lastSync');renderAll();nasStatus(t('n.now')+' '+sumText(c)+(lastErr?' — '+lastErr:''),err>0);toast(t('n.done'))}
+    prog(1);await put('kv',{when:Date.now(),c,src},'lastSync');if(editing[src]){editing[src]=false;cfgShow()}renderAll();nasStatus(t('n.now')+' '+sumText(c)+(lastErr?' — '+lastErr:''),err>0);toast(t('n.done'))}
   catch(e){nasStatus(e.message==='gdrive'?t('n.gerr',{m:e.gmsg}):e.message==='vuoto'?t('n.empty'):t('n.unreach'),true)}
   finally{syncing=false;$('#nasSync').disabled=false;setTimeout(()=>{if(!syncing)prog(null)},1500);if(view==='celebra')arm()}}
 $('#nasSync').onclick=nasSync;
@@ -857,8 +861,8 @@ function cfgShow(){for(const src of ['gdrive','nas']){const ed=editing[src]||!ha
   pn.classList.toggle('locked',!ed);cfgIns(src).forEach(i=>{i.readOnly=!ed;if(!ed)i.setAttribute('aria-describedby','');});if(!ed)cfgFill(src,false);
   pn.querySelector('.cfgEdit').hidden=ed;pn.querySelector('.cfgSave').hidden=!ed;pn.querySelector('.cfgCancel').hidden=!(ed&&hasCfg(src))}}
 function cfgEdit(src){editing[src]=true;cfgFill(src,true);cfgShow();cfgIns(src)[0].focus()}
-async function cfgSave(src,quiet){if(src==='gdrive'){S.set.gdrive=$('#gUrl').value.trim();S.set.gkey=$('#gKey').value.trim()}else S.set.nas=$('#nasUrl').value.trim();
-  await saveSet();editing[src]=false;cfgShow();if(!quiet&&hasCfg(src))toast(t('n.saved'))}
+async function cfgSave(src,quiet,keep){if(src==='gdrive'){S.set.gdrive=$('#gUrl').value.trim();S.set.gkey=$('#gKey').value.trim()}else S.set.nas=$('#nasUrl').value.trim();
+  await saveSet();editing[src]=!!keep;cfgShow();if(!quiet&&hasCfg(src))toast(t('n.saved'))}
 function cfgCancel(src){editing[src]=false;cfgShow()}
 document.querySelectorAll('.cfgbar').forEach(b=>{const src=b.dataset.src;b.querySelector('.cfgEdit').onclick=()=>cfgEdit(src);b.querySelector('.cfgSave').onclick=()=>cfgSave(src);b.querySelector('.cfgCancel').onclick=()=>cfgCancel(src)});
 /* due schede: Google Drive e NAS; il blocco Sincronizza segue i campi della scheda attiva */

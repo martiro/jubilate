@@ -129,7 +129,7 @@ L'app usa l'API ufficiale di Google Drive, che richiede una **chiave API** gratu
 **3. Nell'app**: in **Brani → Archivio principale**, scheda **Google Drive**, incolla il link della cartella e la chiave API, poi premi **Sincronizza**. Una barra mostra l'avanzamento del download.
 Le due schede (Google Drive e NAS) hanno ciascuna i propri campi e la propria spiegazione; si sincronizza dall'archivio della scheda aperta.
 
-**Configurazione protetta**: dopo il primo Sincronizza (o dopo «Salva») link e chiave vengono **bloccati**: i campi diventano tratteggiati, non si possono modificare per sbaglio e la chiave è mostrata mascherata. Per cambiarli tocca **🔒 Modifica**, poi **Salva** oppure **Annulla** per tornare ai valori precedenti. La configurazione è inclusa nel **backup completo**: importandolo su un telefono che non ce l'ha, link e chiave vengono recuperati.
+**Configurazione protetta**: dopo il primo Sincronizza andato a buon fine (o dopo «Salva») link e chiave vengono **bloccati**; se la sincronizzazione fallisce restano modificabili, così puoi correggerli: i campi diventano tratteggiati, non si possono modificare per sbaglio e la chiave è mostrata mascherata. Per cambiarli tocca **🔒 Modifica**, poi **Salva** oppure **Annulla** per tornare ai valori precedenti. Questi pulsanti stanno sulla stessa riga di **Sincronizza**. La configurazione è inclusa nel **backup completo**: importandolo su un telefono che non ce l'ha, link e chiave vengono recuperati.
 
 Note:
 - Si leggono i file direttamente dentro la cartella (non le sottocartelle). I nomi seguono le regole di «Nomi dei file»; puoi usare anche un `canti.json` messo nella stessa cartella.
