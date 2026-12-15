@@ -189,7 +189,7 @@ body.netlify #prepara,body.netlify #brani,body.netlify #impost{padding-bottom:96
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--wine2);box-shadow:0 1px 3px #0002}
 .pnl{display:grid;gap:10px}
 .pnl.locked input{background:var(--card);color:var(--mute);border-style:dashed}
-.cfgbar{display:flex;gap:8px;flex-wrap:wrap}.cfgEdit{display:inline-flex;align-items:center;gap:6px;font-weight:700}.pnl ul{padding-left:18px;margin:6px 0}
+.cfgbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cfgbar #nasSync{margin-left:auto}.cfgEdit{display:inline-flex;align-items:center;gap:6px;font-weight:700}.pnl ul{padding-left:18px;margin:6px 0}
 #syncBox{display:grid;gap:8px;justify-items:start}
 .prog{width:100%;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .2s}
@@ -863,7 +863,7 @@ function cfgCancel(src){editing[src]=false;cfgShow()}
 document.querySelectorAll('.cfgbar').forEach(b=>{const src=b.dataset.src;b.querySelector('.cfgEdit').onclick=()=>cfgEdit(src);b.querySelector('.cfgSave').onclick=()=>cfgSave(src);b.querySelector('.cfgCancel').onclick=()=>cfgCancel(src)});
 /* due schede: Google Drive e NAS; il blocco Sincronizza segue i campi della scheda attiva */
 function srcTab(){const src=curSrc();for(const b of document.querySelectorAll('.tabs button')){const on=b.dataset.src===src;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
-  $('#pnlG').hidden=src!=='gdrive';$('#pnlN').hidden=src!=='nas';const pn=src==='gdrive'?$('#pnlG'):$('#pnlN');pn.insertBefore($('#syncBox'),pn.querySelector('details'))}
+  $('#pnlG').hidden=src!=='gdrive';$('#pnlN').hidden=src!=='nas';const pn=src==='gdrive'?$('#pnlG'):$('#pnlN');pn.insertBefore($('#syncBox'),pn.querySelector('details'));pn.querySelector('.cfgbar').appendChild($('#nasSync'))}
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||syncing)return;S.set.src=b.dataset.src;saveSet();srcTab();nasInfo();renderB()});
 $('#nasClean').onclick=e=>twoTap(e.currentTarget,t('n.cleanC'),()=>{const g=S.songs.filter(goneHere);g.forEach(removeSong);renderAll();toast(t('n.removed',{n:g.length}))});
 const sumText=c=>t('n.sum',c)+(c.err?t('n.errN',{n:c.err}):'')+(c.gone?t('n.goneN',{n:c.gone}):'');
