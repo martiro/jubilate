@@ -129,6 +129,8 @@ The app uses the official Google Drive API, which requires a free **API key** (a
 **3. In the app**: in **Songs → Main library**, **Google Drive** tab, paste the folder link and the API key, then press **Sync**. A bar shows the download progress.
 The two tabs (Google Drive and NAS) each have their own fields and explanation; syncing uses the library of the open tab.
 
+**Protected settings**: after the first Sync (or after "Save") link and key are **locked**: the fields turn dashed, can't be changed by mistake and the key is shown masked. To change them tap **🔒 Edit**, then **Save** or **Cancel** to go back to the previous values. The settings are included in the **full backup**: importing it on a phone that doesn't have them recovers link and key.
+
 Notes:
 - Only files directly inside the folder are read (not subfolders). Names follow the "File names" rules; you can also put a `canti.json` in the same folder.
 - With the restrictions in step 4 the key only works from the app and only reads public files: it gives no access to the rest of your Drive.
@@ -155,7 +157,7 @@ In **Settings → Full backup**:
   with all songs (with hymn number, licence, volume and NAS link), celebrations (with favourites) and settings. **Send to…** sends it directly to Drive, email or other apps.
 - **Import backup** loads it back. Normally it adds missing songs and updates existing celebrations.
   With the "Replace everything" box ticked, it first deletes the current content and restores the backup exactly as it was.
-- The same file can be used to set up a second phone or tablet with the whole repertoire.
+- The same file can be used to set up a second phone or tablet with the whole repertoire, including the library settings (link and API key), which are recovered if the phone doesn't have them.
 - The page shows the date of the last backup: make one every time you add songs.
 
 ## Installing your own copy (optional)

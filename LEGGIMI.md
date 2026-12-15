@@ -129,6 +129,8 @@ L'app usa l'API ufficiale di Google Drive, che richiede una **chiave API** gratu
 **3. Nell'app**: in **Brani → Archivio principale**, scheda **Google Drive**, incolla il link della cartella e la chiave API, poi premi **Sincronizza**. Una barra mostra l'avanzamento del download.
 Le due schede (Google Drive e NAS) hanno ciascuna i propri campi e la propria spiegazione; si sincronizza dall'archivio della scheda aperta.
 
+**Configurazione protetta**: dopo il primo Sincronizza (o dopo «Salva») link e chiave vengono **bloccati**: i campi diventano tratteggiati, non si possono modificare per sbaglio e la chiave è mostrata mascherata. Per cambiarli tocca **🔒 Modifica**, poi **Salva** oppure **Annulla** per tornare ai valori precedenti. La configurazione è inclusa nel **backup completo**: importandolo su un telefono che non ce l'ha, link e chiave vengono recuperati.
+
 Note:
 - Si leggono i file direttamente dentro la cartella (non le sottocartelle). I nomi seguono le regole di «Nomi dei file»; puoi usare anche un `canti.json` messo nella stessa cartella.
 - Con le restrizioni del punto 4 la chiave funziona solo dall'app e solo per leggere file pubblici: non dà accesso al resto del tuo Drive.
@@ -155,7 +157,7 @@ In **Impostazioni → Backup completo**:
   con tutti i brani (con numero, licenza, volume e collegamento al NAS), le celebrazioni (con le preferite) e le impostazioni. **Invia a…** lo manda direttamente a Drive, e-mail o altre app.
 - **Importa backup** lo ricarica. Di norma aggiunge i brani che mancano e aggiorna le celebrazioni già presenti.
   Con la casella «Sostituisci tutto» cancella prima il contenuto attuale e ripristina il backup così com'è.
-- Lo stesso file serve anche per preparare un secondo telefono o tablet con tutto il repertorio.
+- Lo stesso file serve anche per preparare un secondo telefono o tablet con tutto il repertorio, compresa la configurazione degli archivi (link e chiave API), che viene recuperata se sul telefono manca.
 - La pagina mostra la data dell'ultimo backup: fanne uno ogni volta che aggiungi brani.
 
 ## Installare una propria copia (facoltativo)
