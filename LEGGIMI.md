@@ -212,7 +212,9 @@ Su `localhost` l'app funziona completamente, compresa l'installazione come app. 
 ### Aggiornare la propria copia
 
 Sostituisci i file sul sito. Alla successiva apertura con connessione l'app si aggiorna da sola.
-Per forzare l'aggiornamento, aumenta il numero di versione dentro `sw.js` (per esempio da `jubilate-v5` a `jubilate-v6`).
+Per forzare l'aggiornamento, aumenta il numero di versione: `VER` e `VDATE` in `index.html` e lo stesso numero in `V` dentro `sw.js` (per esempio `jubilate-1.12` → `jubilate-1.13`).
+
+**Che versione ho?** In **Impostazioni → Informazioni** compare la versione installata con la sua data. L'app controlla da sola se sul sito ce n'è una più nuova e, se sì, mostra il pulsante **Aggiorna**.
 
 ## Diritti d'autore
 
