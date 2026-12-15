@@ -70,7 +70,7 @@ With the app **installed** on the home screen, Jubilate appears in Android's **S
 ## Main library on the NAS
 
 You can keep the songs in a NAS folder and use it as the main library.
-In **Songs → Main library on the NAS** enter the folder address and press **Sync**:
+In **Songs → Main library**, **NAS** tab, enter the folder address and press **Sync** (a bar shows the download progress):
 the app copies new or changed songs to the phone. In church it always plays the copy on the phone,
 so no network is needed during Mass.
 
@@ -126,7 +126,8 @@ The app uses the official Google Drive API, which requires a free **API key** (a
    - *Application restrictions*: **Websites**, add `https://jubilate.netlify.app/*` (and your own copy's address, if you have one);
    - *API restrictions*: **Restrict key** → select only **Google Drive API**. Save.
 
-**3. In the app**: in **Songs → Main library** paste the Drive folder link. The **Google API key** field appears: paste the key and press **Sync**.
+**3. In the app**: in **Songs → Main library**, **Google Drive** tab, paste the folder link and the API key, then press **Sync**. A bar shows the download progress.
+The two tabs (Google Drive and NAS) each have their own fields and explanation; syncing uses the library of the open tab.
 
 Notes:
 - Only files directly inside the folder are read (not subfolders). Names follow the "File names" rules; you can also put a `canti.json` in the same folder.
@@ -170,7 +171,7 @@ Download the files from the GitHub repository ("Code → Download ZIP") and choo
 1. Enable the NAS web server with **https**. On Synology: Web Station, then DDNS and a Let's Encrypt certificate from the Control Panel.
    On QNAP: Web Server, then myQNAPcloud and a certificate.
 2. Copy the app files into a folder of the website, e.g. `jubilate/`, and the songs into a subfolder `jubilate/canti/`.
-3. On the phone open `https://your-nas.address/jubilate/`, install the app and in **Songs** simply enter `canti/`.
+3. On the phone open `https://your-nas.address/jubilate/`, install the app and in **Songs → Main library → NAS** simply enter `canti/`.
 
 With the app and the songs on the same address no further configuration is needed. If the NAS website is password-protected,
 Chrome asks for the password when the app opens.

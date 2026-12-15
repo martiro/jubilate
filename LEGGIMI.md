@@ -70,7 +70,7 @@ Con l'app **installata** sulla schermata Home, Jubilate compare nel menu **Condi
 ## Archivio principale sul NAS
 
 Puoi tenere i canti in una cartella del NAS e usarla come archivio principale.
-In **Brani → Archivio principale sul NAS** scrivi l'indirizzo della cartella e premi **Sincronizza**:
+In **Brani → Archivio principale**, scheda **NAS**, scrivi l'indirizzo della cartella e premi **Sincronizza** (una barra mostra l'avanzamento del download):
 l'app copia sul telefono i brani nuovi o modificati. In chiesa suona sempre la copia sul telefono,
 quindi durante la messa la rete non serve.
 
@@ -126,7 +126,8 @@ L'app usa l'API ufficiale di Google Drive, che richiede una **chiave API** gratu
    - *Restrizioni delle applicazioni*: **Siti web**, aggiungi `https://jubilate.netlify.app/*` (e l'indirizzo della tua copia, se ne hai una);
    - *Restrizioni API*: **Limita chiave** → seleziona solo **Google Drive API**. Salva.
 
-**3. Nell'app**: in **Brani → Archivio principale** incolla il link della cartella Drive. Compare il campo **Chiave API di Google**: incolla la chiave e premi **Sincronizza**.
+**3. Nell'app**: in **Brani → Archivio principale**, scheda **Google Drive**, incolla il link della cartella e la chiave API, poi premi **Sincronizza**. Una barra mostra l'avanzamento del download.
+Le due schede (Google Drive e NAS) hanno ciascuna i propri campi e la propria spiegazione; si sincronizza dall'archivio della scheda aperta.
 
 Note:
 - Si leggono i file direttamente dentro la cartella (non le sottocartelle). I nomi seguono le regole di «Nomi dei file»; puoi usare anche un `canti.json` messo nella stessa cartella.
@@ -170,7 +171,7 @@ Scarica i file dal repository GitHub (pulsante «Code → Download ZIP») e sceg
 1. Attiva sul NAS il server web in **https**. Su Synology: Web Station, poi DDNS e certificato Let's Encrypt dal Pannello di controllo.
    Su QNAP: Web Server, poi myQNAPcloud e certificato.
 2. Copia i file dell'app in una cartella del sito, per esempio `jubilate/`, e i brani in una sottocartella `jubilate/canti/`.
-3. Dal telefono apri `https://tuo-nas.indirizzo/jubilate/`, installa l'app e in **Brani** scrivi semplicemente `canti/`.
+3. Dal telefono apri `https://tuo-nas.indirizzo/jubilate/`, installa l'app e in **Brani → Archivio principale → NAS** scrivi semplicemente `canti/`.
 
 Con app e canti sullo stesso indirizzo non servono altre configurazioni. Se il sito del NAS è protetto da password,
 Chrome la chiede all'apertura dell'app.
