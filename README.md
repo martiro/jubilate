@@ -45,7 +45,8 @@ where you can also reread the introduction and the notice.
   Tapping a moment's song opens the same pop-up list used for celebrations, with search. If the library has **subfolders named after the moments**, the songs from the matching folder come first, then unclassified ones, then those from other folders (see "Subfolders per moment").
   Use the **star ☆** next to the list to mark the celebrations you reuse often as **favourites**: they appear at the top, with ★, both in Prepare and in Celebration.
   The list of celebrations is split into three groups: **★ Favourites**, **Recent** (the last 3 modified) and **Other celebrations** (alphabetical).
-  **Duplicate** creates a copy to edit; **Delete** (tap twice to confirm) removes the celebration and its running order. If it was the only one, a new empty one is created.
+  **New celebration** and **Duplicate** (creates a copy to edit) are always at hand. The **⋯** button opens the other actions on the open celebration:
+  **Export** and **Import** (see "Passing the running order to whoever plays") and **Delete**, which asks for confirmation and removes the celebration and its running order (the songs stay). If it was the only one, a new empty one is created.
 - **Celebration**: one button per song. One tap starts it, another tap stops it with a fade-out.
   If you tap another button while a song is playing, the current one fades out and the new one starts. STOP stops everything.
   Songs already played turn dark, with a dashed border; the next song to play has a gold border.
@@ -138,7 +139,7 @@ The app uses the official Google Drive API, which requires a free **API key** (a
 **3. In the app**: in **Songs → Main library**, **Google Drive** tab, paste the folder link and the API key, then press **Sync**. A bar shows the download progress.
 The two tabs (Google Drive and NAS) each have their own fields and explanation; syncing uses the library of the open tab.
 
-**Protected settings**: after the first successful Sync (or after "Save") link and key are **locked**; if the sync fails they stay editable so you can fix them: the fields turn dashed, can't be changed by mistake and the key is shown masked. To change them tap **🔒 Edit**, then **Save** or **Cancel** to go back to the previous values. These buttons sit on the same row as **Sync**. The settings are included in the **full backup**: importing it on a phone that doesn't have them recovers link and key.
+**Protected settings**: after the first successful Sync (or after "Save") link and key are **locked**; if the sync fails they stay editable so you can fix them: the fields turn dashed, can't be changed by mistake and the key is shown masked. To change them tap **🔒 Edit**, then **Save** or **Cancel** to go back to the previous values. These buttons sit on the same row as **Sync**. Link and key can be included in the **backups** if you choose so when exporting: importing one on a phone that doesn't have them recovers them (see "Backup").
 
 Notes:
 - Files in the folder and in its first-level subfolders are read (see "Subfolders per moment"). Names follow the "File names" rules; you can also put a `canti.json` in the same folder.
@@ -147,27 +148,41 @@ Notes:
 
 ## Passing the running order to whoever plays
 
-If the celebrant prepares and someone else plays: in **Prepare** → "Export with songs"
-a single file with the running order and songs is created. Send it via WhatsApp or email; the recipient opens it with "Import".
-The file keeps everything: name or description, favourite star, moments and, for each song, hymn number, source/licence, reference link, volume and NAS link.
-The imported celebration appears under **Recent**. Files created with earlier versions (with a date) can still be imported: the date is added to the name.
-"Import" also accepts the full backup file.
+If the celebrant prepares and someone else plays: in **Prepare** → **⋯** → **Export**. The app asks what to put in the file:
+- **Running order only**: a small file with the moments and the song details (number, title, licence, volume) but no audio.
+  Fine if the recipient already has the same songs, e.g. because they sync from the same Drive or NAS library.
+- **Running order with songs**: also contains the audio of the chosen songs and works on any phone.
+
+Then **Send…** shares it via WhatsApp, email or other apps, **Save** puts it in Downloads. The recipient opens it with **⋯ → Import**.
+The file keeps name or description, favourite star, moments and, for each song, hymn number, source/licence, reference link, volume and library link.
+The imported celebration appears under **Recent**. With "Running order only", songs the phone doesn't have yet are marked **(to download)** and arrive with the next **Sync**; songs that can't be found are reported.
+Files created with earlier versions (with a date) can still be imported: the date is added to the name.
+Only celebrations are imported here: backups are imported from Settings.
 
 ## Where the data is kept
 
 Songs and running orders are stored **only on the device**, in the browser's database.
 They are not uploaded to any server, not even when using the published app. If you uninstall the app or clear Chrome's data, they are lost:
-that's what the full backup is for.
+that's what the backups are for.
 
-## Full backup
+## Backup
 
-In **Settings → Full backup**:
-- **Export everything** saves a single file `jubilate-backup-YYYY-MM-DD.cantibackup` to Downloads
-  with all songs (with hymn number, licence, volume and NAS link), celebrations (with favourites) and settings. **Send to…** sends it directly to Drive, email or other apps.
-- **Import backup** loads it back. Normally it adds missing songs and updates existing celebrations.
-  With the "Replace everything" box ticked, it first deletes the current content and restores the backup exactly as it was.
-- The same file can be used to set up a second phone or tablet with the whole repertoire, including the library settings (link and API key), which are recovered if the phone doesn't have them.
-- The page shows the date of the last backup: make one every time you add songs.
+**Settings → Backup** offers two kinds of backup. For each one choose **Send…** (Drive, email, other apps) or **Save** (to Downloads).
+- **Configuration backup** (`jubilate-configurazione-YYYY-MM-DD.json`, a few KB): celebrations with favourites, settings and song details
+  (number, title, licence, volume, reference link, library link), **without audio**. After importing it, the songs are downloaded again from the library with **Sync** and go back to their place in the celebrations.
+  Songs added by hand, not from a library, can't be recovered this way: for those you need the full backup.
+- **Full backup** (`jubilate-backup-YYYY-MM-DD.cantibackup`): the same plus the audio of every song. Use it for a new phone or if you have no library.
+
+**Library links and API key.** If you set up Google Drive or the NAS, the app asks whether to include them in the backup (the box starts unticked).
+The links and the key open your library: whoever receives the file can download every song in the folder and use your Google key.
+Include them if the backup is for you or for someone in your parish using the same library; if you send it to another parish, leave the box unticked and they will connect their own library.
+
+**Import backup** recognises the file type, shows what it contains and asks how to proceed:
+- **Merge** (default): adds what is missing and updates the celebrations already there. The phone keeps its settings; links and key are taken from the backup only if missing on the phone.
+- **Replace everything**: with a full backup it deletes songs and celebrations and also restores the settings; with a configuration backup it deletes the celebrations and restores the settings, but the songs already on the phone stay.
+  If the backup has no links or key, the phone keeps its own.
+
+The page shows the date of the last backup and how many songs are still to download: make one whenever you change something important.
 
 ## Installing your own copy (optional)
 

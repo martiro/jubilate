@@ -45,7 +45,8 @@ dove si possono anche rileggere presentazione e avvertenze.
   Toccando il canto di un momento si apre la stessa lista a comparsa delle celebrazioni, con ricerca. Se l'archivio ha **sottocartelle con il nome dei momenti**, in cima trovi i canti della cartella giusta, poi quelli non classificati, poi quelli delle altre cartelle (vedi «Sottocartelle per momento»).
   Con la **stellina ☆** accanto all'elenco segni come **preferite** le celebrazioni che riusi spesso: compaiono in cima, con ★, sia in Prepara sia in Celebrazione.
   L'elenco delle celebrazioni è diviso in tre gruppi: **★ Preferite**, **Recenti** (le ultime 3 modificate) e **Altre celebrazioni** (in ordine alfabetico).
-  **Duplica** crea una copia da modificare; **Elimina** (da toccare due volte per conferma) cancella la celebrazione e la sua scaletta. Se era l'unica, ne viene creata una nuova vuota.
+  **Nuova celebrazione** e **Duplica** (crea una copia da modificare) sono sempre a portata di mano. Il pulsante **⋯** apre le altre azioni sulla celebrazione aperta:
+  **Esporta** e **Importa** (vedi «Passare la scaletta a chi suona») ed **Elimina**, che chiede conferma e cancella la celebrazione e la sua scaletta (i brani restano). Se era l'unica, ne viene creata una nuova vuota.
 - **Celebrazione**: un tasto per ogni canto. Un tocco lo avvia, un altro tocco lo ferma con dissolvenza.
   Se tocchi un altro tasto mentre un brano suona, quello in corso sfuma e parte il nuovo. STOP ferma tutto.
   I canti già suonati diventano scuri, con bordo tratteggiato; il prossimo da suonare ha il bordo dorato.
@@ -138,7 +139,7 @@ L'app usa l'API ufficiale di Google Drive, che richiede una **chiave API** gratu
 **3. Nell'app**: in **Brani → Archivio principale**, scheda **Google Drive**, incolla il link della cartella e la chiave API, poi premi **Sincronizza**. Una barra mostra l'avanzamento del download.
 Le due schede (Google Drive e NAS) hanno ciascuna i propri campi e la propria spiegazione; si sincronizza dall'archivio della scheda aperta.
 
-**Configurazione protetta**: dopo il primo Sincronizza andato a buon fine (o dopo «Salva») link e chiave vengono **bloccati**; se la sincronizzazione fallisce restano modificabili, così puoi correggerli: i campi diventano tratteggiati, non si possono modificare per sbaglio e la chiave è mostrata mascherata. Per cambiarli tocca **🔒 Modifica**, poi **Salva** oppure **Annulla** per tornare ai valori precedenti. Questi pulsanti stanno sulla stessa riga di **Sincronizza**. La configurazione è inclusa nel **backup completo**: importandolo su un telefono che non ce l'ha, link e chiave vengono recuperati.
+**Configurazione protetta**: dopo il primo Sincronizza andato a buon fine (o dopo «Salva») link e chiave vengono **bloccati**; se la sincronizzazione fallisce restano modificabili, così puoi correggerli: i campi diventano tratteggiati, non si possono modificare per sbaglio e la chiave è mostrata mascherata. Per cambiarli tocca **🔒 Modifica**, poi **Salva** oppure **Annulla** per tornare ai valori precedenti. Questi pulsanti stanno sulla stessa riga di **Sincronizza**. Link e chiave possono essere inclusi nei **backup**, se lo scegli al momento dell'esportazione: importandolo su un telefono che non li ha, vengono recuperati (vedi «Backup»).
 
 Note:
 - Si leggono i file della cartella e delle sue sottocartelle di primo livello (vedi «Sottocartelle per momento»). I nomi seguono le regole di «Nomi dei file»; puoi usare anche un `canti.json` messo nella stessa cartella.
@@ -147,27 +148,41 @@ Note:
 
 ## Passare la scaletta a chi suona
 
-Se a preparare è il celebrante e a suonare è un'altra persona: in **Prepara** → «Esporta con i brani»
-si genera un unico file con scaletta e canti. Lo si invia via WhatsApp o e-mail e chi lo riceve lo apre con «Importa».
-Il file conserva tutto: nome o descrizione, stellina delle preferite, momenti e, per ogni brano, numero del libretto, fonte/licenza, link di riferimento, volume e collegamento al NAS.
-La celebrazione importata compare tra le **Recenti**. I file creati con le versioni precedenti (con la data) si importano ancora: la data viene aggiunta al nome.
-«Importa» accetta anche il file di backup completo.
+Se a preparare è il celebrante e a suonare è un'altra persona: in **Prepara** → **⋯** → **Esporta**. L'app chiede cosa mettere nel file:
+- **Solo la scaletta**: file piccolo, con i momenti e i dati dei canti (numero, titolo, licenza, volume) ma senza audio.
+  Va bene se chi lo riceve ha già gli stessi brani, per esempio perché sincronizza dallo stesso archivio su Drive o NAS.
+- **Scaletta con i brani**: contiene anche l'audio dei canti scelti e funziona su qualsiasi telefono.
+
+Poi **Invia…** lo manda con WhatsApp, e-mail o altre app, **Salva** lo mette in Download. Chi lo riceve lo apre con **⋯ → Importa**.
+Il file conserva nome o descrizione, stellina delle preferite, momenti e, per ogni brano, numero del libretto, fonte/licenza, link di riferimento, volume e collegamento all'archivio.
+La celebrazione importata compare tra le **Recenti**. Con «Solo la scaletta», i canti che il telefono non ha ancora restano segnati **(da scaricare)** e arrivano con il prossimo **Sincronizza**; quelli che non si trovano vengono segnalati.
+I file creati con le versioni precedenti (con la data) si importano ancora: la data viene aggiunta al nome.
+Qui si importano solo celebrazioni: i backup si importano da Impostazioni.
 
 ## Dove stanno i dati
 
 I brani e le scalette sono salvati **solo sul dispositivo**, nel database del browser.
 Non vengono caricati su nessun server, nemmeno usando l'app pubblicata. Se si disinstalla l'app o si cancellano i dati di Chrome, si perdono:
-per questo c'è il backup completo.
+per questo ci sono i backup.
 
-## Backup completo
+## Backup
 
-In **Impostazioni → Backup completo**:
-- **Esporta tutto** salva in Download un unico file `jubilate-backup-AAAA-MM-GG.cantibackup`
-  con tutti i brani (con numero, licenza, volume e collegamento al NAS), le celebrazioni (con le preferite) e le impostazioni. **Invia a…** lo manda direttamente a Drive, e-mail o altre app.
-- **Importa backup** lo ricarica. Di norma aggiunge i brani che mancano e aggiorna le celebrazioni già presenti.
-  Con la casella «Sostituisci tutto» cancella prima il contenuto attuale e ripristina il backup così com'è.
-- Lo stesso file serve anche per preparare un secondo telefono o tablet con tutto il repertorio, compresa la configurazione degli archivi (link e chiave API), che viene recuperata se sul telefono manca.
-- La pagina mostra la data dell'ultimo backup: fanne uno ogni volta che aggiungi brani.
+In **Impostazioni → Backup** ci sono due tipi di backup. Per ciascuno scegli **Invia…** (Drive, e-mail, altre app) oppure **Salva** (in Download).
+- **Backup configurazione** (`jubilate-configurazione-AAAA-MM-GG.json`, pochi KB): celebrazioni con le preferite, impostazioni e dati dei brani
+  (numero, titolo, licenza, volume, link di riferimento, collegamento all'archivio), **senza audio**. Dopo averlo importato, i brani si riscaricano con **Sincronizza** dall'archivio e tornano al loro posto nelle celebrazioni.
+  I brani aggiunti a mano, che non vengono da un archivio, non si possono recuperare così: per quelli serve il backup completo.
+- **Backup completo** (`jubilate-backup-AAAA-MM-GG.cantibackup`): le stesse cose più l'audio di tutti i brani. Serve per un telefono nuovo o se non hai un archivio.
+
+**Link degli archivi e chiave API.** Se hai configurato Google Drive o il NAS, l'app chiede se includerli nel backup (la casella è vuota di partenza).
+Link e chiave aprono il tuo archivio: chi riceve il file può scaricare tutti i brani della cartella e usare la tua chiave Google.
+Includili se il backup è per te o per qualcuno della tua parrocchia che usa lo stesso archivio; se lo mandi a un'altra parrocchia lascia la casella vuota, collegheranno il loro archivio.
+
+**Importa backup** riconosce da solo il tipo di file, mostra cosa contiene e chiede come procedere:
+- **Unisci** (di partenza): aggiunge quello che manca e aggiorna le celebrazioni già presenti. Le impostazioni del telefono restano; link e chiave vengono presi dal backup solo se sul telefono mancano.
+- **Sostituisci tutto**: con il backup completo cancella brani e celebrazioni e ripristina anche le impostazioni; con quello di configurazione cancella le celebrazioni e ripristina le impostazioni, ma i brani già sul telefono restano.
+  Se il backup non contiene link e chiave, restano quelli del telefono.
+
+La pagina mostra la data dell'ultimo backup e quanti brani sono ancora da scaricare: fanne uno ogni volta che cambi qualcosa di importante.
 
 ## Installare una propria copia (facoltativo)
 
