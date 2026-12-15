@@ -154,7 +154,7 @@ If the celebrant prepares and someone else plays: in **Prepare** → **⋯** →
 - **Running order with songs**: also contains the audio of the chosen songs and works on any phone.
 
 Then **Send…** shares it via WhatsApp, email or other apps, **Save** puts it in Downloads. The recipient opens it with **⋯ → Import**.
-Chrome on Android only lets apps share some file types, so with **Send…** the file goes out with a `.txt` extension (e.g. `Domenica.canti.txt`): that's expected, the app still recognises it.
+Chrome on Android only lets apps share some file types, so with **Send…** the file goes out with an extra `.txt` (e.g. `Domenica.jubilate.txt`); when saved it is called `Domenica.jubilate`: that's expected, the app still recognises it.
 The file keeps name or description, favourite star, moments and, for each song, hymn number, source/licence, reference link, volume and library link.
 The imported celebration appears under **Recent**. With "Running order only", songs the phone doesn't have yet are marked **(to download)** and arrive with the next **Sync**; songs that can't be found are reported.
 Files created with earlier versions (with a date) can still be imported: the date is added to the name.
@@ -169,12 +169,12 @@ that's what the backups are for.
 ## Backup
 
 **Settings → Backup** offers two kinds of backup. For each one choose **Send…** (Drive, email, other apps) or **Save** (to Downloads).
-- **Configuration backup** (`jubilate-configurazione-YYYY-MM-DD.json`, a few KB): celebrations with favourites, settings and song details
+- **Configuration backup** (`jubilate-configurazione-YYYY-MM-DD.jubilate`, a few KB): celebrations with favourites, settings and song details
   (number, title, licence, volume, reference link, library link), **without audio**. After importing it, the songs are downloaded again from the library with **Sync** and go back to their place in the celebrations.
   Songs added by hand, not from a library, can't be recovered this way: for those you need the full backup.
-- **Full backup** (`jubilate-backup-YYYY-MM-DD.cantibackup`): the same plus the audio of every song. Use it for a new phone or if you have no library.
+- **Full backup** (`jubilate-backup-YYYY-MM-DD.jubilate`): the same plus the audio of every song. Use it for a new phone or if you have no library.
 
-With **Send…** the files go out with a `.txt` extension (e.g. `jubilate-backup-YYYY-MM-DD.cantibackup.txt`), because Chrome on Android only shares some file types: importing still recognises them.
+All Jubilate files use the `.jubilate` extension. With **Send…** they go out with an extra `.txt` (e.g. `jubilate-backup-YYYY-MM-DD.jubilate.txt`), because Chrome on Android only shares some file types: importing still recognises them, as well as files from earlier versions (`.canti.json`, `.cantibackup`).
 
 **Library links and API key.** If you set up Google Drive or the NAS, the app asks whether to include them in the backup (the box starts unticked).
 The links and the key open your library: whoever receives the file can download every song in the folder and use your Google key.
