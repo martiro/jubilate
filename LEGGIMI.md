@@ -74,7 +74,14 @@ In **Brani → Archivio principale sul NAS** scrivi l'indirizzo della cartella e
 l'app copia sul telefono i brani nuovi o modificati. In chiesa suona sempre la copia sul telefono,
 quindi durante la messa la rete non serve.
 
-**Nomi dei file**: `128 - Te lodiamo Trinità.mp3` → numero del libretto 128, titolo «Te lodiamo Trinità».
+**Nomi dei file** (valgono per NAS, Google Drive e «Condividi»): all'inizio il numero del libretto (cifre, eventualmente con una lettera: `128`, `128b`), poi un separatore (` - `, ` – `, `.`, `)` o anche solo uno spazio), poi il titolo. I trattini bassi diventano spazi. Estensioni: mp3, m4a, aac, ogg, opus, wav, flac.
+
+| Nome del file | Numero | Titolo |
+|---|---|---|
+| `128 - Te lodiamo Trinità.mp3` | 128 | Te lodiamo Trinità |
+| `45. Symbolum 77.m4a` | 45 | Symbolum 77 |
+| `212b) Santo di Lourdes.mp3` | 212b | Santo di Lourdes |
+| `Ave Maria.mp3` | (vuoto) | Ave Maria |
 
 **Cosa succede alla sincronizzazione**
 - I brani nuovi vengono scaricati.
@@ -103,6 +110,28 @@ add_header Access-Control-Expose-Headers "ETag, Last-Modified, Content-Length";
 In questo caso evita la password sul NAS e usa un indirizzo della cartella difficile da indovinare.
 In ogni caso l'indirizzo deve essere **https**: da un'app in https, Chrome non scarica file da indirizzi `http://`.
 Se non vuoi toccare la configurazione CORS, installa una copia dell'app sullo stesso NAS (vedi sotto).
+
+## Archivio principale su Google Drive
+
+In alternativa al NAS puoi tenere i canti in una cartella di **Google Drive**. Funziona come il NAS: **Sincronizza** copia i brani sul telefono, e in chiesa la rete non serve.
+L'app usa l'API ufficiale di Google Drive, che richiede una **chiave API** gratuita (una pagina web non può leggere direttamente le cartelle di Drive).
+
+**1. Condividi la cartella**: in Drive, tasto destro sulla cartella → Condividi → Accesso generale: **Chiunque abbia il link**, ruolo **Visualizzatore**.
+
+**2. Crea la chiave API** (una volta sola, da PC):
+1. Vai su https://console.cloud.google.com e crea un progetto, per esempio «Jubilate».
+2. Menu ☰ → **API e servizi → Libreria** → cerca **Google Drive API** → **Abilita**.
+3. **API e servizi → Credenziali → Crea credenziali → Chiave API**. Copia la chiave (inizia con `AIza…`).
+4. Apri la chiave appena creata e limitala:
+   - *Restrizioni delle applicazioni*: **Siti web**, aggiungi `https://jubilate.netlify.app/*` (e l'indirizzo della tua copia, se ne hai una);
+   - *Restrizioni API*: **Limita chiave** → seleziona solo **Google Drive API**. Salva.
+
+**3. Nell'app**: in **Brani → Archivio principale** incolla il link della cartella Drive. Compare il campo **Chiave API di Google**: incolla la chiave e premi **Sincronizza**.
+
+Note:
+- Si leggono i file direttamente dentro la cartella (non le sottocartelle). I nomi seguono le regole di «Nomi dei file»; puoi usare anche un `canti.json` messo nella stessa cartella.
+- Con le restrizioni del punto 4 la chiave funziona solo dall'app e solo per leggere file pubblici: non dà accesso al resto del tuo Drive.
+- Se qualcosa non va, l'app mostra il messaggio di Google (per esempio chiave non valida, API non abilitata, cartella non condivisa).
 
 ## Passare la scaletta a chi suona
 

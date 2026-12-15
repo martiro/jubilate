@@ -74,7 +74,14 @@ In **Songs → Main library on the NAS** enter the folder address and press **Sy
 the app copies new or changed songs to the phone. In church it always plays the copy on the phone,
 so no network is needed during Mass.
 
-**File names**: `128 - Holy God We Praise Thy Name.mp3` → hymn number 128, title "Holy God We Praise Thy Name".
+**File names** (for NAS, Google Drive and "Share"): first the hymn number (digits, optionally followed by a letter: `128`, `128b`), then a separator (` - `, ` – `, `.`, `)` or just a space), then the title. Underscores become spaces. Extensions: mp3, m4a, aac, ogg, opus, wav, flac.
+
+| File name | Number | Title |
+|---|---|---|
+| `128 - Holy God We Praise Thy Name.mp3` | 128 | Holy God We Praise Thy Name |
+| `45. Amazing Grace.m4a` | 45 | Amazing Grace |
+| `212b) Sanctus.mp3` | 212b | Sanctus |
+| `Ave Maria.mp3` | (empty) | Ave Maria |
 
 **What happens when you sync**
 - New songs are downloaded.
@@ -103,6 +110,28 @@ add_header Access-Control-Expose-Headers "ETag, Last-Modified, Content-Length";
 In this case avoid a password on the NAS and use a folder address that is hard to guess.
 In any case the address must be **https**: from an https app, Chrome doesn't download files from `http://` addresses.
 If you'd rather not touch the CORS configuration, install a copy of the app on the same NAS (see below).
+
+## Main library on Google Drive
+
+Instead of a NAS you can keep the songs in a **Google Drive** folder. It works like the NAS: **Sync** copies the songs to the phone, and no network is needed in church.
+The app uses the official Google Drive API, which requires a free **API key** (a web page can't read Drive folders directly).
+
+**1. Share the folder**: in Drive, right-click the folder → Share → General access: **Anyone with the link**, role **Viewer**.
+
+**2. Create the API key** (once, from a PC):
+1. Go to https://console.cloud.google.com and create a project, e.g. "Jubilate".
+2. Menu ☰ → **APIs & Services → Library** → search **Google Drive API** → **Enable**.
+3. **APIs & Services → Credentials → Create credentials → API key**. Copy the key (it starts with `AIza…`).
+4. Open the new key and restrict it:
+   - *Application restrictions*: **Websites**, add `https://jubilate.netlify.app/*` (and your own copy's address, if you have one);
+   - *API restrictions*: **Restrict key** → select only **Google Drive API**. Save.
+
+**3. In the app**: in **Songs → Main library** paste the Drive folder link. The **Google API key** field appears: paste the key and press **Sync**.
+
+Notes:
+- Only files directly inside the folder are read (not subfolders). Names follow the "File names" rules; you can also put a `canti.json` in the same folder.
+- With the restrictions in step 4 the key only works from the app and only reads public files: it gives no access to the rest of your Drive.
+- If something goes wrong, the app shows Google's message (e.g. invalid key, API not enabled, folder not shared).
 
 ## Passing the running order to whoever plays
 
