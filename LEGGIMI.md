@@ -13,7 +13,9 @@ per ogni momento, e in chiesa si usa una griglia di grandi tasti. Un tocco avvia
 
 ## 1. Usala subito
 
-L'app è pubblicata qui: **https://jubilate.netlify.app/**
+L'app è pubblicata qui: **https://jubilate.pages.dev/** (su Cloudflare Pages).
+
+Il vecchio indirizzo https://jubilate.netlify.app/ non riceve più aggiornamenti. Se avevi installato l'app da lì, fai un **backup completo** con «Salva» (Impostazioni → Backup), installa l'app dal nuovo indirizzo e importa il backup: per il telefono sono due app diverse e brani e celebrazioni non passano da soli.
 
 Non serve installare nulla sul server: apri l'indirizzo e segui il punto 2.
 Il codice sorgente è su GitHub: https://github.com/martiro/jubilate
@@ -113,7 +115,7 @@ L'app trova i brani in due modi:
 Funziona, ma il NAS deve consentire all'app di leggere i file con le intestazioni CORS, per esempio su nginx:
 
 ```
-add_header Access-Control-Allow-Origin "https://jubilate.netlify.app";
+add_header Access-Control-Allow-Origin "https://jubilate.pages.dev";
 add_header Access-Control-Expose-Headers "ETag, Last-Modified, Content-Length";
 ```
 
@@ -133,7 +135,7 @@ L'app usa l'API ufficiale di Google Drive, che richiede una **chiave API** gratu
 2. Menu ☰ → **API e servizi → Libreria** → cerca **Google Drive API** → **Abilita**.
 3. **API e servizi → Credenziali → Crea credenziali → Chiave API**. Copia la chiave (inizia con `AIza…`).
 4. Apri la chiave appena creata e limitala:
-   - *Restrizioni delle applicazioni*: **Siti web**, aggiungi `https://jubilate.netlify.app/*` (e l'indirizzo della tua copia, se ne hai una);
+   - *Restrizioni delle applicazioni*: **Siti web**, aggiungi `https://jubilate.pages.dev/*` (e l'indirizzo della tua copia, se ne hai una);
    - *Restrizioni API*: **Limita chiave** → seleziona solo **Google Drive API**. Salva.
 
 **3. Nell'app**: in **Brani → Archivio principale**, scheda **Google Drive**, incolla il link della cartella e la chiave API, poi premi **Sincronizza**. Una barra mostra l'avanzamento del download.
@@ -193,8 +195,9 @@ L'app è fatta di pochi file statici e non ha bisogno di un server particolare: 
 Scarica i file dal repository GitHub (pulsante «Code → Download ZIP») e scegli una di queste strade.
 
 **Su un sito gratuito**
-- **Netlify Drop**: vai su https://app.netlify.com/drop e trascina la cartella. Per tenere l'indirizzo nel tempo crea un account gratuito e rinomina il sito.
-- **GitHub Pages** o **Cloudflare Pages**: carica i file così come sono.
+- **Cloudflare Pages** (è quello usato per https://jubilate.pages.dev/): collega il repository GitHub, senza comando di build e con la cartella principale come cartella di output. Si aggiorna da solo a ogni modifica.
+- **GitHub Pages**: nel repository, Settings → Pages → «Deploy from a branch», ramo `main`, cartella principale.
+- **Netlify Drop**: vai su https://app.netlify.com/drop e trascina la cartella. Attenzione ai limiti del piano gratuito.
 
 **Sul NAS della parrocchia** (consigliato se tenete lì anche i canti)
 1. Attiva sul NAS il server web in **https**. Su Synology: Web Station, poi DDNS e certificato Let's Encrypt dal Pannello di controllo.

@@ -902,7 +902,7 @@ async function nasList(base){
   for(const dir of dirs){try{const rr=await fetch(dir,{cache:'no-store'});if(rr.ok)scan(await rr.text(),dir,decodeURIComponent(dir.pathname.slice(base.pathname.length,-1)),null)}catch(e){}}
   return out}
 /* Google Drive: elenco e download tramite l'API ufficiale (permette l'accesso dalle pagine web), con una chiave API */
-const GKEY='';  // chiave predefinita facoltativa (limitata a jubilate.netlify.app); se vuota si usa quella inserita nell'app
+const GKEY='';  // chiave predefinita facoltativa (limitata ai siti dell'app); se vuota si usa quella inserita nell'app
 const gFolder=u=>{const m=String(u||'').match(/drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?folders\/|open\?id=)([\w-]{10,})/);return m?m[1]:null};
 const gKey=()=>((S.set.gkey||'').trim()||GKEY);
 async function gApi(path,params){const u=new URL('https://www.googleapis.com/drive/v3/'+path);for(const k in params)u.searchParams.set(k,params[k]);u.searchParams.set('key',gKey());
