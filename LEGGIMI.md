@@ -2,45 +2,62 @@
 
 # Jubilate
 
-*I canti della messa con un tocco.*
+*La scaletta dei canti, pronta da suonare.*
 
-App per riprodurre i canti durante la messa da telefono o tablet: si prepara la celebrazione scegliendo un canto
-per ogni momento, e in chiesa si usa una griglia di grandi tasti. Un tocco avvia il brano, un altro lo ferma con dissolvenza.
+Jubilate è un'app per organizzare i canti delle celebrazioni, o di qualsiasi evento in cui serve una scaletta di brani da far partire al momento giusto: una messa, un matrimonio, una veglia, una recita, una festa di gruppo.
 
-> **Lingue disponibili**: l'app è tradotta in italiano 🇮🇹, inglese 🇬🇧, spagnolo 🇪🇸, tedesco 🇩🇪 e francese 🇫🇷.
-> Al primo avvio usa la lingua del telefono; si cambia in **Impostazioni → Lingua**.
+Ti bastano uno smartphone (o un tablet) e una cassa, anche Bluetooth. Prepari la sequenza con calma, a casa: per ogni momento scegli il canto. Durante l'evento trovi una griglia di grandi tasti, uno per momento. Un tocco fa partire il brano, un altro lo ferma con una dissolvenza. Niente ricerche all'ultimo, niente playlist da scorrere.
+
 > Queste istruzioni sono disponibili in italiano (questo file) e in inglese ([README.md](README.md)).
 
-## 1. Usala subito
+## Cosa sa fare
 
-L'app è pubblicata qui: **https://jubilate.pages.dev/** (su Cloudflare Pages).
+**Preparare**
+- Una scaletta per ogni celebrazione, con i momenti che vuoi (Ingresso, Offertorio, Comunione, Canto finale… rinominabili, spostabili, aggiungibili).
+- Duplica una celebrazione per riusarla la volta dopo; preferite ⭐ e recenti sempre a portata di mano.
+- Numero del canto sul libretto, così chi guida può annunciarlo all'assemblea.
 
-Il vecchio indirizzo https://jubilate.netlify.app/ non riceve più aggiornamenti. Se avevi installato l'app da lì, fai un **backup completo** con «Salva» (Impostazioni → Backup), installa l'app dal nuovo indirizzo e importa il backup: per il telefono sono due app diverse e brani e celebrazioni non passano da soli.
+**Suonare**
+- Tasti grandi, pensati per l'uso in chiesa; i canti già fatti si distinguono da quelli che mancano.
+- Partenza immediata, stop con dissolvenza, volume generale grande in basso e volume regolabile per ogni brano.
+- Lettore semplice oppure avanzato (pausa, avanti e indietro di qualche secondo, ricomincia).
+- Modalità chiesa a schermo intero e schermo sempre acceso.
+- Funziona anche senza connessione: i brani sono salvati sul telefono.
 
-Non serve installare nulla sul server: apri l'indirizzo e segui il punto 2.
-Il codice sorgente è su GitHub: https://github.com/martiro/jubilate
+**Gestire i brani**
+- Caricali dal telefono, oppure con «Condividi → Jubilate» da altre app.
+- Archivio comune su Google Drive o sul NAS della parrocchia: un tocco su Sincronizza e tutti i dispositivi hanno gli stessi canti.
+- Sottocartelle con il nome dei momenti (per esempio «Comunione») per proporre subito i canti giusti.
 
-Se preferisci, puoi anche installarne **una tua copia** sul tuo sito, sul NAS della parrocchia o in locale sul tuo computer
-(vedi «Installare una propria copia» più sotto).
+**Condividere e salvare**
+- Manda la scaletta a chi suonerà: solo la sequenza, oppure con i brani dentro.
+- Backup della configurazione (leggero) o completo (con l'audio), per passare a un telefono nuovo.
 
-## 2. Installarla sul telefono o tablet Android
+**Per tutti**
+- In italiano 🇮🇹, inglese 🇬🇧, spagnolo 🇪🇸, tedesco 🇩🇪 e francese 🇫🇷: al primo avvio usa la lingua del telefono, poi si cambia in **Impostazioni → Lingua**.
+- Nessun cookie, nessun account, nessun dato su server: tutto resta sul dispositivo.
 
-1. Apri l'indirizzo con **Chrome**.
-2. Menu ⋮ → **Installa app** (o «Aggiungi a schermata Home»).
-3. Apri l'app dall'icona, vai in **Impostazioni** e premi «Chiedi memoria permanente».
+## Come installarla
 
-Da quel momento l'app funziona anche **senza connessione**.
+1. Apri **https://jubilate.pages.dev/** con **Chrome** sul telefono o tablet Android.
+2. Dal menu ⋮ scegli **Installa app** (o «Aggiungi a schermata Home»): Jubilate comparirà tra le app, come le altre.
+3. Apri l'app dall'icona, vai in **Impostazioni** e premi «Chiedi memoria permanente». Da quel momento funziona anche **senza connessione**.
 
-## 3. Primo avvio
+Non serve installare nulla su un server. Funziona anche su iPhone e computer, ma è pensata e provata soprattutto su Android.
+Se vuoi una copia tutta tua (per esempio sul sito o sul NAS della parrocchia, o in locale sul tuo computer), trovi le istruzioni più avanti, in «Installare una propria copia». Il codice sorgente è su GitHub: https://github.com/martiro/jubilate
+
+> **Avevi installato l'app da https://jubilate.netlify.app/?** Quell'indirizzo non riceve più aggiornamenti. Fai un **backup completo** con «Salva» (Impostazioni → Backup), installa l'app dal nuovo indirizzo e importa il backup: per il telefono sono due app diverse e brani e celebrazioni non passano da soli.
+
+### Primo avvio
 
 Alla prima apertura compare una **presentazione** dell'app con le **avvertenze sull'uso dei brani** (vedi «Esclusione di responsabilità»):
 per proseguire bisogna spuntare «Ho letto e accetto queste condizioni».
 Subito dopo l'app propone una **guida passo passo**: un cursore animato mostra dove toccare, mentre un riquadro spiega ogni passaggio
-(caricare i brani, preparare la celebrazione, usarla in chiesa, fare il backup).
+(caricare i brani, preparare la celebrazione, usarla in chiesa, fare il backup). In un paio di minuti carichi i primi brani e prepari la prima celebrazione.
 La guida si può riavviare quando si vuole con il pulsante **? Guida** in alto, oppure da **Impostazioni → Informazioni**,
 dove si possono anche rileggere presentazione e avvertenze.
 
-## 4. Uso
+## Uso
 
 - **Brani**: aggiungi i file audio (MP3/M4A) a mano oppure sincronizzali dal NAS (vedi sotto). Finché non ci sono brani tuoi puoi creare 3 brani di prova; il pulsante sparisce quando aggiungi il primo brano vero. Per ognuno indica il **numero del canto sul libretto** della chiesa, che compare sul tasto e nella scelta dei canti, e annota fonte e licenza.
 - **Prepara**: scegli o crea la celebrazione e assegna un canto ai momenti che volete animare. Ogni celebrazione ha un **nome o descrizione** libero (se serve, scrivici anche la data, es. «Domenica 21 dicembre, IV di Avvento»).

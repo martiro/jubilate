@@ -2,45 +2,62 @@
 
 # Jubilate
 
-*The songs of the Mass, one tap away.*
+*Your song list, ready to play.*
 
-An app to play the songs during Mass from a phone or tablet: prepare the celebration by choosing a song
-for each moment, and in church use a grid of big buttons. One tap starts the song, another tap stops it with a fade-out.
+Jubilate is an app to organise the songs for celebrations, or for any event where you need a list of tracks to start at the right moment: a Mass, a wedding, a vigil, a school play, a group party.
 
-> **Available languages**: the app is translated into Italian 🇮🇹, English 🇬🇧, Spanish 🇪🇸, German 🇩🇪 and French 🇫🇷.
-> On first launch it uses the phone's language; you can change it in **Settings → Language**.
+All you need is a smartphone (or a tablet) and a speaker, Bluetooth is fine. You prepare the sequence calmly at home, choosing a song for each moment. During the event you get a grid of big buttons, one per moment. One tap starts the song, another stops it with a fade-out. No last-minute searching, no playlists to scroll through.
+
 > These instructions are available in English (this file) and Italian ([LEGGIMI.md](LEGGIMI.md)).
 
-## 1. Use it right away
+## What it does
 
-The app is published here: **https://jubilate.pages.dev/** (on Cloudflare Pages).
+**Prepare**
+- One running order per celebration, with the moments you want (Entrance, Offertory, Communion, Recessional… rename, move or add them).
+- Duplicate a celebration to reuse it next time; favourites ⭐ and recent ones always at hand.
+- Hymn number from the parish songbook, so whoever leads can announce it to the congregation.
 
-The old address https://jubilate.netlify.app/ no longer receives updates. If you installed the app from there, make a **full backup** with "Save" (Settings → Backup), install the app from the new address and import the backup: for the phone they are two different apps, and songs and celebrations don't move over by themselves.
+**Play**
+- Big buttons designed for use in church; songs already played stand apart from those still to come.
+- Instant start, stop with fade-out, a large master volume at the bottom and per-song volume.
+- Simple or advanced player (pause, skip back and forward a few seconds, restart).
+- Full-screen church mode and screen kept on.
+- Works offline too: the songs are stored on the phone.
 
-There is nothing to install on a server: open the address and follow step 2.
-The source code is on GitHub: https://github.com/martiro/jubilate
+**Manage songs**
+- Load them from the phone, or with "Share → Jubilate" from other apps.
+- Shared library on Google Drive or on the parish NAS: one tap on Sync and every device has the same songs.
+- Subfolders named after the moments (e.g. "Communion") to suggest the right songs straight away.
 
-If you prefer, you can also install **your own copy** on your website, on the parish NAS or locally on your computer
-(see "Installing your own copy" below).
+**Share and back up**
+- Send the running order to whoever will play: the sequence only, or with the songs inside.
+- Configuration backup (light) or full backup (with audio), to move to a new phone.
 
-## 2. Install it on an Android phone or tablet
+**For everyone**
+- In Italian 🇮🇹, English 🇬🇧, Spanish 🇪🇸, German 🇩🇪 and French 🇫🇷: on first launch it uses the phone's language, then you can change it in **Settings → Language**.
+- No cookies, no account, no data on servers: everything stays on the device.
 
-1. Open the address in **Chrome**.
-2. Menu ⋮ → **Install app** (or "Add to Home screen").
-3. Open the app from its icon, go to **Settings** and press "Request persistent storage".
+## How to install it
 
-From then on the app also works **offline**.
+1. Open **https://jubilate.pages.dev/** in **Chrome** on your Android phone or tablet.
+2. From the ⋮ menu choose **Install app** (or "Add to Home screen"): Jubilate will appear among your apps, like the others.
+3. Open the app from its icon, go to **Settings** and press "Request persistent storage". From then on it also works **offline**.
 
-## 3. First launch
+There is nothing to install on a server. It also works on iPhone and computers, but it is designed and tested mainly on Android.
+If you want a copy of your own (for example on the parish website or NAS, or locally on your computer), see "Installing your own copy" further down. The source code is on GitHub: https://github.com/martiro/jubilate
+
+> **Did you install the app from https://jubilate.netlify.app/?** That address no longer receives updates. Make a **full backup** with "Save" (Settings → Backup), install the app from the new address and import the backup: for the phone they are two different apps, and songs and celebrations don't move over by themselves.
+
+### First launch
 
 On first opening, an **introduction** to the app appears together with the **notice on the use of songs** (see "Disclaimer"):
 to continue you must tick "I have read and accept these terms".
 Right after that the app offers a **step-by-step guide**: an animated cursor shows where to tap while a box explains each step
-(loading songs, preparing a celebration, using it in church, making a backup).
+(loading songs, preparing a celebration, using it in church, making a backup). In a couple of minutes you load your first songs and prepare your first celebration.
 You can restart the guide at any time with the **? Guide** button at the top, or from **Settings → About**,
 where you can also reread the introduction and the notice.
 
-## 4. Using it
+## Using it
 
 - **Songs**: add audio files (MP3/M4A) by hand or sync them from the NAS (see below). Until you have songs of your own you can create 3 test songs; the button disappears once you add your first real song. For each one, enter the **hymn number from the church hymnal**, which appears on the button and in the song picker, and note the source and licence.
 - **Prepare**: choose or create the celebration and assign a song to each moment you want to accompany with music. Each celebration has a free **name or description** (add the date there if needed, e.g. "Sunday 21 December, 4th of Advent").
