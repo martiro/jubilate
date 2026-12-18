@@ -168,6 +168,8 @@ Songs and running orders are stored **only on the device**, in the browser's dat
 They are not uploaded to any server, not even when using the published app. If you uninstall the app or clear Chrome's data, they are lost:
 that's what the backups are for.
 
+**Privacy and cookies.** The app uses no cookies and no profiling, so it shows no banner. To count visits anonymously and in aggregate, the published site uses Cloudflare Web Analytics, which stores nothing on the device (no cookies, no localStorage) and does not identify users. The same notice is in **Settings → About**.
+
 ## Backup
 
 **Settings → Backup** offers two kinds of backup. For each one choose **Send…** (Drive, email, other apps) or **Save** (to Downloads).

@@ -168,6 +168,8 @@ I brani e le scalette sono salvati **solo sul dispositivo**, nel database del br
 Non vengono caricati su nessun server, nemmeno usando l'app pubblicata. Se si disinstalla l'app o si cancellano i dati di Chrome, si perdono:
 per questo ci sono i backup.
 
+**Privacy e cookie.** L'app non usa cookie né profilazione, quindi non mostra banner. Per contare le visite in forma anonima e aggregata, il sito pubblicato usa Cloudflare Web Analytics, che non salva nulla sul dispositivo (niente cookie né localStorage) e non identifica chi lo usa. Lo stesso avviso si trova in **Impostazioni → Informazioni**.
+
 ## Backup
 
 In **Impostazioni → Backup** ci sono due tipi di backup. Per ciascuno scegli **Invia…** (Drive, e-mail, altre app) oppure **Salva** (in Download).
