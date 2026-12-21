@@ -40,7 +40,8 @@ All you need is a smartphone (or a tablet) and a speaker, Bluetooth is fine. You
 ## How to install it
 
 1. Open **https://jubilate.pages.dev/** in **Chrome** on your Android phone or tablet.
-2. From the ⋮ menu choose **Install app** (or "Add to Home screen"): Jubilate will appear among your apps, like the others.
+2. Go to **Settings** and, at the top, press **📲 Install the app on this device**: Jubilate will appear among your apps, like the others.
+   If the button isn't there, the app tells you what to do: usually choose **Install app** (or "Add to Home screen") from Chrome's ⋮ menu; on iPhone and iPad, in Safari, Share → "Add to Home Screen".
 3. Open the app from its icon, go to **Settings** and press "Request persistent storage". From then on it also works **offline**.
 
 There is nothing to install on a server. It also works on iPhone and computers, but it is designed and tested mainly on Android.

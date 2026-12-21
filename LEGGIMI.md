@@ -40,7 +40,8 @@ Ti bastano uno smartphone (o un tablet) e una cassa, anche Bluetooth. Prepari la
 ## Come installarla
 
 1. Apri **https://jubilate.pages.dev/** con **Chrome** sul telefono o tablet Android.
-2. Dal menu ⋮ scegli **Installa app** (o «Aggiungi a schermata Home»): Jubilate comparirà tra le app, come le altre.
+2. Vai in **Impostazioni** e, in cima, premi **📲 Installa l'app su questo dispositivo**: Jubilate comparirà tra le app, come le altre.
+   Se il pulsante non c'è, l'app ti dice come fare: di solito dal menu ⋮ di Chrome scegli **Installa app** (o «Aggiungi a schermata Home»); su iPhone e iPad, da Safari, Condividi → «Aggiungi alla schermata Home».
 3. Apri l'app dall'icona, vai in **Impostazioni** e premi «Chiedi memoria permanente». Da quel momento funziona anche **senza connessione**.
 
 Non serve installare nulla su un server. Funziona anche su iPhone e computer, ma è pensata e provata soprattutto su Android.
