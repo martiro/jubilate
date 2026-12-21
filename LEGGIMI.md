@@ -14,7 +14,7 @@ Ti bastano uno smartphone (o un tablet) e una cassa, anche Bluetooth. Prepari la
 
 **Preparare**
 - Una scaletta per ogni celebrazione, con i momenti che vuoi (Ingresso, Offertorio, Comunione, Canto finale… rinominabili, spostabili, aggiungibili).
-- Duplica una celebrazione per riusarla la volta dopo; preferite ⭐ e recenti sempre a portata di mano.
+- Duplica una scaletta per riusarla la volta dopo; preferite ⭐ e recenti sempre a portata di mano.
 - Numero del canto sul libretto, così chi guida può annunciarlo all'assemblea.
 
 **Suonare**
@@ -46,36 +46,36 @@ Ti bastano uno smartphone (o un tablet) e una cassa, anche Bluetooth. Prepari la
 Non serve installare nulla su un server. Funziona anche su iPhone e computer, ma è pensata e provata soprattutto su Android.
 Se vuoi una copia tutta tua (per esempio sul sito o sul NAS della parrocchia, o in locale sul tuo computer), trovi le istruzioni più avanti, in «Installare una propria copia». Il codice sorgente è su GitHub: https://github.com/martiro/jubilate
 
-> **Avevi installato l'app da https://jubilate.netlify.app/?** Quell'indirizzo non riceve più aggiornamenti. Fai un **backup completo** con «Salva» (Impostazioni → Backup), installa l'app dal nuovo indirizzo e importa il backup: per il telefono sono due app diverse e brani e celebrazioni non passano da soli.
+> **Avevi installato l'app da https://jubilate.netlify.app/?** Quell'indirizzo non riceve più aggiornamenti. Fai un **backup completo** con «Salva» (Impostazioni → Backup), installa l'app dal nuovo indirizzo e importa il backup: per il telefono sono due app diverse e brani e scalette non passano da soli.
 
 ### Primo avvio
 
 Alla prima apertura compare una **presentazione** dell'app con le **avvertenze sull'uso dei brani** (vedi «Esclusione di responsabilità»):
 per proseguire bisogna spuntare «Ho letto e accetto queste condizioni».
 Subito dopo l'app propone una **guida passo passo**: un cursore animato mostra dove toccare, mentre un riquadro spiega ogni passaggio
-(caricare i brani, preparare la celebrazione, usarla in chiesa, fare il backup). In un paio di minuti carichi i primi brani e prepari la prima celebrazione.
+(caricare i brani, preparare la scaletta, usarla in chiesa, fare il backup). In un paio di minuti carichi i primi brani e prepari la prima scaletta.
 La guida si può riavviare quando si vuole con il pulsante **? Guida** in alto, oppure da **Impostazioni → Informazioni**,
 dove si possono anche rileggere presentazione e avvertenze.
 
 ## Uso
 
 - **Brani**: aggiungi i file audio (MP3/M4A) a mano oppure sincronizzali dal NAS (vedi sotto). Finché non ci sono brani tuoi puoi creare 3 brani di prova; il pulsante sparisce quando aggiungi il primo brano vero. Per ognuno indica il **numero del canto sul libretto** della chiesa, che compare sul tasto e nella scelta dei canti, e annota fonte e licenza.
-- **Prepara**: scegli o crea la celebrazione e assegna un canto ai momenti che volete animare. Ogni celebrazione ha un **nome o descrizione** libero (se serve, scrivici anche la data, es. «Domenica 21 dicembre, IV di Avvento»).
-  Toccando il canto di un momento si apre la stessa lista a comparsa delle celebrazioni, con ricerca. Se l'archivio ha **sottocartelle con il nome dei momenti**, in cima trovi i canti della cartella giusta, poi quelli non classificati, poi quelli delle altre cartelle (vedi «Sottocartelle per momento»).
-  Con la **stellina ☆** accanto all'elenco segni come **preferite** le celebrazioni che riusi spesso: compaiono in cima, con ★, sia in Prepara sia in Celebrazione.
-  L'elenco delle celebrazioni è diviso in tre gruppi: **★ Preferite**, **Recenti** (le ultime 3 modificate) e **Altre celebrazioni** (in ordine alfabetico).
-  **Nuova celebrazione** e **Duplica** (crea una copia da modificare) sono sempre a portata di mano. Il pulsante **⋯** apre le altre azioni sulla celebrazione aperta:
-  **Esporta** e **Importa** (vedi «Passare la scaletta a chi suona») ed **Elimina**, che chiede conferma e cancella la celebrazione e la sua scaletta (i brani restano). Se era l'unica, ne viene creata una nuova vuota.
-- **Celebrazione**: un tasto per ogni canto. Un tocco lo avvia, un altro tocco lo ferma con dissolvenza.
+- **Scalette**: scegli o crea la scaletta e assegna un canto ai momenti che volete animare. Ogni scaletta ha un **nome o descrizione** libero (se serve, scrivici anche la data, es. «Domenica 21 dicembre, IV di Avvento»).
+  Toccando il canto di un momento si apre la stessa lista a comparsa delle scalette, con ricerca. Se l'archivio ha **sottocartelle con il nome dei momenti**, in cima trovi i canti della cartella giusta, poi quelli non classificati, poi quelli delle altre cartelle (vedi «Sottocartelle per momento»).
+  Con la **stellina ☆** accanto all'elenco segni come **preferite** le scalette che riusi spesso: compaiono in cima, con ★, sia in Scalette sia in Riproduzione.
+  L'elenco delle scalette è diviso in tre gruppi: **★ Preferite**, **Recenti** (le ultime 3 modificate) e **Altre scalette** (in ordine alfabetico).
+  **Nuova scaletta** e **Duplica** (crea una copia da modificare) sono sempre a portata di mano. Il pulsante **⋯** apre le altre azioni sulla scaletta aperta:
+  **Esporta** e **Importa** (vedi «Passare la scaletta a chi suona») ed **Elimina**, che chiede conferma e cancella la scaletta (i brani restano). Se era l'unica, ne viene creata una nuova vuota.
+- **Riproduzione**: un tasto per ogni canto. Un tocco lo avvia, un altro tocco lo ferma con dissolvenza.
   Se tocchi un altro tasto mentre un brano suona, quello in corso sfuma e parte il nuovo. STOP ferma tutto.
   I canti già suonati diventano scuri, con bordo tratteggiato; il prossimo da suonare ha il bordo dorato.
-  Il pulsante ↺ («Ricomincia»), subito dopo la scelta della celebrazione, li riporta tutti da suonare. Mentre un brano suona (o è in pausa) è disattivato: si riattiva dopo STOP o alla fine del brano.
+  Il pulsante ↺ («Ricomincia»), subito dopo la scelta della scaletta, li riporta tutti da suonare. Mentre un brano suona (o è in pausa) è disattivato: si riattiva dopo STOP o alla fine del brano.
 - **Player semplice o avanzato**: il **semplice** mostra in basso solo volume e STOP. L'**avanzato** aggiunge una riga con ricomincia il brano ⏮, indietro e avanti di qualche secondo (5, 10, 15 o 30, da Impostazioni) e pausa/riprendi. In pausa, toccare la card del brano lo fa ripartire.
-  Si passa dall'uno all'altro con il pulsante a freccia in basso a sinistra; in **Impostazioni → Player nella Celebrazione** scegli con quale si apre.
-- **Volume**: in fondo alla schermata Celebrazione, accanto a STOP, c'è un grande cursore del volume dei canti (il 100% corrisponde al volume impostato sul telefono). Si può nascondere da **Impostazioni**.
+  Si passa dall'uno all'altro con il pulsante a freccia in basso a sinistra; in **Impostazioni → Player nella schermata Riproduzione** scegli con quale si apre.
+- **Volume**: in fondo alla schermata Riproduzione, accanto a STOP, c'è un grande cursore del volume dei canti (il 100% corrisponde al volume impostato sul telefono). Si può nascondere da **Impostazioni**.
 - **Lingua**: in Impostazioni scegli tra italiano, inglese, spagnolo, tedesco e francese. Al primo avvio l'app usa la lingua del telefono. Cambiando lingua si traducono anche i nomi dei momenti della messa, tranne quelli che hai rinominato tu.
-- **Schermo sempre acceso**: nella schermata Celebrazione il telefono non va in standby (in Impostazioni puoi estenderlo a tutta l'app o disattivarlo).
-- **Modalità chiesa**: il pulsante con le quattro frecce ⛶, accanto a ↺, nasconde intestazione e menu e lascia solo celebrazione, tasti, volume e STOP. Per uscire tocca lo stesso pulsante (ora con le frecce verso l'interno) oppure il tasto Indietro del telefono.
+- **Schermo sempre acceso**: nella schermata Riproduzione il telefono non va in standby (in Impostazioni puoi estenderlo a tutta l'app o disattivarlo).
+- **Modalità chiesa**: il pulsante con le quattro frecce ⛶, accanto a ↺, nasconde intestazione e menu e lascia solo scaletta, tasti, volume e STOP. Per uscire tocca lo stesso pulsante (ora con le frecce verso l'interno) oppure il tasto Indietro del telefono.
   Non usa lo schermo intero del browser, quindi Chrome non mostra il suo avviso; nell'app installata la barra del browser non c'è comunque.
 
 ## Aggiungere brani con «Condividi»
@@ -113,7 +113,7 @@ Nella scheda del brano, in **Brani**, compare la cartella di provenienza (📁).
 
 **Cosa succede alla sincronizzazione**
 - I brani nuovi vengono scaricati.
-- Un file sostituito sul NAS con lo stesso nome viene riscaricato. Il brano resta assegnato alle celebrazioni.
+- Un file sostituito sul NAS con lo stesso nome viene riscaricato. Il brano resta assegnato alle scalette.
 - Titolo e numero modificati a mano sul telefono restano, finché non li cambi anche sul NAS.
 - I brani tolti dal NAS vengono segnalati e li rimuovi con un tasto. Nulla sparisce da solo.
 
@@ -167,7 +167,7 @@ Note:
 
 ## Passare la scaletta a chi suona
 
-Se a preparare è il celebrante e a suonare è un'altra persona: in **Prepara** → **⋯** → **Esporta**. L'app chiede cosa mettere nel file:
+Se a preparare è il celebrante e a suonare è un'altra persona: in **Scalette** → **⋯** → **Esporta**. L'app chiede cosa mettere nel file:
 - **Solo la scaletta**: file piccolo, con i momenti e i dati dei canti (numero, titolo, licenza, volume) ma senza audio.
   Va bene se chi lo riceve ha già gli stessi brani, per esempio perché sincronizza dallo stesso archivio su Drive o NAS.
 - **Scaletta con i brani**: contiene anche l'audio dei canti scelti e funziona su qualsiasi telefono.
@@ -175,9 +175,9 @@ Se a preparare è il celebrante e a suonare è un'altra persona: in **Prepara** 
 Poi **Invia…** lo manda con WhatsApp, e-mail o altre app, **Salva** lo mette in Download. Chi lo riceve lo apre con **⋯ → Importa**.
 Chrome su Android permette di inviare solo alcuni tipi di file, quindi con **Invia…** il file parte con un `.txt` in più (es. `Domenica.jubilate.txt`); salvato, invece, si chiama `Domenica.jubilate`: è normale, l'app lo riconosce lo stesso.
 Il file conserva nome o descrizione, stellina delle preferite, momenti e, per ogni brano, numero del libretto, fonte/licenza, link di riferimento, volume e collegamento all'archivio.
-La celebrazione importata compare tra le **Recenti**. Con «Solo la scaletta», i canti che il telefono non ha ancora restano segnati **(da scaricare)** e arrivano con il prossimo **Sincronizza**; quelli che non si trovano vengono segnalati.
+La scaletta importata compare tra le **Recenti**. Con «Solo la scaletta», i canti che il telefono non ha ancora restano segnati **(da scaricare)** e arrivano con il prossimo **Sincronizza**; quelli che non si trovano vengono segnalati.
 I file creati con le versioni precedenti (con la data) si importano ancora: la data viene aggiunta al nome.
-Qui si importano solo celebrazioni: i backup si importano da Impostazioni.
+Qui si importano solo scalette: i backup si importano da Impostazioni.
 
 ## Dove stanno i dati
 
@@ -190,8 +190,8 @@ per questo ci sono i backup.
 ## Backup
 
 In **Impostazioni → Backup** ci sono due tipi di backup. Per ciascuno scegli **Invia…** (Drive, e-mail, altre app) oppure **Salva** (in Download).
-- **Backup configurazione** (`jubilate-configurazione-AAAA-MM-GG.jubilate`, pochi KB): celebrazioni con le preferite, impostazioni e dati dei brani
-  (numero, titolo, licenza, volume, link di riferimento, collegamento all'archivio), **senza audio**. Dopo averlo importato, i brani si riscaricano con **Sincronizza** dall'archivio e tornano al loro posto nelle celebrazioni.
+- **Backup configurazione** (`jubilate-configurazione-AAAA-MM-GG.jubilate`, pochi KB): scalette con le preferite, impostazioni e dati dei brani
+  (numero, titolo, licenza, volume, link di riferimento, collegamento all'archivio), **senza audio**. Dopo averlo importato, i brani si riscaricano con **Sincronizza** dall'archivio e tornano al loro posto nelle scalette.
   I brani aggiunti a mano, che non vengono da un archivio, non si possono recuperare così: per quelli serve il backup completo.
 - **Backup completo** (`jubilate-backup-AAAA-MM-GG.jubilate`): le stesse cose più l'audio di tutti i brani. Serve per un telefono nuovo o se non hai un archivio.
 
@@ -202,8 +202,8 @@ Link e chiave aprono il tuo archivio: chi riceve il file può scaricare tutti i 
 Includili se il backup è per te o per qualcuno della tua parrocchia che usa lo stesso archivio; se lo mandi a un'altra parrocchia lascia la casella vuota, collegheranno il loro archivio.
 
 **Importa backup** riconosce da solo il tipo di file, mostra cosa contiene e chiede come procedere:
-- **Unisci** (di partenza): aggiunge quello che manca e aggiorna le celebrazioni già presenti. Le impostazioni del telefono restano; link e chiave vengono presi dal backup solo se sul telefono mancano.
-- **Sostituisci tutto**: con il backup completo cancella brani e celebrazioni e ripristina anche le impostazioni; con quello di configurazione cancella le celebrazioni e ripristina le impostazioni, ma i brani già sul telefono restano.
+- **Unisci** (di partenza): aggiunge quello che manca e aggiorna le scalette già presenti. Le impostazioni del telefono restano; link e chiave vengono presi dal backup solo se sul telefono mancano.
+- **Sostituisci tutto**: con il backup completo cancella brani e scalette e ripristina anche le impostazioni; con quello di configurazione cancella le scalette e ripristina le impostazioni, ma i brani già sul telefono restano.
   Se il backup non contiene link e chiave, restano quelli del telefono.
 
 La pagina mostra la data dell'ultimo backup e quanti brani sono ancora da scaricare: fanne uno ogni volta che cambi qualcosa di importante.

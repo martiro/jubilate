@@ -14,7 +14,7 @@ All you need is a smartphone (or a tablet) and a speaker, Bluetooth is fine. You
 
 **Prepare**
 - One running order per celebration, with the moments you want (Entrance, Offertory, Communion, Recessional… rename, move or add them).
-- Duplicate a celebration to reuse it next time; favourites ⭐ and recent ones always at hand.
+- Duplicate a setlist to reuse it next time; favourites ⭐ and recent ones always at hand.
 - Hymn number from the parish songbook, so whoever leads can announce it to the congregation.
 
 **Play**
@@ -46,36 +46,36 @@ All you need is a smartphone (or a tablet) and a speaker, Bluetooth is fine. You
 There is nothing to install on a server. It also works on iPhone and computers, but it is designed and tested mainly on Android.
 If you want a copy of your own (for example on the parish website or NAS, or locally on your computer), see "Installing your own copy" further down. The source code is on GitHub: https://github.com/martiro/jubilate
 
-> **Did you install the app from https://jubilate.netlify.app/?** That address no longer receives updates. Make a **full backup** with "Save" (Settings → Backup), install the app from the new address and import the backup: for the phone they are two different apps, and songs and celebrations don't move over by themselves.
+> **Did you install the app from https://jubilate.netlify.app/?** That address no longer receives updates. Make a **full backup** with "Save" (Settings → Backup), install the app from the new address and import the backup: for the phone they are two different apps, and songs and setlists don't move over by themselves.
 
 ### First launch
 
 On first opening, an **introduction** to the app appears together with the **notice on the use of songs** (see "Disclaimer"):
 to continue you must tick "I have read and accept these terms".
 Right after that the app offers a **step-by-step guide**: an animated cursor shows where to tap while a box explains each step
-(loading songs, preparing a celebration, using it in church, making a backup). In a couple of minutes you load your first songs and prepare your first celebration.
+(loading songs, preparing a setlist, using it in church, making a backup). In a couple of minutes you load your first songs and prepare your first setlist.
 You can restart the guide at any time with the **? Guide** button at the top, or from **Settings → About**,
 where you can also reread the introduction and the notice.
 
 ## Using it
 
 - **Songs**: add audio files (MP3/M4A) by hand or sync them from the NAS (see below). Until you have songs of your own you can create 3 test songs; the button disappears once you add your first real song. For each one, enter the **hymn number from the church hymnal**, which appears on the button and in the song picker, and note the source and licence.
-- **Prepare**: choose or create the celebration and assign a song to each moment you want to accompany with music. Each celebration has a free **name or description** (add the date there if needed, e.g. "Sunday 21 December, 4th of Advent").
-  Tapping a moment's song opens the same pop-up list used for celebrations, with search. If the library has **subfolders named after the moments**, the songs from the matching folder come first, then unclassified ones, then those from other folders (see "Subfolders per moment").
-  Use the **star ☆** next to the list to mark the celebrations you reuse often as **favourites**: they appear at the top, with ★, both in Prepare and in Celebration.
-  The list of celebrations is split into three groups: **★ Favourites**, **Recent** (the last 3 modified) and **Other celebrations** (alphabetical).
-  **New celebration** and **Duplicate** (creates a copy to edit) are always at hand. The **⋯** button opens the other actions on the open celebration:
-  **Export** and **Import** (see "Passing the running order to whoever plays") and **Delete**, which asks for confirmation and removes the celebration and its running order (the songs stay). If it was the only one, a new empty one is created.
-- **Celebration**: one button per song. One tap starts it, another tap stops it with a fade-out.
+- **Setlists**: choose or create the setlist and assign a song to each moment you want to accompany with music. Each setlist has a free **name or description** (add the date there if needed, e.g. "Sunday 21 December, 4th of Advent").
+  Tapping a moment's song opens the same pop-up list used for setlists, with search. If the library has **subfolders named after the moments**, the songs from the matching folder come first, then unclassified ones, then those from other folders (see "Subfolders per moment").
+  Use the **star ☆** next to the list to mark the setlists you reuse often as **favourites**: they appear at the top, with ★, both in Setlists and in Play.
+  The list of setlists is split into three groups: **★ Favourites**, **Recent** (the last 3 modified) and **Other setlists** (alphabetical).
+  **New setlist** and **Duplicate** (creates a copy to edit) are always at hand. The **⋯** button opens the other actions on the open setlist:
+  **Export** and **Import** (see "Passing the running order to whoever plays") and **Delete**, which asks for confirmation and removes the setlist (the songs stay). If it was the only one, a new empty one is created.
+- **Play**: one button per song. One tap starts it, another tap stops it with a fade-out.
   If you tap another button while a song is playing, the current one fades out and the new one starts. STOP stops everything.
   Songs already played turn dark, with a dashed border; the next song to play has a gold border.
-  The ↺ button ("Start over"), right after the celebration picker, marks them all as not yet played. While a song is playing (or paused) it is disabled: it is enabled again after STOP or when the song ends.
+  The ↺ button ("Start over"), right after the setlist picker, marks them all as not yet played. While a song is playing (or paused) it is disabled: it is enabled again after STOP or when the song ends.
 - **Simple or advanced player**: the **simple** player shows only volume and STOP at the bottom. The **advanced** one adds a row with restart song ⏮, back and forward a few seconds (5, 10, 15 or 30, set in Settings) and pause/resume. While paused, tapping the song's card resumes it.
-  Switch between them with the arrow button at the bottom left; in **Settings → Player on the Celebration screen** choose which one opens by default.
-- **Volume**: at the bottom of the Celebration screen, next to STOP, there is a big volume slider for the songs (100% matches the volume set on the phone). It can be hidden in **Settings**.
+  Switch between them with the arrow button at the bottom left; in **Settings → Player on the Play screen** choose which one opens by default.
+- **Volume**: at the bottom of the Play screen, next to STOP, there is a big volume slider for the songs (100% matches the volume set on the phone). It can be hidden in **Settings**.
 - **Language**: in Settings choose Italian, English, Spanish, German or French. On first launch the app uses the phone's language. Switching language also translates the names of the moments of the Mass, except those you renamed yourself.
-- **Screen always on**: on the Celebration screen the phone doesn't go to sleep (in Settings you can extend this to the whole app or turn it off).
-- **Church mode**: the four-arrow button ⛶ next to ↺ hides the header and menus, leaving only the celebration, the buttons, volume and STOP. To exit, tap the same button (now with arrows pointing inwards) or the phone's Back button.
+- **Screen always on**: on the Play screen the phone doesn't go to sleep (in Settings you can extend this to the whole app or turn it off).
+- **Church mode**: the four-arrow button ⛶ next to ↺ hides the header and menus, leaving only the setlist, the buttons, volume and STOP. To exit, tap the same button (now with arrows pointing inwards) or the phone's Back button.
   It doesn't use the browser's full screen, so Chrome shows no notice; in the installed app there is no browser bar anyway.
 
 ## Adding songs with "Share"
@@ -113,7 +113,7 @@ In **Songs**, each song card shows the folder it came from (📁).
 
 **What happens when you sync**
 - New songs are downloaded.
-- A file replaced on the NAS with the same name is downloaded again. The song stays assigned to its celebrations.
+- A file replaced on the NAS with the same name is downloaded again. The song stays assigned to its setlists.
 - Titles and numbers edited by hand on the phone are kept, until you also change them on the NAS.
 - Songs removed from the NAS are flagged and you remove them with one button. Nothing disappears on its own.
 
@@ -167,7 +167,7 @@ Notes:
 
 ## Passing the running order to whoever plays
 
-If the celebrant prepares and someone else plays: in **Prepare** → **⋯** → **Export**. The app asks what to put in the file:
+If the celebrant prepares and someone else plays: in **Setlists** → **⋯** → **Export**. The app asks what to put in the file:
 - **Running order only**: a small file with the moments and the song details (number, title, licence, volume) but no audio.
   Fine if the recipient already has the same songs, e.g. because they sync from the same Drive or NAS library.
 - **Running order with songs**: also contains the audio of the chosen songs and works on any phone.
@@ -175,9 +175,9 @@ If the celebrant prepares and someone else plays: in **Prepare** → **⋯** →
 Then **Send…** shares it via WhatsApp, email or other apps, **Save** puts it in Downloads. The recipient opens it with **⋯ → Import**.
 Chrome on Android only lets apps share some file types, so with **Send…** the file goes out with an extra `.txt` (e.g. `Domenica.jubilate.txt`); when saved it is called `Domenica.jubilate`: that's expected, the app still recognises it.
 The file keeps name or description, favourite star, moments and, for each song, hymn number, source/licence, reference link, volume and library link.
-The imported celebration appears under **Recent**. With "Running order only", songs the phone doesn't have yet are marked **(to download)** and arrive with the next **Sync**; songs that can't be found are reported.
+The imported setlist appears under **Recent**. With "Running order only", songs the phone doesn't have yet are marked **(to download)** and arrive with the next **Sync**; songs that can't be found are reported.
 Files created with earlier versions (with a date) can still be imported: the date is added to the name.
-Only celebrations are imported here: backups are imported from Settings.
+Only setlists are imported here: backups are imported from Settings.
 
 ## Where the data is kept
 
@@ -190,8 +190,8 @@ that's what the backups are for.
 ## Backup
 
 **Settings → Backup** offers two kinds of backup. For each one choose **Send…** (Drive, email, other apps) or **Save** (to Downloads).
-- **Configuration backup** (`jubilate-configurazione-YYYY-MM-DD.jubilate`, a few KB): celebrations with favourites, settings and song details
-  (number, title, licence, volume, reference link, library link), **without audio**. After importing it, the songs are downloaded again from the library with **Sync** and go back to their place in the celebrations.
+- **Configuration backup** (`jubilate-configurazione-YYYY-MM-DD.jubilate`, a few KB): setlists with favourites, settings and song details
+  (number, title, licence, volume, reference link, library link), **without audio**. After importing it, the songs are downloaded again from the library with **Sync** and go back to their place in the setlists.
   Songs added by hand, not from a library, can't be recovered this way: for those you need the full backup.
 - **Full backup** (`jubilate-backup-YYYY-MM-DD.jubilate`): the same plus the audio of every song. Use it for a new phone or if you have no library.
 
@@ -202,8 +202,8 @@ The links and the key open your library: whoever receives the file can download 
 Include them if the backup is for you or for someone in your parish using the same library; if you send it to another parish, leave the box unticked and they will connect their own library.
 
 **Import backup** recognises the file type, shows what it contains and asks how to proceed:
-- **Merge** (default): adds what is missing and updates the celebrations already there. The phone keeps its settings; links and key are taken from the backup only if missing on the phone.
-- **Replace everything**: with a full backup it deletes songs and celebrations and also restores the settings; with a configuration backup it deletes the celebrations and restores the settings, but the songs already on the phone stay.
+- **Merge** (default): adds what is missing and updates the setlists already there. The phone keeps its settings; links and key are taken from the backup only if missing on the phone.
+- **Replace everything**: with a full backup it deletes songs and setlists and also restores the settings; with a configuration backup it deletes the setlists and restores the settings, but the songs already on the phone stay.
   If the backup has no links or key, the phone keeps its own.
 
 The page shows the date of the last backup and how many songs are still to download: make one whenever you change something important.
